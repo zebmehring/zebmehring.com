@@ -36,13 +36,21 @@ My hobbies include travel, dance, acting, exercise, exploring the city, and list
 
 ### Editorial handoff
 
-Continue About with the captured Principles and Values in their existing order and wording. Preserve the Impossible List introduction, credit, category headings, item names, formatting and completion dates from the capture. Use its HTML to recover formatting. The confirmed role and location above supersede the older job lines. Keep the résumé link labeled “Résumé (2023)” pending a replacement.
+Continue About with the captured Principles and Values in their existing order and wording. Preserve the Impossible List introduction, credit, category headings, item names, formatting and completion dates from the capture. Use its HTML to recover formatting. The confirmed role and location above supersede the older job lines. End the bio with the link “Explore my Achievement Library”.
 
 ## Interface copy
 
 - Name link to Home — Zeb Mehring
-- Navigation — About · Impossible List
+- Navigation — About · Achievement Library · Impossible List
 - Photo section and gallery heading — Instagram
 - Gallery link — More photos
 - Contact link — Message me on Instagram
 - Instagram destination — https://www.instagram.com/zebmehring/
+
+## Achievement Library
+
+# Achievement Library
+
+Explore my experience and accomplishments. Choose a section or open an entry for the details.
+
+Default filter label — All achievements
