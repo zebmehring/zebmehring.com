@@ -12,7 +12,7 @@ Use short, interruptible transitions throughout the site. Give links and control
 
 Publish an interactive résumé at /achievement-library. Link it from the primary navigation and About. Show dated entries newest first, with the role or achievement and organization visible at a glance. Offer filters based on the sections actually present in the source. Use native expandable details for supporting accomplishments. Render all entries as static HTML, with filtering as a keyboard-accessible enhancement.
 
-Use the résumé Zeb maintains as the source of truth. Its identity is pending confirmation. At build time, read the designated source through a read-only integration, select public career fields, and generate the page. Keep the source document and credentials private. Rebuild after source changes and retain the last successful version if the import fails. Publish only supported details and preserve source wording for dates, titles and outcomes.
+Use Zeb’s approved Drive file `Resume (2023).pdf` as the initial Achievement Library source. The captured copy of `/s/Resume-2023.pdf` has the same SHA-256 checksum and can seed the first build. Use later revisions of the designated résumé for expanded entries. Treat open-ended dates in the 2023 edition as historical. Use Zeb’s confirmed Google DeepMind role and London location for current bio copy. At build time, read the designated source through a read-only integration, select public career fields, and generate the page. Keep the source document and credentials private. Rebuild after source changes and retain the last successful version if the import fails. Publish only supported details and preserve source wording for dates, titles and outcomes.
 
 ## Instagram
 
