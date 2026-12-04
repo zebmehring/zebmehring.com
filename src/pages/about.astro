@@ -1,0 +1,5 @@
+---
+import Site from '../layouts/Site.astro';
+import {Content,frontmatter} from '../copy/about.md';
+---
+<Site {...frontmatter}><article class="article"><div class="article-head"><div><p class="location">About</p><h1>Hi, I’m<br/><span>Zeb Mehring.</span></h1></div><figure><img src="/images/school-480.webp" alt="Zeb’s third-grade school portrait"/><figcaption>Third grade</figcaption></figure></div><div class="prose"><Content/></div></article></Site>
