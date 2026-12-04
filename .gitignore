@@ -1,0 +1,28 @@
+# Private migration exports and working data
+migration-private/
+
+# Local configuration and credentials
+.env
+.env.*
+.npmrc
+.netrc
+.git-credentials
+.ssh/
+credentials
+credentials.*
+secrets
+secrets.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Dependencies, caches, and generated output
+node_modules/
+.astro/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
