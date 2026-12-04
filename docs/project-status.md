@@ -36,8 +36,8 @@ Use `npm ci` and `npm run build` to reproduce the build from the committed lockf
 
 ## Blockers
 
-- Local setup is complete. Saving the branch to GitHub is blocked by HTTP 403 from both the GitHub connector and the Cloud checkout's HTTPS push.
+None for repository setup. GitHub confirmed write access for the Cloud checkout after the connector access was updated.
 
 ## Next action
 
-Grant the ChatGPT Codex Connector access to `zebmehring/zebmehring.com`, then publish the working branch with `git push -u origin astro-redesign`. The next migration stage is to inventory existing site pages, media, and URLs for the redesign.
+Inventory the existing site's pages, media, and URLs for the redesign.
