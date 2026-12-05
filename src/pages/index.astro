@@ -3,6 +3,6 @@ import Site from '../layouts/Site.astro';
 import {Content, frontmatter} from '../copy/home.md';
 ---
 <Site {...frontmatter}>
-<section class="hero"><div class="intro"><p class="location"><i></i> London, UK</p><h1>Zeb<br/><span>Mehring</span></h1><p class="lede">{frontmatter.description}</p><a class="button" href="/about/">About me <span>↗</span></a></div><div class="portrait"><img src="/images/zeb-1200.webp" srcset="/images/zeb-640.webp 640w, /images/zeb-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 48vw" alt="Zeb wearing sunglasses and a striped shirt" fetchpriority="high"/></div></section>
+<section class="hero"><div class="intro"><p class="location"><i></i> London, UK</p><h1>Zeb<br/><span>Mehring</span></h1><p class="lede">{frontmatter.description}</p><a class="button" href="/about/">About me</a></div><div class="portrait"><div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div><img src="/images/zeb-1200.webp" srcset="/images/zeb-640.webp 640w, /images/zeb-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 48vw" alt="Zeb wearing sunglasses and a striped shirt" fetchpriority="high"/></div></section>
 <section class="below"><div><h2>A little about me</h2><div class="prose"><Content/></div></div><figure><img src="/images/stage-640.webp" alt="Zeb onstage" loading="lazy"/></figure></section>
 </Site>
