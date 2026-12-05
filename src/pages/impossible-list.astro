@@ -1,0 +1,6 @@
+---
+import Site from '../layouts/Site.astro';
+import {Content,getHeadings} from '../copy/impossible-list.md';
+const sections=(await getHeadings()).filter(h=>h.depth===2);
+---
+<Site title="Impossible List — Zeb Mehring" description="Personal goals and milestones in education, travel, fitness, skills and experience."><article class="article collection"><h1>Impossible List</h1><nav class="jump" aria-label="List sections">{sections.map(h=><a href={'#'+h.slug}>{h.text}</a>)}</nav><div class="prose"><Content/></div></article></Site>

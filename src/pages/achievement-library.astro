@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import {Content,frontmatter} from '../copy/achievements.md';
+const entries = frontmatter.entries as string[][];
+---
+<Site title="Achievement Library — Zeb Mehring" description="Experience, education, projects and awards from Zeb’s résumé.">
+<article class="article collection"><h1>Achievement Library</h1><Content/>
+<label hidden id="filter-label">Section <select id="category"><option value="">All achievements</option>{[...new Set(entries.map(e=>e[0]))].map(category=><option>{category}</option>)}</select></label>
+{entries.map(([category,title,organization,date,detail])=><details data-category={category}><summary><strong>{title}</strong><small>{organization} · {date}</small></summary><p>{detail}</p></details>)}
+</article></Site>
+<script>
+const select = document.querySelector<HTMLSelectElement>('#category')!;
+document.querySelector<HTMLElement>('#filter-label')!.hidden = false;
+select.addEventListener('change', () => {
+  for (const entry of document.querySelectorAll<HTMLElement>('[data-category]')) {
+    entry.hidden = !!select.value && entry.dataset.category !== select.value;
+  }
+});
+</script>

@@ -1,0 +1,5 @@
+---
+import photos from '../data/instagram.json';
+const {limit=photos.length}=Astro.props;
+---
+<div class="photos">{photos.slice(0,limit).map(p=><a href={p.href}><img loading="lazy" width="400" height="400" src={p.src} alt={p.alt}/></a>)}</div>

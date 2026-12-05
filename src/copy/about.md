@@ -19,6 +19,8 @@ After the pandemic, I lived in New York City for three years, working as a Senio
 
 My hobbies include travel, dance, acting, exercise, exploring the city, and listening to an eccentric mix of trashy pop music and reggaeton.
 
+[Explore my Achievement Library](/achievement-library/)
+
 ## Principles
 
 
