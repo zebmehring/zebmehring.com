@@ -1,19 +1,53 @@
 ---
 import Site from '../layouts/Site.astro';
-import {Content,frontmatter} from '../copy/achievements.md';
-const entries = frontmatter.entries as string[][];
+import { Content, frontmatter } from '../copy/achievements.md';
+
+type Entry = [category: string, title: string, organization: string, date: string, detail: string, sortMonth: string];
+const sections = ['Experience', 'Education', 'Projects', 'Awards'];
+const entries = (frontmatter.entries as Entry[]).sort(
+  (first, second) => second[5].localeCompare(first[5]),
+);
 ---
 <Site title="Achievement Library — Zeb Mehring" description="Experience, education, projects and awards from Zeb’s résumé.">
-<article class="article collection"><h1>Achievement Library</h1><Content/>
-<label hidden id="filter-label">Section <select id="category"><option value="">All achievements</option>{[...new Set(entries.map(e=>e[0]))].map(category=><option>{category}</option>)}</select></label>
-{entries.map(([category,title,organization,date,detail])=><details data-category={category}><summary><strong>{title}</strong><small>{organization} · {date}</small></summary><p>{detail}</p></details>)}
-</article></Site>
+  <article class="article collection achievements">
+    <h1>Achievement Library</h1>
+    <div class="prose"><Content /></div>
+
+    <div class="section-filter" role="group" aria-label="Filter achievements" hidden>
+      <button type="button" data-filter="" aria-pressed="true">All achievements</button>
+      {sections.map(label => <button type="button" data-filter={label} aria-pressed="false">{label}</button>)}
+    </div>
+    <p class="visually-hidden" role="status" id="results-status"></p>
+
+    {sections.map(label => (
+      <section class="achievement-section" data-section={label} aria-labelledby={label.toLowerCase()}>
+        <h2 class="section-title" id={label.toLowerCase()}>{label}</h2>
+        {entries.filter(([category]) => category === label).map(([, title, organization, date, detail]) => (
+          <details class="achievement scroll-appear">
+            <summary><span>{title}</span><small>{organization} · {date}</small></summary>
+            <p>{detail}</p>
+          </details>
+        ))}
+      </section>
+    ))}
+  </article>
+</Site>
+
 <script>
-const select = document.querySelector<HTMLSelectElement>('#category')!;
-document.querySelector<HTMLElement>('#filter-label')!.hidden = false;
-select.addEventListener('change', () => {
-  for (const entry of document.querySelectorAll<HTMLElement>('[data-category]')) {
-    entry.hidden = !!select.value && entry.dataset.category !== select.value;
+  const filter = document.querySelector<HTMLElement>('.section-filter')!;
+  const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+  const sections = [...document.querySelectorAll<HTMLElement>('.achievement-section')];
+  const status = document.querySelector('#results-status')!;
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const selection = button.dataset.filter;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+      for (const section of sections) section.hidden = !!selection && section.dataset.section !== selection;
+      const count = document.querySelectorAll('.achievement-section:not([hidden]) .achievement').length;
+      status.textContent = `${button.textContent?.trim()}: ${count} ${count === 1 ? 'achievement' : 'achievements'}`;
+    });
   }
-});
+
+  filter.hidden = false;
 </script>

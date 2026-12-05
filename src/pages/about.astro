@@ -1,5 +1,43 @@
 ---
 import Site from '../layouts/Site.astro';
-import {Content,frontmatter} from '../copy/about.md';
+import { frontmatter } from '../copy/about.md';
+import source from '../copy/about.md?raw';
+import { readMarkdown, renderFragment, splitSections } from '../lib/markdown-sections';
+
+const document = readMarkdown(source);
+const { intro, sections } = splitSections(document, 2);
+const [opening, ...rest] = intro;
 ---
-<Site {...frontmatter}><article class="article"><div class="article-head"><div><p class="location">About</p><h1>Hi, I’m<br/><span>Zeb Mehring.</span></h1></div><figure><img src="/images/school-480.webp" alt="Zeb’s third-grade school portrait"/><figcaption>Third grade</figcaption></figure></div><div class="prose"><Content/></div></article></Site>
+<Site {...frontmatter}>
+  <article class="article about">
+    <h1>Hi, I’m Zeb Mehring.</h1>
+    <div class="prose about-intro">
+      <Fragment set:html={renderFragment([opening], document)} />
+      <figure class="school-photo">
+        <img src="/images/school-480.webp" alt="Zeb’s third-grade school portrait" width="480" height="480" />
+        <figcaption>Third grade</figcaption>
+      </figure>
+      <Fragment set:html={renderFragment(rest, document)} />
+    </div>
+
+    {sections.map(({ title, body }) => {
+      const { sections: notes } = splitSections(body, 3);
+      const id = title.toLowerCase();
+      return (
+        <section class="about-section" aria-labelledby={id}>
+          <h2 id={id} class="section-title">{title}</h2>
+          {notes.length ? (
+            <div class:list={['note-grid', { 'note-grid--principles': id === 'principles' }]}>
+              {notes.map(note => (
+                <details name={id} class="note">
+                  <summary>{note.title}</summary>
+                  <div class="prose" set:html={renderFragment(note.body, document)} />
+                </details>
+              ))}
+            </div>
+          ) : <div class="prose" set:html={renderFragment(body, document)} />}
+        </section>
+      );
+    })}
+  </article>
+</Site>

@@ -1,6 +1,82 @@
 ---
 import Site from '../layouts/Site.astro';
-import {Content,getHeadings} from '../copy/impossible-list.md';
-const sections=(await getHeadings()).filter(h=>h.depth===2);
+import source from '../copy/impossible-list.md?raw';
+import { readMarkdown, renderFragment, splitSections } from '../lib/markdown-sections';
+
+const document = readMarkdown(source);
+const { intro, sections } = splitSections(document, 2);
 ---
-<Site title="Impossible List — Zeb Mehring" description="Personal goals and milestones in education, travel, fitness, skills and experience."><article class="article collection"><h1>Impossible List</h1><nav class="jump" aria-label="List sections">{sections.map(h=><a href={'#'+h.slug}>{h.text}</a>)}</nav><div class="prose"><Content/></div></article></Site>
+<Site title="Impossible List — Zeb Mehring" description="Personal goals and milestones in education, travel, fitness, skills and experience.">
+  <article class="article collection">
+    <h1>Impossible List</h1>
+    <div class="prose list-intro" set:html={renderFragment(intro, document)} />
+    <nav class="jump" aria-label="List sections">
+      {sections.map(({ title }) => <a href={'#' + title.toLowerCase()}>{title}</a>)}
+    </nav>
+
+    {sections.map(({ title, body }) => {
+      const id = title.toLowerCase();
+      const { sections: goals } = splitSections(body, 3);
+      return (
+        <section class="goal-section" id={id} aria-labelledby={id + '-title'}>
+          <div class="section-header">
+            <h2 class="section-title" id={id + '-title'}>{title}</h2>
+            <div class="carousel-controls" hidden>
+              <button type="button" aria-label={'Previous ' + title + ' goals'} aria-controls={id + '-cards'} data-direction="-1"><span class="chevron previous" aria-hidden="true"></span></button>
+              <button type="button" aria-label={'Next ' + title + ' goals'} aria-controls={id + '-cards'} data-direction="1"><span class="chevron" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <ul class="goal-track" id={id + '-cards'} tabindex="0" aria-labelledby={id + '-title'}>
+            {goals.map(goal => (
+              <li class="goal-card">
+                <h3>{goal.title}</h3>
+                <div class="goal-copy" set:html={renderFragment(goal.body, document).replaceAll('<img ', '<img loading="lazy" decoding="async" ')} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+  </article>
+</Site>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const section of document.querySelectorAll<HTMLElement>('.goal-section')) {
+    const track = section.querySelector<HTMLElement>('.goal-track')!;
+    const controls = section.querySelector<HTMLElement>('.carousel-controls')!;
+    const [previous, next] = controls.querySelectorAll<HTMLButtonElement>('button');
+
+    function updateControls() {
+      const remaining = track.scrollWidth - track.clientWidth;
+      controls.hidden = remaining <= 1;
+      previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= remaining - 1));
+    }
+
+    for (const button of [previous, next]) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const firstCard = track.firstElementChild!;
+        const cardWidth = firstCard.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(track).columnGap);
+        const step = cardWidth + gap;
+        const visibleCards = Math.max(1, Math.floor((track.clientWidth + gap) / step));
+        const firstVisible = Math.round(track.scrollLeft / step);
+        const direction = Number(button.dataset.direction);
+        const target = direction < 0 && next.getAttribute('aria-disabled') === 'true'
+          ? Math.ceil(track.scrollLeft / step) - visibleCards
+          : firstVisible + direction * visibleCards;
+        track.scrollTo({
+          left: Math.max(0, target) * step,
+          behavior: reducedMotion.matches ? 'instant' : 'smooth',
+        });
+      });
+    }
+
+    track.addEventListener('scroll', updateControls, { passive: true });
+    new ResizeObserver(updateControls).observe(track);
+    updateControls();
+  }
+</script>

@@ -1,6 +1,6 @@
 # Editing the static site
 
-Edit Home, About, Impossible List and Achievement Library in `src/copy/`. Keep completion dates and the original names of goals. In achievements.md each entry contains section, title, organization, date and detail. Update the public entries when the approved résumé changes. Keep personal contact details out of the entries. Replace the dated PDF only when the file is intended to represent that same edition.
+Edit Home, About, Impossible List and Achievement Library in `src/copy/`. Keep completion dates and the original names of goals. In `achievements.md` each entry contains section, title, organization, date label, detail and sort month (`YYYY-MM`). Use the end month for completed date ranges and the start month for open-ended roles. About uses level-two headings for sections and level-three headings for expandable Principles and Values. Impossible List uses level-two headings for carousels and level-three headings for cards. Update the public entries when the approved résumé changes. Keep personal contact details out of the entries. Replace the dated PDF only when the file is intended to represent that same edition.
 
 Place public media under `public/images/` and reference it with a root-relative URL. The Instagram placeholder reads `src/data/instagram.json` with a local thumbnail, caption and Instagram permalink per entry. Home shows six entries and Photos shows the full selection. Automatic refresh requires an authorized account integration.
 
