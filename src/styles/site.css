@@ -43,7 +43,7 @@ h1 span { font-style: italic; }
   display: grid; place-items: center; overflow: hidden;
 }
 .portrait img {
-  position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: cover; object-position: center 32%;
+  position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: cover; object-position: center top;
   filter: grayscale(1) brightness(.84);
   mask-image: radial-gradient(ellipse 49% 49% at 52% 43%, black 33%, #000e 50%, transparent 100%);
 }
@@ -87,7 +87,7 @@ footer { margin-top: 36px; }
   .hero h1 br { display: none; }
   .hero h1 span::before { content: ' '; }
   .portrait { position: relative; inset: auto; height: clamp(230px, 70vw, 360px); margin: 0 calc(-1 * var(--inset)); }
-  .portrait img { inset: 0; width: 100%; height: 100%; object-position: center 28%; }
+  .portrait img { inset: 0; width: 100%; height: 100%; object-position: center top; }
   .below { display: block; }
   .below, .article { padding: 36px var(--inset); }
   .article-head { gap: 0; }
