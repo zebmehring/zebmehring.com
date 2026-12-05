@@ -21,7 +21,7 @@ a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid #c6d6de; outline-offset: 6px; }
 .skip { position: absolute; left: var(--inset); top: -5rem; }
 .skip:focus { top: 0; z-index: 4; background: black; }
-header, footer {
+header {
   display: flex; align-items: baseline; justify-content: space-between;
   padding: 22px var(--inset); position: relative; z-index: 1;
 }
@@ -69,7 +69,6 @@ figure img { display: block; width: 100%; mask-image: radial-gradient(ellipse 65
 .below figure { width: min(100%, 30rem); margin-inline: auto; }
 .below img { filter: grayscale(1); }
 figcaption { text-align: center; }
-footer { margin-top: 36px; }
 @media (prefers-reduced-motion: no-preference) {
   .ripples i { animation: spread .95s ease-out both; }
   .ripples i:nth-child(2) { animation-delay: .08s; }
@@ -79,7 +78,7 @@ footer { margin-top: 36px; }
   @keyframes spread { from { opacity: 0; transform: scale(.72); } }
 }
 @media (max-width: 700px) {
-  header, footer { padding-block: 20px; }
+  header { padding-block: 20px; }
   .brand { font-size: 25px; }
   nav { gap: 14px; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 30px var(--inset) 0; }
@@ -98,7 +97,7 @@ footer { margin-top: 36px; }
 .photos img,.collection .prose img {width:100%;height:auto}
 .photos img {aspect-ratio:1;object-fit:cover}
 .jump {flex-wrap:wrap;margin-block:1rem}
-@media(max-width:700px){header{align-items:flex-start;flex-wrap:wrap;gap:.5rem}nav{flex-wrap:wrap}.photos{grid-template-columns:repeat(2,1fr)}footer{flex-wrap:wrap;gap:.7rem}}
+@media(max-width:700px){header{align-items:flex-start;flex-wrap:wrap;gap:.5rem}nav{flex-wrap:wrap}.photos{grid-template-columns:repeat(2,1fr)}}
 
 [hidden] { display: none !important; }
 .visually-hidden {
@@ -219,8 +218,23 @@ footer { margin-top: 36px; }
 .goal-card h3 { margin: .55rem 0 .3rem; font: 500 1.35rem/1.12 var(--display); }
 .goal-copy { display: contents; }
 .goal-copy p { margin: .3rem 0; font-size: .86rem; line-height: 1.4; }
-.goal-copy p:has(img) { order: -1; margin: 0; }
-.goal-copy img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .3rem; }
+.goal-copy p:has(> img:only-child) {
+  order: -1;
+  flex: 1 0 auto;
+  position: relative;
+  aspect-ratio: 1;
+  margin: -.65rem -.65rem 0;
+  overflow: hidden;
+  border-radius: .55rem .55rem 0 0;
+}
+.goal-copy p > img:only-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color .14s, border-color .14s, background-color .14s; }
