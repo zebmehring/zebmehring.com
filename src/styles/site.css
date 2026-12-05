@@ -144,7 +144,11 @@ footer { margin-top: 36px; }
 }
 .note-grid--principles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .note { border: 1px solid var(--rule); border-radius: .55rem; }
-.note[open] { grid-column: 1 / -1; border-color: #627377; }
+.note[open] {
+  grid-column: 1 / -1;
+  inline-size: min(92%, 38rem);
+  border-color: #627377;
+}
 .note summary, .achievement summary {
   position: relative;
   list-style: none;
@@ -193,7 +197,7 @@ footer { margin-top: 36px; }
 .goal-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: min(14.5rem, 80%);
+  grid-auto-columns: clamp(16rem, 23vw, 18rem);
   gap: .8rem;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
@@ -216,7 +220,7 @@ footer { margin-top: 36px; }
 .goal-copy { display: contents; }
 .goal-copy p { margin: .3rem 0; font-size: .86rem; line-height: 1.4; }
 .goal-copy p:has(img) { order: -1; margin: 0; }
-.goal-copy img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .3rem; }
+.goal-copy img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .3rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color .14s, border-color .14s, background-color .14s; }
@@ -239,5 +243,6 @@ footer { margin-top: 36px; }
 @media (max-width: 700px) {
   .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .note-grid--principles { grid-template-columns: 1fr; }
+  .goal-track { grid-auto-columns: 100%; }
   .below figure { justify-self: center; }
 }
