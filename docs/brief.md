@@ -1,6 +1,27 @@
 # Personal site brief
 
-Zeb’s public site introduces him as a Senior Software Engineer at Google DeepMind based in London. Carry over the existing voice and biographical material, with the confirmed role and location in both Home and About. The Impossible List remains public, including the Travel goals within the list. Instagram is the contact channel.
+Zeb’s public site introduces him as a Senior Software Engineer at Google DeepMind based in London. Rewrite the Home copy and About bio using the existing material as a factual starting point, retaining a personal voice and confirming outdated or unsupported claims. The Impossible List remains public, including its Travel goals, and will be audited and revamped. Instagram is the contact channel.
+
+## Content and design change plan
+
+Updated 5 December 2026. This is the content and design plan. The items below are planned changes, not claims about completed implementation. They extend the existing brief; the captured content, current site and `docs/copy.md` are the starting point for the revisions.
+
+### Content
+
+- [ ] **DeepMind work and résumé:** Revamp the Achievement Library and résumé to cover all of Zeb’s Google DeepMind work, beyond the initial 2023 résumé. Collect the roles, dates, projects, responsibilities and accomplishments across his tenure; use confirmed outcomes and metrics where available. Keep the public library and revised résumé consistent, treating the dated 2023 résumé as a historical edition.
+- [ ] **D&D project:** Add the D&D project to the Achievement Library, covering its purpose, Zeb’s contribution, substantive work and current status. Confirm the description and any links or outcomes before writing the entry.
+- [ ] **Project Z:** Add a dedicated Project Z page or section with its own top-level navigation tab. Its purpose, scope, copy, supporting media and final URL still need to be established with Zeb.
+- [ ] **Bio and Home copy:** Revamp and rewrite the About bio and Home page copy as a coherent introduction to Zeb today. Review the existing material for outdated facts, repetition and generic language, and retain the personal voice.
+- [ ] **Impossible List:** Audit and revamp the introduction, goals, categories, wording and presentation. Identify completed, outdated, duplicate or no-longer-relevant goals and propose additions or revisions. Confirm status changes and removals with Zeb; preserve the original credit and historical completion dates unless he confirms a correction.
+
+### Visual design and motion
+
+- [ ] **Backgrounds and visual variety — exploration:** Consider background images or animations for plain, text-heavy sections, including areas that currently read as black text on white. Propose treatments for review within the agreed art direction; this is an exploration, not a requirement to add a background to every section.
+- [ ] **Filtering throughout the site:** When a filter changes, animate excluded cards disappearing and the remaining cards floating up or moving smoothly into their new positions. Make returning cards enter smoothly when filters are relaxed or cleared, and use the same behavior wherever card filtering appears.
+- [ ] **Dropdowns and long lists:** Add smooth opening and closing animations for dropdowns and expandable content, plus considered transitions while scrolling through large lists. Keep long lists easy to scan and navigate.
+- [ ] **Home panels:** Add coordinated animations for the different Home page panels and their entrance or reveal as visitors move through the page.
+
+Use the motion, readability and reduced-motion requirements in Art direction below. Keep this checklist open until the corresponding content or interaction has been reviewed and completed.
 
 ## Art direction
 
@@ -12,7 +33,7 @@ Use short, interruptible transitions throughout the site. Give links and control
 
 Publish an interactive résumé at /achievement-library. Link it from the primary navigation and About. Show dated entries newest first, with the role or achievement and organization visible at a glance. Offer filters based on the sections actually present in the source. Use native expandable details for supporting accomplishments. Render all entries as static HTML, with filtering as a keyboard-accessible enhancement.
 
-Use Zeb’s approved Drive file `Resume (2023).pdf` as the initial Achievement Library source. The captured copy of `/s/Resume-2023.pdf` has the same SHA-256 checksum and can seed the first build. Use later revisions of the designated résumé for expanded entries. Treat open-ended dates in the 2023 edition as historical. Use Zeb’s confirmed Google DeepMind role and London location for current bio copy. At build time, read the designated source through a read-only integration, select public career fields, and generate the page. Keep the source document and credentials private. Rebuild after source changes and retain the last successful version if the import fails. Publish only supported details and preserve source wording for dates, titles and outcomes.
+Use Zeb’s approved Drive file `Resume (2023).pdf` as the initial Achievement Library source. The captured copy of `/s/Resume-2023.pdf` has the same SHA-256 checksum and can seed the first build. The 2023 edition is a seed, not a limit on the library’s scope. Complete the DeepMind and D&D additions in the change plan above, then keep the designated résumé and public entries aligned. Treat open-ended dates in the 2023 edition as historical. Use Zeb’s confirmed Google DeepMind role and London location for current bio copy. At build time, read the designated source through a read-only integration, select public career fields, and generate the page. Keep the source document and credentials private. Rebuild after source changes and retain the last successful version if the import fails. Publish only supported details and preserve source wording for dates, titles and outcomes.
 
 ## Instagram
 
@@ -20,7 +41,7 @@ Use a public Photos gallery and a small Home selection with a direct profile lin
 
 ## Publication and migration
 
-Import Travel and Writing with their original slugs, chronology, text and associated media into private draft storage. Exclude those collections and their exclusive assets from deployment, public repository content, indexes, feeds, search, navigation and related-content links. Preserve draft-to-draft references privately. Check the generated output and request former URLs directly before launch. Use ordinary 404 responses for unpublished paths. Remove Contact and its entry points entirely. The planned public navigation is the name linking home, About, Achievement Library and Impossible List, with Photos and Instagram reachable from Home and the footer.
+Import Travel and Writing with their original slugs, chronology, text and associated media into private draft storage. Exclude those collections and their exclusive assets from deployment, public repository content, indexes, feeds, search, navigation and related-content links. Preserve draft-to-draft references privately. Check the generated output and request former URLs directly before launch. Use ordinary 404 responses for unpublished paths. Remove Contact and its entry points entirely. The planned public navigation is the name linking home, About, Achievement Library, Project Z and Impossible List, with Photos and Instagram reachable from Home and the footer. The Project Z tab and its destination are planned additions.
 
 ## Route decisions
 
@@ -28,8 +49,8 @@ Paths cover both apex and www. Use www as the canonical host for published pages
 
 | Existing path | Decision | Intended public URL or response |
 |---|---|---|
-| `/` | Keep copy, update bio | `/` |
-| `/about` | Keep copy, update bio | `/about` |
+| `/` | Revamp and rewrite copy | `/` |
+| `/about` | Revamp and rewrite bio | `/about` |
 | `/cart` | Remove | `410` |
 | `/contact` | Remove | `410` |
 | `/creative` | Retire alias, archive view or feed | `404` |
@@ -63,7 +84,7 @@ Paths cover both apex and www. Use www as the canonical host for published pages
 | `/grand-european-tour?author=62c4567a7634003b8bb8b049` | Retire alias, archive view or feed | `404` |
 | `/grand-european-tour?format=rss` | Retire alias, archive view or feed | `404` |
 | `/home` | Redirect permanently | `/` |
-| `/impossible-list` | Keep | `/impossible-list` |
+| `/impossible-list` | Keep public; audit and revamp | `/impossible-list` |
 | `/photos` | Rewrite as Instagram gallery | `/photos` |
 | `/tour` | Retire alias, archive view or feed | `404` |
 | `/writing` | Migrate as private draft | `404` |

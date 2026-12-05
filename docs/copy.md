@@ -1,5 +1,7 @@
 # Launch copy
 
+Status, 5 December 2026: the text below is the current copy baseline. The [content and design change plan](brief.md#content-and-design-change-plan) calls for a Home copy and About bio rewrite, an Impossible List audit, expanded Achievement Library entries and a new Project Z section. Those revisions remain to be drafted and approved.
+
 ## Home
 
 My name is Zeb Mehring.
@@ -36,12 +38,12 @@ My hobbies include travel, dance, acting, exercise, exploring the city, and list
 
 ### Editorial handoff
 
-Continue About with the captured Principles and Values in their existing order and wording. Preserve the Impossible List introduction, credit, category headings, item names, formatting and completion dates from the capture. Use its HTML to recover formatting. The confirmed role and location above supersede the older job lines. End the bio with the link “Explore my Achievement Library”.
+Rewrite the About bio using the captured biographical material as a starting point. Continue About with the captured Principles and Values in their existing order and wording. Audit and revamp the Impossible List introduction, headings, goals and presentation under the brief’s change plan. Preserve its credit and historical completion dates unless Zeb confirms a correction, and confirm changes to goal status or removals with him. Until revisions are approved, use the captured wording and formatting as the baseline. The confirmed role and location above supersede the older job lines. End the bio with the link “Explore my Achievement Library”.
 
 ## Interface copy
 
 - Name link to Home — Zeb Mehring
-- Navigation — About · Achievement Library · Impossible List
+- Planned navigation — About · Achievement Library · Project Z · Impossible List (Project Z is pending)
 - Photo section and gallery heading — Instagram
 - Gallery link — More photos
 - Contact link — Message me on Instagram
