@@ -1,82 +1,113 @@
 ---
 import Site from '../layouts/Site.astro';
-import source from '../copy/impossible-list.md?raw';
-import { readMarkdown, renderFragment, splitSections } from '../lib/markdown-sections';
+import Quest from '../components/Quest.astro';
+import QuestPhoto from '../components/QuestPhoto.astro';
+import { publicLibrary, formatDate } from '../lib/impossible/library.mjs';
+import '../styles/impossible.css';
 
-const document = readMarkdown(source);
-const { intro, sections } = splitSections(document, 2);
+const collections = publicLibrary();
+const goals = collections.flatMap(c => c.goals);
+const titles = new Map(goals.map(g => [g.id, g.title]));
+const categories = [...new Set(collections.map(c => c.category))];
+const timeline = goals.flatMap(g => g.events.map(e => ({ ...e, goal:g })))
+  .sort((a,b) => (b.date ?? '').localeCompare(a.date ?? ''));
+const years = [...new Set(timeline.map(e => e.date?.slice(0,4) || 'unknown'))];
+const festivals = goals.filter(g => g.event);
+const months = ['Variable season', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const views = [
+  ['grid','Collections','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['list','List','M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13'],
+  ['timeline','Timeline','M4 4v5h5 M4 9a9 9 0 1 1 0 6 M12 7v5l3 2'],
+  ['calendar','Festivals','M3 5h18v16H3z M3 10h18M8 3v4m8-4v4M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2'],
+];
 ---
-<Site title="Impossible List — Zeb Mehring" description="Personal goals and milestones in education, travel, fitness, skills and experience.">
-  <article class="article collection">
-    <h1>Impossible List</h1>
-    <div class="prose list-intro" set:html={renderFragment(intro, document)} />
-    <nav class="jump" aria-label="List sections">
-      {sections.map(({ title }) => <a href={'#' + title.toLowerCase()}>{title}</a>)}
-    </nav>
+<Site title="Impossible List — Zeb Mehring" description="A growing list of adventures, ambitions and milestones, from my first muscle-up to all seven continents.">
+  <article class="article impossible" data-view="grid">
+    <div class="list-heading">
+      <h1>Impossible List</h1>
+      <blockquote>“Bid me run, and I will strive<br/> with things impossible.”</blockquote>
+    </div>
+    <p class="opening">A set of goals, of sorts. I stole the idea from Thomas Frank, who stole it from someone else. Every time I cross something off, I try to dream a little bigger.</p>
 
-    {sections.map(({ title, body }) => {
-      const id = title.toLowerCase();
-      const { sections: goals } = splitSections(body, 3);
-      return (
-        <section class="goal-section" id={id} aria-labelledby={id + '-title'}>
-          <div class="section-header">
-            <h2 class="section-title" id={id + '-title'}>{title}</h2>
-            <div class="carousel-controls" hidden>
-              <button type="button" aria-label={'Previous ' + title + ' goals'} aria-controls={id + '-cards'} data-direction="-1"><span class="chevron previous" aria-hidden="true"></span></button>
-              <button type="button" aria-label={'Next ' + title + ' goals'} aria-controls={id + '-cards'} data-direction="1"><span class="chevron" aria-hidden="true"></span></button>
+    <form class="tools" hidden role="search" aria-label="Find goals">
+      <div class="bar">
+        <div class="views" role="group" aria-label="View">
+          {views.map(([key,label,path]) => <button type="button" data-mode={key} aria-pressed={key === 'grid'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>{label}
+          </button>)}
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search goals" placeholder="Search goals" name="q"/>
+        </label>
+        <button type="button" aria-expanded="false" aria-controls="filters" class="filter-toggle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h6m4 0h10M2 17h11m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Filters
+        </button>
+      </div>
+      <div id="filters" hidden>
+        <label>Category<select name="category"><option value="">All categories</option>{categories.map(c => <option>{c}</option>)}</select></label>
+        <label>Collection<select name="collection"><option value="">All collections</option>{collections.map(c => <option value={c.id}>{c.title}</option>)}</select></label>
+        <label>Status<select name="status"><option value="">Any status</option>{[...new Set(goals.map(g => g.status))].map(s => <option>{s}</option>)}<option value="remaining">Remaining</option></select></label>
+        <label>Milestone year<select name="year"><option value="">All years</option>{years.map(y => <option value={y}>{y === 'unknown' ? 'Date unknown' : y}</option>)}</select></label>
+        <label>Sort by<select name="sort">
+          <option value="">Collection order</option><option value="recent">Newest milestone</option><option value="active">In progress first</option><option value="title">Title</option>
+        </select></label>
+      </div>
+      <div class="results">
+        <output aria-live="polite"></output>
+        <button type="reset">Reset</button>
+        <label><input type="checkbox" name="side"/> Side quests</label>
+      </div>
+    </form>
+
+    <noscript><label><input id="show-side" type="checkbox"/> Side quests</label></noscript>
+    <div id="catalog">
+      {categories.map(category => <section class="category" data-category={category}>
+        <h2>{category}</h2>
+        <div class="shelf">{collections.filter(c => c.category === category).map(c => {
+          const cover = c.goals.find(g => g.id === c.cover) ?? c.goals[0];
+          return <details class="album" id={c.id} data-title={c.title}>
+            <summary>
+              <QuestPhoto goal={cover} cover />
+              <span class="caption">
+                <strong>{c.title}</strong>
+                <small class="tally">{c.goals.filter(g => g.tier === 'main').length} main · {c.goals.filter(g => g.tier === 'side').length} side</small>
+              </span>
+              <span class="expand" aria-hidden="true"></span>
+            </summary>
+            <div class="children">
+              {c.goals.map(goal => <Quest goal={goal} titles={titles}/>)}
+              {c.links.map(a => <a class="linked" href={'#'+a.canonical}>{a.title} · Linked to {titles.get(a.canonical)} →</a>)}
             </div>
-          </div>
-          <ul class="goal-track" id={id + '-cards'} tabindex="0" aria-labelledby={id + '-title'}>
-            {goals.map(goal => (
-              <li class="goal-card">
-                <h3>{goal.title}</h3>
-                <div class="goal-copy" set:html={renderFragment(goal.body, document).replaceAll('<img ', '<img loading="lazy" decoding="async" ')} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      );
-    })}
+          </details>
+        })}</div>
+      </section>)}
+    </div>
+    <section id="timeline" class="log" hidden>
+      <h2>Timeline</h2>
+      {years.map(year => <section class="period">
+        <h3>{year === 'unknown' ? 'Date unknown' : year}</h3>
+        <div>{timeline.filter(e => (e.date?.slice(0,4) || 'unknown') === year).map(e =>
+          <a data-id={e.goal.id} data-year={year} href={'#'+e.goal.id}>
+            <span>{formatDate(e.date)}</span><strong>{e.goal.title}</strong><span>{e.label} ↗</span>
+          </a>)}</div>
+      </section>)}
+    </section>
+    <section id="calendar" class="log" hidden>
+      <h2>Festival calendar</h2>
+      <p>I’ve attended {festivals.filter(g => g.status === 'Completed').length} of {festivals.length} celebrations, including side quests. Each appears once, grouped by the start of its usual season. Dates can shift each year.</p>
+      {[1,2,3,4,5,6,7,8,9,10,11,12,0].map(m => <section class="period">
+        <h3>{months[m]}</h3>
+        <div>{festivals.filter(g => g.event.month === m).map(g =>
+          <a data-id={g.id} href={'#'+g.id}>
+            <span>{g.event.window}</span><strong>{g.event.name}<small>{g.event.location}</small></strong>
+            <span>{g.status} ↗{g.event.next && <small>Next · {formatDate(g.event.next)}</small>}</span>
+          </a>)}</div>
+      </section>)}
+    </section>
+    <p id="nothing" hidden>No matches. Try a different search or reset the filters.</p>
   </article>
 </Site>
-
 <script>
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  for (const section of document.querySelectorAll<HTMLElement>('.goal-section')) {
-    const track = section.querySelector<HTMLElement>('.goal-track')!;
-    const controls = section.querySelector<HTMLElement>('.carousel-controls')!;
-    const [previous, next] = controls.querySelectorAll<HTMLButtonElement>('button');
-
-    function updateControls() {
-      const remaining = track.scrollWidth - track.clientWidth;
-      controls.hidden = remaining <= 1;
-      previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
-      next.setAttribute('aria-disabled', String(track.scrollLeft >= remaining - 1));
-    }
-
-    for (const button of [previous, next]) {
-      button.addEventListener('click', () => {
-        if (button.getAttribute('aria-disabled') === 'true') return;
-        const firstCard = track.firstElementChild!;
-        const cardWidth = firstCard.getBoundingClientRect().width;
-        const gap = parseFloat(getComputedStyle(track).columnGap);
-        const step = cardWidth + gap;
-        const visibleCards = Math.max(1, Math.floor((track.clientWidth + gap) / step));
-        const firstVisible = Math.round(track.scrollLeft / step);
-        const direction = Number(button.dataset.direction);
-        const target = direction < 0 && next.getAttribute('aria-disabled') === 'true'
-          ? Math.ceil(track.scrollLeft / step) - visibleCards
-          : firstVisible + direction * visibleCards;
-        track.scrollTo({
-          left: Math.max(0, target) * step,
-          behavior: reducedMotion.matches ? 'instant' : 'smooth',
-        });
-      });
-    }
-
-    track.addEventListener('scroll', updateControls, { passive: true });
-    new ResizeObserver(updateControls).observe(track);
-    updateControls();
-  }
+  import '../lib/impossible/browse';
 </script>

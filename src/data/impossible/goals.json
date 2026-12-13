@@ -1,0 +1,2135 @@
+[
+  {
+    "id": "O001",
+    "title": "Master",
+    "description": "Earn a master’s degree.",
+    "collection": "academia",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2023-06",
+    "photo": "/images/library/8502875e9bacd0cc2f7b.webp",
+    "original": {
+      "title": "Master",
+      "criterion": "Obtain a Master’s Degree.",
+      "image": "/images/library/8502875e9bacd0cc2f7b.webp",
+      "date": "2023-06"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O002",
+    "title": "Bachelor",
+    "description": "Earn a bachelor’s degree.",
+    "collection": "academia",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2019-05",
+    "photo": "/images/library/04a5252dcd4a6d579fd2.webp",
+    "original": {
+      "title": "Bachelor",
+      "criterion": "Obtain a Bachelor’s Degree.",
+      "image": "/images/library/04a5252dcd4a6d579fd2.webp",
+      "date": "2019-05"
+    },
+    "evidence": "https://seas.yale.edu/news-events/news/congratulations-seas-class-2019",
+    "type": "singular"
+  },
+  {
+    "id": "O004",
+    "title": "Prof-fessional",
+    "description": "Give a guest lecture, then teach a college-level course as an adjunct professor or lecturer.",
+    "collection": "impact",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Prof-fessional",
+      "criterion": "Teach a college-level course as an adjunct professor/lecturer.",
+      "image": "/images/library/05d21aad0e19dad3124a.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O005",
+    "title": "Pretty Lights",
+    "description": "Spend a night beneath the aurora borealis.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2024-12",
+    "photo": "/images/library/ae68cf80a4cbf3d520b7.webp",
+    "original": {
+      "title": "Pretty Lights",
+      "criterion": "Spend a night beneath the stars and the Aurora Borealis.",
+      "image": "/images/library/ae68cf80a4cbf3d520b7.webp",
+      "date": "2024-12"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O006",
+    "title": "How Is It In London?",
+    "description": "Live in London.",
+    "collection": "life",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2024-08",
+    "photo": "/images/library/81cc4ac2bdf0d086e78b.webp",
+    "original": {
+      "title": "How Is It In London?",
+      "criterion": "Live in London.",
+      "image": "/images/library/81cc4ac2bdf0d086e78b.webp",
+      "date": "2024-08"
+    },
+    "related": [
+      "O074"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "O009",
+    "title": "Alas, Poor Yorick!",
+    "description": "Ponder a skull on the ramparts of Elsinore castle (Kronborg).",
+    "collection": "fiction",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2023-09",
+    "photo": "/images/library/490e97ff1f62c596a10c.webp",
+    "original": {
+      "title": "Alas, Poor Yorick!",
+      "criterion": "Ponder a skull on the ramparts of Elsinore castle (Kronborg).",
+      "image": "/images/library/490e97ff1f62c596a10c.webp",
+      "date": "2023-09"
+    },
+    "series": "Hamlet",
+    "type": "singular"
+  },
+  {
+    "id": "O010",
+    "title": "Big Summer Blowout",
+    "description": "Dance to ABBA while eating Swedish Fish in an Ikea in Stockholm.",
+    "collection": "playful",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2023-09",
+    "photo": "/images/library/d18930c7e51d6290a488.webp",
+    "original": {
+      "title": "Big Summer Blowout",
+      "criterion": "Dance to ABBA while eating Swedish Fish in an Ikea in Stockholm.",
+      "image": "/images/library/d18930c7e51d6290a488.webp",
+      "date": "2023-09"
+    },
+    "evidence": "https://photos.app.goo.gl/awzpgUvNBu57MUDD8",
+    "type": "singular"
+  },
+  {
+    "id": "O013",
+    "title": "Graze the Flesh",
+    "description": "(Mis)hear Dragostea Din Tei in Moldova.",
+    "collection": "playful",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2023-08",
+    "photo": "/images/library/cc29dc1992e7962639b8.webp",
+    "original": {
+      "title": "Graze the Flesh",
+      "criterion": "(Mis)hear Dragostea Din Tei in Moldova.",
+      "image": "/images/library/cc29dc1992e7962639b8.webp",
+      "date": "2023-08"
+    },
+    "evidence": "https://photos.app.goo.gl/k9BYgqqphxy7XsQE8",
+    "type": "singular"
+  },
+  {
+    "id": "O014",
+    "title": "Let's Do The Time Warp Again",
+    "description": "Dance to The Time Warp in Transylvania.",
+    "collection": "fiction",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2023-08",
+    "photo": "/images/library/c41b7cdc370b2d0fc676.webp",
+    "original": {
+      "title": "Let's Do The Time Warp Again",
+      "criterion": "Dance to The Time Warp in Transylvania.",
+      "image": "/images/library/c41b7cdc370b2d0fc676.webp",
+      "date": "2023-08"
+    },
+    "evidence": "https://photos.app.goo.gl/89jq2ydYGzFY6kWV9",
+    "series": "The Rocky Horror Picture Show",
+    "type": "singular"
+  },
+  {
+    "id": "O015",
+    "title": "Ring the Bells",
+    "description": "Visit the Game of Thrones filming locations in Dubrovnik.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2023-08",
+    "photo": "/images/library/db7bad4fdf5ac70e9d1e.webp",
+    "original": {
+      "title": "Ring the Bells",
+      "criterion": "Lay waste to the city of Dubrovnik. Or, just enjoy a glass of wine while you imagine blowing up the Sept of Baelor.",
+      "image": "/images/library/db7bad4fdf5ac70e9d1e.webp",
+      "date": "2023-08"
+    },
+    "story": "Lay waste to the city of Dubrovnik. Or, just enjoy a glass of wine while you imagine blowing up the Sept of Baelor.",
+    "series": "Game of Thrones",
+    "type": "singular"
+  },
+  {
+    "id": "O021",
+    "title": "Tikalish",
+    "description": "Be tickled at the ruins of Tikal in Guatemala.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2023-04",
+    "photo": "/images/library/dee0fe648536668839fc.webp",
+    "original": {
+      "title": "Tikalish",
+      "criterion": "Laugh like a maniac in front of the ruins of Tikal, Guatemala.",
+      "image": "/images/library/dee0fe648536668839fc.webp",
+      "date": "2023-04"
+    },
+    "story": "Laugh like a maniac in front of the ruins of Tikal, Guatemala.",
+    "type": "singular"
+  },
+  {
+    "id": "O022",
+    "title": "Circle of Life",
+    "description": "Witness the morning ceremony on the banks of the Ganges in Varanasi.",
+    "collection": "traditions",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2023-02",
+    "photo": "/images/library/0c9f1e8df20fcac76dab.webp",
+    "original": {
+      "title": "Circle of Life",
+      "criterion": "Witness the Morning Ceremony on the banks of the Ganges in Varanasi.",
+      "image": "/images/library/0c9f1e8df20fcac76dab.webp",
+      "date": "2023-02"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O023",
+    "title": "On Wednesdays We Go To India",
+    "description": "Wear pink in front of the Hawa Mahal in Jaipur.",
+    "collection": "playful",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2023-02",
+    "photo": "/images/library/f9770c02e1e8bbc097f1.webp",
+    "original": {
+      "title": "On Wednesdays We Go To India",
+      "criterion": "Wear pink in front of the Hawa Mahal in Jaipur.",
+      "image": "/images/library/f9770c02e1e8bbc097f1.webp",
+      "date": "2023-02"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O024",
+    "title": "Last Respects",
+    "description": "Visit the Taj Mahal.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2023-02",
+    "photo": "/images/library/6a23395ef64105713776.webp",
+    "original": {
+      "title": "Last Respects",
+      "criterion": "Rest in peace before the Taj Mahal.",
+      "image": "/images/library/6a23395ef64105713776.webp",
+      "date": "2023-02"
+    },
+    "story": "Rest in peace before the Taj Mahal.",
+    "type": "singular"
+  },
+  {
+    "id": "O029",
+    "title": "Munch-y See, Munch-y Do",
+    "description": "Scream in sympathy at MUNCH in Oslo.",
+    "collection": "playful",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2022-09",
+    "photo": "/images/library/606334d53b917abf42ba.webp",
+    "original": {
+      "title": "Munch-y See, Munch-y Do",
+      "criterion": "Scream in sympathy at MUNCH in Oslo.",
+      "image": "/images/library/606334d53b917abf42ba.webp",
+      "date": "2022-09"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O030",
+    "title": "Fjord Your Own Path",
+    "description": "Brave the fjords of Bergen.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2022-09",
+    "photo": "/images/library/4e359062b35ee24bb773.webp",
+    "original": {
+      "title": "Fjord Your Own Path",
+      "criterion": "Brave the fjords of Bergen.",
+      "image": "/images/library/4e359062b35ee24bb773.webp",
+      "date": "2022-09"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O033",
+    "title": "When Will You Realize",
+    "description": "Sing the chorus of So Long, Farewell in front of the Vienna Opera House.",
+    "collection": "fiction",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2022-08",
+    "photo": "/images/library/7be1e1ec1b1ab48ce965.webp",
+    "original": {
+      "title": "When Will You Realize",
+      "criterion": "Sing the chorus of So Long, Farewell in front of the Vienna Opera House.",
+      "image": "/images/library/7be1e1ec1b1ab48ce965.webp",
+      "date": "2022-08"
+    },
+    "evidence": "https://photos.app.goo.gl/xpudV8a2NKj9RXgD6",
+    "series": "The Sound of Music",
+    "type": "singular"
+  },
+  {
+    "id": "O035",
+    "title": "Is That Really What My Hair Looks Like From the Back?",
+    "description": "Visit the filming location of Hagrid’s Hut in Scotland.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2022-03",
+    "photo": "/images/library/6cd33aabead09891d535.webp",
+    "original": {
+      "title": "Is That Really What My Hair Looks Like From the Back?",
+      "criterion": "Hide behind a pine tree at Hagrid’s Hut, to avoid being caught by our former selves.",
+      "image": "/images/library/6cd33aabead09891d535.webp",
+      "date": "2022-03"
+    },
+    "story": "Hide behind a pine tree at Hagrid’s Hut, to avoid being caught by our former selves.",
+    "series": "Harry Potter",
+    "type": "singular"
+  },
+  {
+    "id": "O036",
+    "title": "The White Tomb",
+    "description": "Visit the filming location of Dumbledore’s tomb.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2022-03",
+    "photo": "/images/library/f1e5c8b2c0d6fb0303ad.webp",
+    "original": {
+      "title": "The White Tomb",
+      "criterion": "Pay a visit to the grave of Albus Dumbledore.",
+      "image": "/images/library/f1e5c8b2c0d6fb0303ad.webp",
+      "date": "2022-03"
+    },
+    "story": "Pay a visit to the grave of Albus Dumbledore.",
+    "series": "Harry Potter",
+    "type": "singular"
+  },
+  {
+    "id": "O037",
+    "title": "Your Hands Are All Sweaty",
+    "description": "Visit the Hogwarts Express filming location near Fort William.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2022-03",
+    "photo": "/images/library/d8c890fc74389dc36139.webp",
+    "original": {
+      "title": "Your Hands Are All Sweaty",
+      "criterion": "Save Harry from falling to his death onto the tracks of the Hogwarts Express (Fort William, Scotland).",
+      "image": "/images/library/d8c890fc74389dc36139.webp",
+      "date": "2022-03"
+    },
+    "story": "Save Harry from falling to his death onto the tracks of the Hogwarts Express (Fort William, Scotland).",
+    "series": "Harry Potter",
+    "type": "singular"
+  },
+  {
+    "id": "O038",
+    "title": "Still Young",
+    "description": "Look out over the Old Man of Storr.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2022-03",
+    "photo": "/images/library/c2f3f8c42378a5c51047.webp",
+    "original": {
+      "title": "Still Young",
+      "criterion": "Look out over the Old Man of Storr.",
+      "image": "/images/library/c2f3f8c42378a5c51047.webp",
+      "date": "2022-03"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O039",
+    "title": "Ahhhhhhhhhhhhhhh-vadakedavra",
+    "description": "Visit the filming location of Tom Riddle’s grave.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2022-03",
+    "photo": "/images/library/6ee9b7150bebb0f94cf1.webp",
+    "original": {
+      "title": "Ahhhhhhhhhhhhhhh-vadakedavra",
+      "criterion": "Visit the grave of the Dark Lord’s father.",
+      "image": "/images/library/6ee9b7150bebb0f94cf1.webp",
+      "date": "2022-03"
+    },
+    "story": "Visit the grave of the Dark Lord’s father.",
+    "series": "Harry Potter",
+    "type": "singular"
+  },
+  {
+    "id": "O040",
+    "title": "Caffeinated",
+    "description": "Enjoy Colombian coffee on the coffee plantation on which it was grown.",
+    "collection": "traditions",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2022-01",
+    "photo": "/images/library/62e8350be5ebdb3a95d7.webp",
+    "original": {
+      "title": "Caffeinated",
+      "criterion": "Enjoy Colombian coffee on the coffee plantation on which it was grown.",
+      "image": "/images/library/62e8350be5ebdb3a95d7.webp",
+      "date": "2022-01"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O043",
+    "title": "New Soundtrack",
+    "description": "Live in New York City.",
+    "collection": "life",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2021-06",
+    "photo": "/images/library/5f3f33b233c27e5923ae.webp",
+    "original": {
+      "title": "New Soundtrack",
+      "criterion": "Live in New York City.",
+      "image": "/images/library/5f3f33b233c27e5923ae.webp",
+      "date": "2021-06"
+    },
+    "related": [
+      "O074"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "O044",
+    "title": "Shoulders of Giants",
+    "description": "Walk the Giant’s Causeway.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2019-03",
+    "photo": "/images/library/6cbbfda2dbf02d6aa230.webp",
+    "original": {
+      "title": "Shoulders of Giants",
+      "criterion": "Walk the Giant’s Causeway.",
+      "image": "/images/library/6cbbfda2dbf02d6aa230.webp",
+      "date": "2019-03"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O045",
+    "title": "You Win Or You Die",
+    "description": "Visit the Winterfell filming location at Castle Ward.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2019-03",
+    "photo": "/images/library/298da8b7ca7cf0a4d44b.webp",
+    "original": {
+      "title": "You Win Or You Die",
+      "criterion": "Visit the grounds of Winterfell (Castle Ward).",
+      "image": "/images/library/298da8b7ca7cf0a4d44b.webp",
+      "date": "2019-03"
+    },
+    "story": "Visit the grounds of Winterfell (Castle Ward).",
+    "series": "Game of Thrones",
+    "type": "singular"
+  },
+  {
+    "id": "O047",
+    "title": "Goddess of Wisdom",
+    "description": "Visit the Parthenon in Athens.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2018-03",
+    "photo": "/images/library/ac979b590fb7168a129d.webp",
+    "original": {
+      "title": "Goddess of Wisdom",
+      "criterion": "Sacrifice to Athena at the Parthenon of Greece.",
+      "image": "/images/library/ac979b590fb7168a129d.webp",
+      "date": "2018-03"
+    },
+    "story": "Sacrifice to Athena at the Parthenon of Greece.",
+    "type": "singular"
+  },
+  {
+    "id": "O048",
+    "title": "La Vie En Rose",
+    "description": "Live in Paris. This chapter falls outside my three-country goal.",
+    "collection": "life",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2016-07",
+    "photo": "/images/library/a7ca455c86e84657c41f.webp",
+    "original": {
+      "title": "La Vie En Rose",
+      "criterion": "Live in Paris.",
+      "image": "/images/library/a7ca455c86e84657c41f.webp",
+      "date": "2016-07"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O049",
+    "title": "Wisdom of the Mountains",
+    "description": "Reach the lookout overlooking Machu Picchu.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2010-07",
+    "photo": "/images/library/b372094eccacfd799920.webp",
+    "original": {
+      "title": "Wisdom of the Mountains",
+      "criterion": "Summit the lookout over Macchu Picchu.",
+      "image": "/images/library/b372094eccacfd799920.webp",
+      "date": "2010-07"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O050",
+    "title": "Angkor Management",
+    "description": "Explore Angkor Thom in Cambodia.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2008-06",
+    "photo": "/images/library/82ceec03d5a433e06e85.webp",
+    "original": {
+      "title": "Angkor Management",
+      "criterion": "Make love, not hate, at Angkor Thom.",
+      "image": "/images/library/82ceec03d5a433e06e85.webp",
+      "date": "2008-06"
+    },
+    "story": "Make love, not hate, at Angkor Thom.",
+    "type": "singular"
+  },
+  {
+    "id": "O051",
+    "title": "Aligned",
+    "description": "Observe the summer solstice at Stonehenge.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Aligned",
+      "criterion": "Observe the alignment of shadows at Stonehenge during a solstice.",
+      "image": "/images/library/8c869275906efba2d90a.webp"
+    },
+    "event": {
+      "name": "Stonehenge Summer Solstice",
+      "location": "Stonehenge, UK",
+      "window": "June solstice",
+      "month": 6
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O052",
+    "title": "All-American",
+    "description": "Visit every country in the Americas.",
+    "collection": "world",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "All-American",
+      "criterion": "Visit every country in the Americas.",
+      "image": "/images/library/d707600c88c0d68456f6.webp"
+    },
+    "related": [
+      "N028"
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O053",
+    "title": "Bioluminescent",
+    "description": "Explore a cave or grotto illuminated by glow-worms, such as those in Australia or New Zealand.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Bioluminescent",
+      "criterion": "Explore the glow worm caves (Australia).",
+      "image": "/images/library/ec1a5ba411aefc706463.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O054",
+    "title": "Bless The Rains",
+    "description": "Sing along to Africa by Toto during a rainstorm in Africa.",
+    "collection": "playful",
+    "tier": "side",
+    "status": "Open",
+    "original": {
+      "title": "Bless The Rains",
+      "criterion": "Sing along to Africa by Toto during a rainstorm in Africa.",
+      "image": "/images/library/5a4f3f3c0b7320389c69.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O055",
+    "title": "Comissão de Frente",
+    "description": "Attend Carnival in Rio de Janeiro.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Comissão de Frente",
+      "criterion": "Attend Carnival in Rio.",
+      "image": "/images/library/59b30cc2dbade614ba19.webp"
+    },
+    "event": {
+      "name": "Rio Carnival",
+      "location": "Rio de Janeiro, Brazil",
+      "window": "February–March, movable",
+      "month": 2
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O057",
+    "title": "End of the World",
+    "description": "Visit Tierra del Fuego.",
+    "collection": "journeys",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "End of the World",
+      "criterion": "Visit La Tierra Del Fuego, Patagonia.",
+      "image": "/images/library/cd7019f7c6024d86adac.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O058",
+    "title": "Fat Tuesday",
+    "description": "Attend Mardi Gras in New Orleans.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Fat Tuesday",
+      "criterion": "Experience Mardi Gras in New Orleans.",
+      "image": "/images/library/f2b626b635e3797cb5ea.webp"
+    },
+    "event": {
+      "name": "Mardi Gras",
+      "location": "New Orleans, USA",
+      "window": "February–March, movable",
+      "month": 2
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O059",
+    "title": "Free Elf",
+    "description": "Visit the filming location of Dobby’s grave in Pembrokeshire.",
+    "collection": "fiction",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Free Elf",
+      "criterion": "Pay respects to Dobby’s grave, Pembrokshire.",
+      "image": "/images/library/41571740cd28f8fdc1fd.webp"
+    },
+    "series": "Harry Potter",
+    "type": "singular"
+  },
+  {
+    "id": "O061",
+    "title": "Inflated Ego",
+    "description": "Take a hot-air balloon flight over Cappadocia.",
+    "collection": "airborne",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Inflated Ego",
+      "criterion": "Ride in a hot-air balloon during the Cappadocia Balloon Festival.",
+      "image": "/images/library/43974170c68b94724a5a.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O063",
+    "title": "Not Dead Yet",
+    "description": "Float in the Dead Sea.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Not Dead Yet",
+      "criterion": "Float in the Dead Sea.",
+      "image": "/images/library/6e270cf3ee928416241b.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O064",
+    "title": "Orient Express",
+    "description": "Visit every country in Asia.",
+    "collection": "world",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Orient Express",
+      "criterion": "Visit every country in Asia.",
+      "image": "/images/library/f9bca3f415d1d84f6400.webp"
+    },
+    "related": [
+      "N028"
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O065",
+    "title": "Pieces of 7",
+    "description": "Visit all 7 continents.",
+    "collection": "world",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Pieces of 7",
+      "criterion": "Visit all 7 continents.",
+      "image": "/images/library/2bbcd7613807094fd9af.webp"
+    },
+    "aliases": [
+      {
+        "id": "N027",
+        "title": "The Final Frontier",
+        "description": "Set foot on Antarctica.",
+        "collection": "journeys"
+      }
+    ],
+    "related": [
+      "N028"
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O066",
+    "title": "Plated",
+    "description": "Snorkel or dive in Iceland’s Silfra fissure.",
+    "collection": "underwater",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Plated",
+      "criterion": "Swim in the Silfra Fissure (Iceland).",
+      "image": "/images/library/5165363bed5056e8da2c.webp"
+    },
+    "related": [
+      "O092"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "O067",
+    "title": "P Sherman 42 Wallaby Way Sydney",
+    "description": "Snorkel on the Great Barrier Reef.",
+    "collection": "underwater",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "P Sherman 42 Wallaby Way Sydney",
+      "criterion": "Snorkel in the Great Barrier Reef.",
+      "image": "/images/library/8e3126b1911ce05858af.webp"
+    },
+    "related": [
+      "O092"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "O068",
+    "title": "Sandblasted",
+    "description": "Visit the Pyramids of Giza and ride a camel there as an additional milestone.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Sandblasted",
+      "criterion": "Ride a camel around the Pyramids of Egypt.",
+      "image": "/images/library/d6c158e809e49af05ae5.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O069",
+    "title": "Snakes? You're On Your Own",
+    "description": "Visit the Treasury of Petra and recreate an Indiana Jones pose as an optional flourish.",
+    "collection": "ancient",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Snakes? You're On Your Own",
+      "criterion": "Pose like Indiana Jones at the Treasury of Petra.",
+      "image": "/images/library/4ca79e1bfd6046d0df99.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O070",
+    "title": "Star-Spangled",
+    "description": "Visit every state in the US.",
+    "collection": "world",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Star-Spangled",
+      "criterion": "Visit every state in the US.",
+      "image": "/images/library/e2d16005998328a0ba23.webp"
+    },
+    "type": "checklist"
+  },
+  {
+    "id": "O072",
+    "title": "Tour de Europe",
+    "description": "Visit every country in Europe.",
+    "collection": "world",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Tour de Europe",
+      "criterion": "Visit every country in Europe.",
+      "image": "/images/library/3a0bd1bbfb0485b7d778.webp"
+    },
+    "related": [
+      "N028"
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O073",
+    "title": "Waterlogged",
+    "description": "Swim in each of the five oceans.",
+    "collection": "world",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Waterlogged",
+      "criterion": "Swim in all 7 oceans.",
+      "image": "/images/library/dfa67f6e88717ab72e5c.webp"
+    },
+    "type": "checklist"
+  },
+  {
+    "id": "O074",
+    "title": "Worldly",
+    "description": "Live in three different countries.",
+    "collection": "life",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Worldly",
+      "criterion": "Live in 3 different countries.",
+      "image": "/images/library/81542efc487ca6739d00.webp"
+    },
+    "story": "Two countries qualify so far. I still count Paris as a memory.",
+    "related": [
+      "O006",
+      "O043"
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O075",
+    "title": "Gun Show",
+    "description": "Perform 1, 3, 5 and 10 consecutive muscle-ups.",
+    "collection": "calisthenics",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Gun Show",
+      "criterion": "Perform a muscle-up.",
+      "image": "/images/library/8ba119b14e48a3b78af5.webp",
+      "date": "2022-09"
+    },
+    "evidence": "https://photos.app.goo.gl/pjk3y6iFGPin14cZA",
+    "story": "Three in a row. The variation and form weren’t recorded.",
+    "type": "progressive"
+  },
+  {
+    "id": "O076",
+    "title": "Dead Serious",
+    "description": "Deadlift 1.5×, 2×, 2.5× and 3× bodyweight for one repetition.",
+    "collection": "strength",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Dead Serious",
+      "criterion": "Achieve a 3x bodyweight deadlift.",
+      "image": "/images/library/f70770a87993f8d3a008.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O077",
+    "title": "Sit Down",
+    "description": "Squat 1×, 1.5×, 2× and 2.5× bodyweight for one repetition.",
+    "collection": "strength",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Sit Down",
+      "criterion": "Achieve a 2.5x bodyweight squat.",
+      "image": "/images/library/c03d2e499ad40e35ec9c.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O078",
+    "title": "Do You Even Lift?",
+    "description": "Bench press 1×, 1.25×, 1.5×, 1.75× and 2× bodyweight for one repetition.",
+    "collection": "strength",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Do You Even Lift?",
+      "criterion": "Achieve a 2x bodyweight bench press.",
+      "image": "/images/library/5deac41568cd58655135.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O079",
+    "title": "Runner's High",
+    "description": "Run 5 km, 10 km, a half marathon and a marathon.",
+    "collection": "sport",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Runner's High",
+      "criterion": "Complete a marathon.",
+      "image": "/images/library/f2cb555252d9a977f27a.webp"
+    },
+    "story": "My longest recorded run was 10 km. Race format and time unknown.",
+    "type": "progressive"
+  },
+  {
+    "id": "O080",
+    "title": "Flipping Out",
+    "description": "Land four unassisted tumbling skills on their respective surfaces.",
+    "collection": "gymnastics",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Flipping Out",
+      "criterion": "Perform a standing backflip.",
+      "image": "/images/library/033260a8929e0f0b99a7.webp"
+    },
+    "type": "checklist"
+  },
+  {
+    "id": "O081",
+    "title": "A Different Perspective",
+    "description": "Hold a freestanding handstand for 10, 30, 60 and 120 seconds.",
+    "collection": "gymnastics",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "A Different Perspective",
+      "criterion": "Perform a freestanding handstand for at least 30 seconds.",
+      "image": "/images/library/964e072bf15299290696.webp"
+    },
+    "story": "I recorded ten seconds. Whether the hold was freestanding is unconfirmed.",
+    "type": "progressive"
+  },
+  {
+    "id": "O082",
+    "title": "Ouch",
+    "description": "Perform the left and right front splits and middle splits, tracked independently.",
+    "collection": "gymnastics",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Ouch",
+      "criterion": "Perform the splits.",
+      "image": "/images/library/d0e2ef8ace02ae536c37.webp"
+    },
+    "type": "checklist"
+  },
+  {
+    "id": "O083",
+    "title": "97...98...99...",
+    "description": "Perform 25, 50, 75 and 100 consecutive strict push-ups.",
+    "collection": "calisthenics",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "97...98...99...",
+      "criterion": "Perform 100 push-ups in a single set.",
+      "image": "/images/library/9b776484c0eb74bdc332.webp"
+    },
+    "story": "One unbroken set, keeping a straight body from chest to floor through full arm extension.",
+    "type": "progressive"
+  },
+  {
+    "id": "O084",
+    "title": "Look Ma, No Hands!",
+    "description": "Perform 10, 15 and 20 strict two-arm pull-ups, then a strict one-arm pull-up on each side.",
+    "collection": "calisthenics",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Look Ma, No Hands!",
+      "criterion": "Perform a one-arm pull up (on each side).",
+      "image": "/images/library/cad8cb3c062b34e17de5.webp"
+    },
+    "story": "Each strict rep starts at a dead hang and finishes with my chin over the bar, without kipping.",
+    "aliases": [
+      {
+        "id": "N041",
+        "title": "Hang in There",
+        "description": "Perform 10 → 15 → 20 strict pull-ups.",
+        "collection": "calisthenics"
+      }
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O085",
+    "title": "Dance With Somebody",
+    "description": "Attend a social dance, attend ten social dances, then perform a choreographed dance publicly or enter a competition.",
+    "collection": "perform",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Dance With Somebody",
+      "criterion": "Attend a social dancing event.",
+      "image": "/images/library/572bca090c981563fe1a.webp",
+      "date": "2022-05"
+    },
+    "story": "My first milestone was simply turning up to a social dance.",
+    "aliases": [
+      {
+        "id": "N046",
+        "title": "Strictly Come Dancing",
+        "description": "Perform a choreographed dance publicly or enter a competition.",
+        "collection": "perform"
+      }
+    ],
+    "type": "progressive"
+  },
+  {
+    "id": "O086",
+    "title": "So I Showed Up At Your Party",
+    "description": "Learn to play a complete song on guitar, then perform a three-song live set for an audience.",
+    "collection": "perform",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "So I Showed Up At Your Party",
+      "criterion": "Learn to play betty on acoustic guitar.",
+      "image": "/images/library/82d7d4662d6e01d0e419.webp",
+      "date": "2021-07"
+    },
+    "evidence": "https://photos.app.goo.gl/2dFY1g6F2Z6dYS7V8",
+    "story": "The first song was “betty”, on acoustic guitar.",
+    "type": "progressive"
+  },
+  {
+    "id": "O087",
+    "title": "I Am Not Left Handed",
+    "description": "Obtain a stage combat certification.",
+    "collection": "stage",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2020-02",
+    "photo": "/images/library/ca0c97e80ac659300e1a.webp",
+    "original": {
+      "title": "I Am Not Left Handed",
+      "criterion": "Obtain a stage combat certification.",
+      "image": "/images/library/ca0c97e80ac659300e1a.webp",
+      "date": "2020-02"
+    },
+    "evidence": "https://photos.app.goo.gl/5TnYGD7gnQXoiUSy9",
+    "type": "singular"
+  },
+  {
+    "id": "O088",
+    "title": "En Garde!",
+    "description": "Win a structured fencing bout against a trained opponent, then win a bout at an organized competition.",
+    "collection": "sport",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "En Garde!",
+      "criterion": "Win a fencing match against a trained opponent.",
+      "image": "/images/library/19773309751c6eff73cf.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O089",
+    "title": "Kida",
+    "description": "Earn a P1 Krav Maga certification (or equivalent) and progress to the next qualification level.",
+    "collection": "sport",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Kida",
+      "criterion": "Achieve a P1 Krav Maga certification.",
+      "image": "/images/library/bf86a24efc8870c72990.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O090",
+    "title": "Rise",
+    "description": "Send a V3, V5, V7 and V9 boulder problem, recording the grade system and indoor/outdoor context.",
+    "collection": "sport",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Rise",
+      "criterion": "Complete a V5 climbing course.",
+      "image": "/images/library/2b0d97d135a0928c9a24.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O092",
+    "title": "Submerged",
+    "description": "Earn an Open Water certification and an Advanced Open Water certification.",
+    "collection": "practical",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Submerged",
+      "criterion": "Become SCUBA certified.",
+      "image": "/images/library/a6f519b26b0eabcde9d6.webp"
+    },
+    "related": [
+      "O066",
+      "O067"
+    ],
+    "type": "progressive"
+  },
+  {
+    "id": "O093",
+    "title": "You're a Wizard, Zeb",
+    "description": "Perform three magic tricks for at least five people, then a 10-minute act and a 30-minute show.",
+    "collection": "perform",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "You're a Wizard, Zeb",
+      "criterion": "Perform 3 magic tricks to an audience of at least 5.",
+      "image": "/images/library/89dd82cf95fa2f959f64.webp"
+    },
+    "type": "progressive"
+  },
+  {
+    "id": "O094",
+    "title": "Be Our Guest",
+    "description": "Attend Le Grand Bal Masqué at Versailles.",
+    "collection": "balls",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2026-06",
+    "photo": "/images/library/c300896fc50a7f7d6ce8.webp",
+    "original": {
+      "title": "Be Our Guest",
+      "criterion": "Attend Le Grand Bal Masqué at Versailles.",
+      "image": "/images/library/c300896fc50a7f7d6ce8.webp",
+      "date": "2026-06"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O095",
+    "title": "Don't Touch Me Tomato",
+    "description": "Attend La Tomatina.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2025-08",
+    "photo": "/images/library/895476f270110c2b8a2d.webp",
+    "original": {
+      "title": "Don't Touch Me Tomato",
+      "criterion": "Attend La Tomatina.",
+      "image": "/images/library/895476f270110c2b8a2d.webp",
+      "date": "2025-08"
+    },
+    "event": {
+      "name": "La Tomatina",
+      "location": "Buñol, Spain",
+      "window": "Late August",
+      "month": 8
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O096",
+    "title": "At Last I See The Light",
+    "description": "Attend Festa de São João in Porto.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2025-06",
+    "photo": "/images/library/55f9148b4c379366b7fa.webp",
+    "original": {
+      "title": "At Last I See The Light",
+      "criterion": "Attend Festa de São João in Porto.",
+      "image": "/images/library/55f9148b4c379366b7fa.webp",
+      "date": "2025-06"
+    },
+    "event": {
+      "name": "São João",
+      "location": "Porto, Portugal",
+      "window": "June 23–24",
+      "month": 6
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O097",
+    "title": "Prost",
+    "description": "Attend Oktoberfest.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2024-09",
+    "photo": "/images/library/aeadc3d231b84c5c7a86.webp",
+    "original": {
+      "title": "Prost",
+      "criterion": "Attend Oktoberfest.",
+      "image": "/images/library/aeadc3d231b84c5c7a86.webp",
+      "date": "2024-09"
+    },
+    "event": {
+      "name": "Oktoberfest",
+      "location": "Munich, Germany",
+      "window": "September–October",
+      "month": 9
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O098",
+    "title": "Fringe",
+    "description": "Attend Edinburgh Fringe Festival.",
+    "collection": "spectacle",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2024-08",
+    "photo": "/images/library/01415e578d15e319299c.webp",
+    "original": {
+      "title": "Fringe",
+      "criterion": "Attend Edinburgh Fringe Festival.",
+      "image": "/images/library/01415e578d15e319299c.webp",
+      "date": "2024-08"
+    },
+    "related": [
+      "N043"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "O099",
+    "title": "What Fools These Mortals Be",
+    "description": "Attend midsommar in Sweden.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2024-06",
+    "photo": "/images/library/4f3e9c3f30c29b0f7346.webp",
+    "original": {
+      "title": "What Fools These Mortals Be",
+      "criterion": "Attend midsommar in Sweden.",
+      "image": "/images/library/4f3e9c3f30c29b0f7346.webp",
+      "date": "2024-06"
+    },
+    "event": {
+      "name": "Midsommar",
+      "location": "Sweden",
+      "window": "Late June, variable",
+      "month": 6
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O100",
+    "title": "Gratulerer med dagen",
+    "description": "Attend Syttende Mai in Norway.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2024-05",
+    "photo": "/images/library/bdcf18c64000941ac094.webp",
+    "original": {
+      "title": "Gratulerer med dagen",
+      "criterion": "Attend Syttende Mai in Norway.",
+      "image": "/images/library/bdcf18c64000941ac094.webp",
+      "date": "2024-05"
+    },
+    "event": {
+      "name": "Syttende Mai",
+      "location": "Norway",
+      "window": "May 17",
+      "month": 5
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O101",
+    "title": "Syzygy",
+    "description": "Witness 1, 3, 5 and 10 total solar eclipses.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "Syzygy",
+      "criterion": "Witness a total solar eclipse.",
+      "image": "/images/library/3aab953191de2e9f8b24.webp",
+      "date": "2024-04"
+    },
+    "type": "counter"
+  },
+  {
+    "id": "O102",
+    "title": "Lovin' [Her] Was Red",
+    "description": "Attend a Taylor Swift concert (floor seats).",
+    "collection": "spectacle",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2023-05",
+    "photo": "/images/library/4d73d8bdd7f739390aa0.webp",
+    "original": {
+      "title": "Lovin' [Her] Was Red",
+      "criterion": "Attend a Taylor Swift concert (floor seats).",
+      "image": "/images/library/4d73d8bdd7f739390aa0.webp"
+    },
+    "story": "Floor seats for the second New York area show of the Eras Tour. May 27, 2023 is the likely date, still unconfirmed.",
+    "type": "singular"
+  },
+  {
+    "id": "O103",
+    "title": "There's No Business...",
+    "description": "See 50, 100, 200 and 500 distinct theatre titles across all venues.",
+    "collection": "spectacle",
+    "tier": "main",
+    "status": "In progress",
+    "original": {
+      "title": "There's No Business...",
+      "criterion": "Attend 50 Broadway shows.",
+      "image": "/images/library/404037e8b5394c418e39.webp",
+      "date": "2022-11"
+    },
+    "story": "I hit my original goal of 50 Broadway shows in November 2022. These days I count each title once, wherever I see it.",
+    "aliases": [
+      {
+        "id": "N034",
+        "title": "All the World’s a Stage",
+        "description": "Attend 50, 100, 200 and 500 distinct theatrical works by title.",
+        "collection": "spectacle"
+      }
+    ],
+    "type": "counter"
+  },
+  {
+    "id": "O107",
+    "title": "Hope You Find Your Dad",
+    "description": "Re-enact Elf in New York City during Christmas.",
+    "collection": "fiction",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2021-12",
+    "photo": "/images/library/280dafe3173699535650.webp",
+    "original": {
+      "title": "Hope You Find Your Dad",
+      "criterion": "Re-enact Elf in New York City during Christmas.",
+      "image": "/images/library/280dafe3173699535650.webp",
+      "date": "2021-12"
+    },
+    "evidence": "https://www.tiktok.com/@marketmar5/video/7045343178769173806?_r=1&_t=8RxRvDFqzaF",
+    "series": "Elf",
+    "type": "singular"
+  },
+  {
+    "id": "O108",
+    "title": "Alphabet City",
+    "description": "Ride every subway line in New York City.",
+    "collection": "playful",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2021-11",
+    "photo": "/images/library/59f0f60ee8668c85631a.webp",
+    "original": {
+      "title": "Alphabet City",
+      "criterion": "Ride every subway line in New York City.",
+      "image": "/images/library/59f0f60ee8668c85631a.webp",
+      "date": "2021-11"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O109",
+    "title": "Googler",
+    "description": "Work at Google.",
+    "collection": "research",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2019-07",
+    "photo": "/images/library/e6435f67969a3962bb51.webp",
+    "original": {
+      "title": "Googler",
+      "criterion": "Work at Google.",
+      "image": "/images/library/e6435f67969a3962bb51.webp",
+      "date": "2019-07"
+    },
+    "evidence": "/achievement-library/",
+    "type": "singular"
+  },
+  {
+    "id": "O110",
+    "title": "Big Balloons",
+    "description": "Watch the Macy’s Thanksgiving Day Parade.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2016-11",
+    "photo": "/images/library/e0a9ca8b3d7125268412.webp",
+    "original": {
+      "title": "Big Balloons",
+      "criterion": "Watch the Macy’s Thanksgiving Day Parade.",
+      "image": "/images/library/e0a9ca8b3d7125268412.webp",
+      "date": "2016-11"
+    },
+    "event": {
+      "name": "Macy’s Thanksgiving Day Parade",
+      "location": "New York City, USA",
+      "window": "Fourth Thursday in November",
+      "month": 11
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O111",
+    "title": "Thank You For Coming",
+    "description": "Give a TEDx talk.",
+    "collection": "impact",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2014-05",
+    "photo": "/images/library/311bab5f117452149e91.webp",
+    "original": {
+      "title": "Thank You For Coming",
+      "criterion": "Give a TEDx talk.",
+      "image": "/images/library/311bab5f117452149e91.webp",
+      "date": "2014-05"
+    },
+    "evidence": "https://www.youtube.com/watch?v=mh9qhKg9S9o",
+    "type": "singular"
+  },
+  {
+    "id": "O113",
+    "title": "Levitating",
+    "description": "Take a zero-g flight.",
+    "collection": "airborne",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Levitating",
+      "criterion": "Take a zero-g flight.",
+      "image": "/images/library/79a3e9876801f1e4d8ae.webp"
+    },
+    "type": "singular"
+  },
+  {
+    "id": "O114",
+    "title": "The Big Screen",
+    "description": "Make a substantive national television appearance or play a credited role in a professionally released film or television production.",
+    "collection": "stage",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "The Big Screen",
+      "criterion": "Appear on national television.",
+      "image": "/images/library/c7d3c141638a9a67de86.webp"
+    },
+    "aliases": [
+      {
+        "id": "N048",
+        "title": "Lights, Camera, Action",
+        "description": "Act in a professionally released production.",
+        "collection": "stage"
+      }
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "O115",
+    "title": "Like a Boss",
+    "description": "Launch a business, earn first revenue, reach profitability, then demonstrate sustainable operations.",
+    "collection": "business",
+    "tier": "main",
+    "status": "Open",
+    "original": {
+      "title": "Like a Boss",
+      "criterion": "Start a business.",
+      "image": "/images/library/971d15746fe165642831.webp"
+    },
+    "aliases": [
+      {
+        "id": "N057",
+        "title": "Night at the Roxbury",
+        "description": "Open and operate my own nightlife venue.",
+        "collection": "business"
+      }
+    ],
+    "type": "progressive"
+  },
+  {
+    "id": "N001",
+    "title": "Long Live the King",
+    "description": "Experience King’s Day in Amsterdam, Netherlands.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "King’s Day",
+      "location": "Amsterdam, Netherlands",
+      "window": "April 27, Sunday exception",
+      "month": 4
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N002",
+    "title": "Soaked",
+    "description": "Experience Vardavar in Yerevan, Armenia.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Vardavar",
+      "location": "Yerevan, Armenia",
+      "window": "98 days after Easter, variable",
+      "month": 0
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N003",
+    "title": "Nightmare Before Christmas",
+    "description": "Experience Krampusnacht in Vienna, Austria.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Krampusnacht",
+      "location": "Vienna, Austria",
+      "window": "December 5 (local event dates vary)",
+      "month": 12
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N004",
+    "title": "Fireball",
+    "description": "Experience Burning Man in Black Rock Desert, Nevada, USA.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Burning Man",
+      "location": "Black Rock Desert, Nevada, USA",
+      "window": "Late August–early September",
+      "month": 8
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N005",
+    "title": "Happy Deathday",
+    "description": "Experience Día de los Muertos in Mexico City, Mexico.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Día de los Muertos",
+      "location": "Mexico City, Mexico",
+      "window": "November 1–2",
+      "month": 11
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N006",
+    "title": "Ashes to Ashes",
+    "description": "Experience Las Fallas in Valencia, Spain.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Las Fallas",
+      "location": "Valencia, Spain",
+      "window": "March 15–19",
+      "month": 3
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N007",
+    "title": "Kölsch and the Gang",
+    "description": "Experience Karneval in Cologne, Germany.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Karneval",
+      "location": "Cologne, Germany",
+      "window": "February–March, movable",
+      "month": 2
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N008",
+    "title": "The Sound of Music",
+    "description": "Experience Fête de la Musique in France.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Fête de la Musique",
+      "location": "France",
+      "window": "June 21",
+      "month": 6
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N009",
+    "title": "Giddy Up!",
+    "description": "Experience Calgary Stampede in Calgary, Canada.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Calgary Stampede",
+      "location": "Calgary, Canada",
+      "window": "July, edition-specific dates",
+      "month": 7
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N010",
+    "title": "In the Pink",
+    "description": "Experience Šaltibarščiai Festival in Vilnius, Lithuania.",
+    "collection": "festival",
+    "tier": "side",
+    "status": "Completed",
+    "date": "2024",
+    "event": {
+      "name": "Šaltibarščiai Festival",
+      "location": "Vilnius, Lithuania",
+      "window": "Late May/June, variable",
+      "month": 5
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N011",
+    "title": "Let Them Eat Cake",
+    "description": "Experience Fête nationale (14 juillet) in Paris, France.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "date": "2016",
+    "event": {
+      "name": "Fête nationale (14 juillet)",
+      "location": "Paris, France",
+      "window": "July 14",
+      "month": 7
+    },
+    "editions": [
+      "2016",
+      "2025"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "N013",
+    "title": "Holi Moly!",
+    "description": "Celebrate Holi in India and take part in the festival of colours.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Holi",
+      "location": "India",
+      "window": "February–March",
+      "month": 2
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N014",
+    "title": "Behind the Mask",
+    "description": "Attend Venice Carnival and optionally attend a costumed masquerade during the same visit.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Venice Carnival",
+      "location": "Venice, Italy",
+      "window": "February–March",
+      "month": 2
+    },
+    "aliases": [
+      {
+        "id": "N036",
+        "title": "Silk and Scandal",
+        "description": "Attend a masquerade during Venice Carnival.",
+        "collection": "balls"
+      }
+    ],
+    "related": [
+      "N074"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "N021",
+    "title": "You Are My Sunshine",
+    "description": "Experience the Yi Peng lantern festival in Chiang Mai, Thailand.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Yi Peng",
+      "location": "Chiang Mai, Thailand",
+      "window": "November, variable",
+      "month": 11
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N028",
+    "title": "Been There, Done That",
+    "description": "Visit 50, 75, 100, 150 and ultimately all 195 countries.",
+    "collection": "world",
+    "tier": "main",
+    "status": "In progress",
+    "story": "I count a visit once I’ve been on the ground beyond airport transit. I use the 193 UN members and two observer states, counting the UK once and tracking Taiwan separately.",
+    "related": [
+      "O052",
+      "O064",
+      "O072",
+      "O065"
+    ],
+    "type": "counter"
+  },
+  {
+    "id": "N029",
+    "title": "Around the World in More Than 80 Days",
+    "description": "Circumnavigate the globe without flying.",
+    "collection": "journeys",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N031",
+    "title": "The Sun Also Rises (and Never Sets)",
+    "description": "Experience 24-hour daylight above the Arctic Circle.",
+    "collection": "nature",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N037",
+    "title": "It’s Beginning to Look a Lot Like Christmas",
+    "description": "Visit Christmas markets in 25, 50 and 100 distinct cities.",
+    "collection": "traditions",
+    "tier": "main",
+    "status": "In progress",
+    "type": "counter"
+  },
+  {
+    "id": "N038",
+    "title": "Flag Me Down",
+    "description": "Hold a human flag for 5, 10 and 20 seconds.",
+    "collection": "calisthenics",
+    "tier": "main",
+    "status": "Open",
+    "type": "progressive"
+  },
+  {
+    "id": "N039",
+    "title": "Planes of Existence",
+    "description": "Hold tuck, advanced tuck, straddle and full planches for five seconds each.",
+    "collection": "calisthenics",
+    "tier": "main",
+    "status": "Open",
+    "type": "progressive"
+  },
+  {
+    "id": "N043",
+    "title": "Fringe Benefits",
+    "description": "Perform at Edinburgh Fringe.",
+    "collection": "stage",
+    "tier": "main",
+    "status": "Open",
+    "related": [
+      "O098"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "N044",
+    "title": "To Be or Not to Be",
+    "description": "Perform in a Shakespeare production.",
+    "collection": "stage",
+    "tier": "main",
+    "status": "Open",
+    "related": [
+      "N067"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "N047",
+    "title": "Once Upon a Time",
+    "description": "Finish and publish a work of fiction.",
+    "collection": "creative",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N050",
+    "title": "Lost in Translation",
+    "description": "Reach C1 in each chosen non-native language.",
+    "collection": "mastery",
+    "tier": "main",
+    "status": "Open",
+    "story": "I track each language separately using the CEFR or equivalent.",
+    "type": "progressive"
+  },
+  {
+    "id": "N054",
+    "title": "Hello, World!",
+    "description": "Build a product that reaches 100, 1,000 and 10,000 genuine users.",
+    "collection": "build",
+    "tier": "main",
+    "status": "Open",
+    "type": "counter"
+  },
+  {
+    "id": "N055",
+    "title": "Publish or Perish",
+    "description": "Publish an original research contribution in a peer-reviewed venue or a publicly accessible research publication.",
+    "collection": "research",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N059",
+    "title": "The Z List",
+    "description": "Host 10, 25, 50 and 100 Project Z events.",
+    "collection": "projectz",
+    "tier": "main",
+    "status": "In progress",
+    "related": [
+      "N060"
+    ],
+    "type": "counter"
+  },
+  {
+    "id": "N060",
+    "title": "The More the Merrier",
+    "description": "Host a Project Z event with 50, then 100, then 250 Going RSVPs.",
+    "collection": "projectz",
+    "tier": "main",
+    "status": "In progress",
+    "story": "Going RSVPs measure responses. Actual turnout and the largest single event are unknown.",
+    "related": [
+      "N059"
+    ],
+    "type": "counter"
+  },
+  {
+    "id": "N062",
+    "title": "Pay It Forward",
+    "description": "Mentor 5, 10 and 25 distinct people through a sustained mentoring relationship.",
+    "collection": "impact",
+    "tier": "main",
+    "status": "Open",
+    "type": "counter"
+  },
+  {
+    "id": "N064",
+    "title": "The Road Less Travelled",
+    "description": "Walk at least 100 km of the Camino de Santiago, finishing in Santiago de Compostela.",
+    "collection": "journeys",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N066",
+    "title": "The Play’s the Thing",
+    "description": "Direct a staged play or substantial theatrical production presented to a live audience.",
+    "collection": "stage",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N067",
+    "title": "The Bard Necessities",
+    "description": "Read every play in a chosen complete edition of Shakespeare, logging each title once.",
+    "collection": "mastery",
+    "tier": "main",
+    "status": "Open",
+    "related": [
+      "N044"
+    ],
+    "type": "checklist"
+  },
+  {
+    "id": "N068",
+    "title": "The Pen Is Mightier",
+    "description": "Publish an original long-form nonfiction essay in an independent edited publication.",
+    "collection": "mastery",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N069",
+    "title": "Necessity Is the Mother of Invention",
+    "description": "Be named as an inventor on a granted patent.",
+    "collection": "research",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N070",
+    "title": "It’s Alive!",
+    "description": "Design and build an interactive physical installation and exhibit it to a public audience.",
+    "collection": "build",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N071",
+    "title": "Give and Let Give",
+    "description": "Lead a fundraiser that transfers £1,000, £5,000 and £10,000 in verified donations to a registered charity, cumulatively.",
+    "collection": "impact",
+    "tier": "main",
+    "status": "Open",
+    "type": "counter"
+  },
+  {
+    "id": "N072",
+    "title": "A Picture’s Worth",
+    "description": "Have an original series of photographs selected for and displayed in a public exhibition.",
+    "collection": "creative",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N073",
+    "title": "Tomorrow, Tomorrow, and Tomorrow",
+    "description": "Attend Tomorrowland in Boom, Belgium.",
+    "collection": "spectacle",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Tomorrowland",
+      "location": "Boom, Belgium",
+      "window": "July",
+      "month": 7
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N074",
+    "title": "Shall We Dance?",
+    "description": "Attend a formal ball during Vienna’s ball season.",
+    "collection": "balls",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Vienna ball season",
+      "location": "Vienna, Austria",
+      "window": "Winter, typically January–February",
+      "month": 1
+    },
+    "related": [
+      "N014"
+    ],
+    "type": "singular"
+  },
+  {
+    "id": "N075",
+    "title": "Remember, Remember",
+    "description": "Attend Bonfire Night in Lewes.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Completed",
+    "event": {
+      "name": "Lewes Bonfire Night",
+      "location": "Lewes, England, UK",
+      "window": "November 5",
+      "month": 11
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N076",
+    "title": "Austen Powers",
+    "description": "Attend a Regency ball at the Jane Austen Festival in Bath, in period dress.",
+    "collection": "balls",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Jane Austen Festival Regency Ball",
+      "location": "Bath, England, UK",
+      "window": "September, seasonal balls also occur",
+      "month": 9
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N078",
+    "title": "Wine Not?",
+    "description": "Take part in the Batalla del Vino in Haro, Spain.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Batalla del Vino",
+      "location": "Haro, Spain",
+      "window": "June 29",
+      "month": 6
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N079",
+    "title": "The Big Cheese",
+    "description": "Experience the Cooper’s Hill Cheese-Rolling in Gloucestershire.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Cooper’s Hill Cheese-Rolling",
+      "location": "Gloucestershire, England, UK",
+      "window": "Late May",
+      "month": 5
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N080",
+    "title": "Stack Overflow",
+    "description": "Witness a major Catalan human-tower competition, such as the Concurs de Castells in Tarragona.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Concurs de Castells",
+      "location": "Tarragona, Spain",
+      "window": "October, biennial",
+      "month": 10
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N081",
+    "title": "Mud, Sweat and Tears",
+    "description": "Join the mud festivities at the Boryeong Mud Festival in South Korea.",
+    "collection": "festival",
+    "tier": "main",
+    "status": "Open",
+    "event": {
+      "name": "Boryeong Mud Festival",
+      "location": "Boryeong, South Korea",
+      "window": "Summer, edition-specific",
+      "month": 0
+    },
+    "type": "singular"
+  },
+  {
+    "id": "N083",
+    "title": "All Hands on Deck",
+    "description": "Earn a practical sailing qualification at Day Skipper level (or equivalent), then demonstrate coastal skippering capability.",
+    "collection": "practical",
+    "tier": "main",
+    "status": "Open",
+    "type": "progressive"
+  },
+  {
+    "id": "N084",
+    "title": "Stayin’ Alive",
+    "description": "Earn a first-aid qualification covering CPR and emergency response.",
+    "collection": "practical",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N085",
+    "title": "Fly Me to the Moon",
+    "description": "Earn a private pilot licence or equivalent private flying qualification.",
+    "collection": "practical",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular"
+  },
+  {
+    "id": "N086",
+    "title": "Yes, Chef!",
+    "description": "Design, prepare and serve a three-course meal for eight guests and progress to a five-course tasting menu.",
+    "collection": "practical",
+    "tier": "main",
+    "status": "Open",
+    "type": "progressive"
+  }
+]

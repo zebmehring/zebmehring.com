@@ -1,0 +1,53 @@
+---
+import { formatDate } from '../lib/impossible/library.mjs';
+import QuestPhoto from './QuestPhoto.astro';
+
+const { goal: g, titles } = Astro.props;
+const years = [...new Set(g.events.map(e => e.date?.slice(0,4) || 'unknown'))];
+const search = [g.series, g.description, g.title, g.event?.name, g.event?.location,
+  ...(g.aliases ?? []).flatMap(a => [a.title, a.description]), ...(g.items ?? [])].join(' ');
+---
+<details class="quest" id={g.id} data-title={g.title} data-search={search} data-status={g.status}
+  data-tier={g.tier} data-years={years.join(' ')} data-recent={g.recent} data-festival={g.event?.name}>
+  <summary>
+    <span class="marker" aria-hidden="true">{g.status === 'Completed' ? '✓' : g.status === 'In progress' ? '◐' : ''}</span>
+    <span class="quest-text">
+      {g.series && <small>{g.series}</small>}
+      <strong>{g.title}</strong>
+      <span>{g.description}</span>
+    </span>
+    <span class="state">{g.tier === 'side' && 'Side quest · '}{g.status}
+      {g.date && <time datetime={g.date}>{formatDate(g.date)}</time>}
+    </span>
+    <span class="expand" aria-hidden="true"></span>
+  </summary>
+  <div class="detail">
+    {(g.photo || g.status !== 'Completed') && <figure><QuestPhoto goal={g}/></figure>}
+    <div class="facts">
+      <small>{g.type} {g.status === 'Completed' && !g.date && ' · Date unknown'}</small>
+      {g.event && <p><strong>{g.event.name}</strong> · {g.event.location}<br/>{g.event.window}</p>}
+      {g.event?.next && <p>Next confirmed edition · {formatDate(g.event.next)}</p>}
+      {g.story && <p>{g.story}</p>}
+      {g.summary && <p class="record">{g.summary}</p>}
+      {g.current && <p>Current ability · {g.current}</p>}
+      {g.note && <p>{g.note}</p>}
+      {!!g.ladder.length && <>
+        <small>Milestones · {g.unit}</small>
+        <ol class="steps">{g.ladder.map(({step,state}) =>
+          <li data-state={state}>{step} <span>{state}</span></li>)}</ol>
+      </>}
+      {Object.entries(g.languages).map(([name,level]) => <p>{name} · {level}</p>)}
+      {g.items?.length > 0 && <p>{g.items.join(' · ')}</p>}
+      {(g.status !== 'Completed' || g.events.length > 1) && g.events.map(e =>
+        <p>{e.label} · {formatDate(e.date)}</p>)}
+      {g.aliases?.map(a => <p id={a.id}><small>Linked milestone</small><br/>{a.title} — {a.description}</p>)}
+      <div class="actions">
+        {g.original?.date && g.status !== 'Completed' &&
+          <a href={g.original.image}>Photo from {formatDate(g.original.date)} ↗</a>}
+        {g.evidence && <a href={g.evidence}>{g.id === 'O109' ? 'Achievement Library' : 'View evidence'} ↗</a>}
+        {g.related?.filter(id => titles.has(id)).map(id => <a href={'#'+id}>{titles.get(id)} →</a>)}
+        <a href={'#'+g.id} class="permalink">Permalink</a>
+      </div>
+    </div>
+  </div>
+</details>
