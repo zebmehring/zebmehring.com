@@ -1,0 +1,38 @@
+---
+const {goal} = Astro.props;
+const motifs: Record<string,string> = {
+  world:'M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-9 10 0 20q9-10 0-20',
+  life:'M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7',
+  ancient:'M2 9l10-6 10 6zM5 12v6M10 12v6M14 12v6M19 12v6M2 21h20',
+  nature:'M1 20L10 4l9 16zM6 11l4 2 3-3M15 13l3-5 5 12h-4',
+  journeys:'M12 2a10 10 0 1 0 .01 0M17 7l-3 7-7 3 3-7z',
+  underwater:'M2 7q3-4 6 0t6 0t7 0M2 12q3-4 6 0t6 0t7 0M2 17q3-4 6 0t6 0t7 0',
+  airborne:'M9 16Q-2 2 12 2t3 14zM10 19h4v3h-4zM12 2q-5 6-1 14M12 2q5 6 1 14',
+  balls:'M2 9q5-4 10 0 5-4 10 0-1 12-10 6-9 6-10-6M6 11l3 1M18 11l-3 1',
+  festival:'M12 2v5m0 10v5M2 12h5m10 0h5M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4M12 11v2',
+  spectacle:'M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4zM15 6v3m0 2v2m0 2v3',
+  traditions:'M3 9h14v4a7 7 0 0 1-14 0zM17 10h2a3 3 0 0 1 0 6h-2M7 2v3m5-3v3',
+  fiction:'M12 7Q7 3 2 5v14q5-2 10 2 5-4 10-2V5q-5-2-10 2v14',
+  strength:'M2 10v4m3-8v12m3-10v8M8 12h8m0-4v8m3-10v12m3-8v4',
+  calisthenics:'M2 4h20M6 4v5l6 3 6-3V4m-6 8v5l-4 5m4-5 4 5M12 6a1.5 1.5 0 1 0 .01 0',
+  gymnastics:'M3 19h18M8 19v-5l4-4 4 4v5M12 10l-8-7m8 7 8-7M12 14a1.5 1.5 0 1 0 .01 0',
+  sport:'M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v6m-5 0h10',
+  stage:'M2 4h20v16H2zM9 4q0 8-7 9 4 1 5 7M15 4q0 8 7 9-4 1-5 7',
+  perform:'M8 18V6l12-3v12M8 18a3 3 0 1 0-6 0 3 3 0 1 0 6 0M20 15a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+  creative:'M3 21l2-6L17 3l4 4L9 19zM14 6l4 4M14 21h7',
+  practical:'M3 8h18v12H3zM8 8V4h8v4M3 13h18M12 12v3',
+  academia:'M2 9l10-5 10 5-10 5zM6 11v6q6 4 12 0v-6m4-2v8',
+  mastery:'M3 4h18v13H9l-5 4v-4H3zM7 10h1m3 0h1m3 0h1',
+  research:'M9 3a6 6 0 1 0 .01 0M14 14l7 7',
+  build:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+  business:'M2 10l3-7h14l3 7q-2 4-5 0-2 4-5 0-2 4-5 0-3 4-5 0M4 13v8h16v-8m-11 8v-6h5v6',
+  projectz:'M5 5h14L5 19h14M8 12h8',
+  impact:'M12 21L3 12C-2 4 8 1 12 7c4-6 14-3 9 5z'
+};
+const star = 'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z';
+---
+<span class="motif" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d={goal.status==='Completed' ? 'M4 12l5 5L20 6' : goal.tier==='side' ? star : motifs[goal.collection] ?? star}/>
+  </svg>
+</span>

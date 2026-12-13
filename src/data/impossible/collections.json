@@ -1,0 +1,170 @@
+[
+  {
+    "id": "world",
+    "title": "Mr. Worldwide",
+    "category": "The World Is My Oyster",
+    "cover": "N028"
+  },
+  {
+    "id": "life",
+    "title": "No Place Like Home",
+    "category": "The World Is My Oyster",
+    "cover": "O006"
+  },
+  {
+    "id": "ancient",
+    "title": "The Old World",
+    "category": "The World Is My Oyster",
+    "cover": "O049"
+  },
+  {
+    "id": "nature",
+    "title": "Forces of Nature",
+    "category": "The World Is My Oyster",
+    "cover": "O005"
+  },
+  {
+    "id": "journeys",
+    "title": "The Scenic Route",
+    "category": "The World Is My Oyster",
+    "cover": "N064"
+  },
+  {
+    "id": "underwater",
+    "title": "Under the Sea",
+    "category": "The World Is My Oyster",
+    "cover": "O066"
+  },
+  {
+    "id": "airborne",
+    "title": "Above the Clouds",
+    "category": "The World Is My Oyster",
+    "cover": "O061"
+  },
+  {
+    "id": "balls",
+    "title": "Glass Slippers",
+    "category": "The World Is My Oyster",
+    "cover": "O094"
+  },
+  {
+    "id": "festival",
+    "title": "Festival Passport",
+    "category": "The World Is My Oyster",
+    "cover": "O095"
+  },
+  {
+    "id": "spectacle",
+    "title": "All Access",
+    "category": "The World Is My Oyster",
+    "cover": "O098"
+  },
+  {
+    "id": "traditions",
+    "title": "When in Rome",
+    "category": "The World Is My Oyster",
+    "cover": "O040"
+  },
+  {
+    "id": "fiction",
+    "title": "On Location",
+    "category": "The World Is My Oyster",
+    "cover": "O035"
+  },
+  {
+    "id": "strength",
+    "title": "The Iron Triangle",
+    "category": "Faster, Higher, Stronger",
+    "cover": "O076"
+  },
+  {
+    "id": "calisthenics",
+    "title": "Let’s Get Physical",
+    "category": "Faster, Higher, Stronger",
+    "cover": "O075"
+  },
+  {
+    "id": "gymnastics",
+    "title": "Defying Gravity",
+    "category": "Faster, Higher, Stronger",
+    "cover": "O081"
+  },
+  {
+    "id": "sport",
+    "title": "Game, Set, Match",
+    "category": "Faster, Higher, Stronger",
+    "cover": "O090"
+  },
+  {
+    "id": "stage",
+    "title": "In the Limelight",
+    "category": "Show and Tell",
+    "cover": "O087"
+  },
+  {
+    "id": "perform",
+    "title": "Party Tricks",
+    "category": "Show and Tell",
+    "cover": "O085"
+  },
+  {
+    "id": "creative",
+    "title": "In Print and On Display",
+    "category": "Show and Tell",
+    "cover": "N047"
+  },
+  {
+    "id": "practical",
+    "title": "Tools of the Trade",
+    "category": "Show and Tell",
+    "cover": "N083"
+  },
+  {
+    "id": "academia",
+    "title": "By Degrees",
+    "category": "Show and Tell",
+    "cover": "O002"
+  },
+  {
+    "id": "mastery",
+    "title": "Speaking in Tongues",
+    "category": "Show and Tell",
+    "cover": "N141"
+  },
+  {
+    "id": "research",
+    "title": "The Day Job",
+    "category": "Making My Mark",
+    "cover": "O109"
+  },
+  {
+    "id": "build",
+    "title": "Some Assembly Required",
+    "category": "Making My Mark",
+    "cover": "N070"
+  },
+  {
+    "id": "business",
+    "title": "Open for Business",
+    "category": "Making My Mark",
+    "cover": "O115"
+  },
+  {
+    "id": "projectz",
+    "title": "Project Z",
+    "category": "Making My Mark",
+    "cover": "N059"
+  },
+  {
+    "id": "impact",
+    "title": "Pass It On",
+    "category": "Making My Mark",
+    "cover": "O111"
+  },
+  {
+    "id": "playful",
+    "title": "For the Plot",
+    "category": "The World Is My Oyster",
+    "cover": "O010"
+  }
+]
