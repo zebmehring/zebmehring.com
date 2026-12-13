@@ -11,7 +11,8 @@
     "reached": 0,
     "events": [
       {
-        "label": "50 countries"
+        "label": "50 countries",
+        "date": "2023-09"
       }
     ]
   },
@@ -33,26 +34,19 @@
     ],
     "reached": 0
   },
-  "N039": {
-    "unit": "5-second hold",
-    "steps": [
-      "Tuck",
-      "Advanced tuck",
-      "Straddle",
-      "Full"
-    ],
-    "reached": 0
-  },
   "N050": {
     "unit": "CEFR level",
     "steps": [
+      "A1",
       "A2",
       "B1",
       "B2",
       "C1"
     ],
-    "reached": 0,
-    "languages": {}
+    "reached": 5,
+    "languages": {
+      "Spanish": "C1"
+    }
   },
   "N054": {
     "unit": "users",
@@ -74,7 +68,8 @@
     "reached": 0,
     "events": [
       {
-        "label": "10 hosted events"
+        "label": "10th Project Z event · PowerPoint Pandemonium 2",
+        "date": "2026-07-16"
       }
     ]
   },
@@ -97,47 +92,6 @@
     ],
     "reached": 0
   },
-  "N071": {
-    "unit": "GBP",
-    "steps": [
-      1000,
-      5000,
-      10000
-    ],
-    "reached": 0
-  },
-  "N083": {
-    "unit": "sailing",
-    "steps": [
-      "Day Skipper or equivalent",
-      "Skipper a coastal passage"
-    ],
-    "reached": 0
-  },
-  "N086": {
-    "unit": "dinner",
-    "steps": [
-      "Three courses for eight",
-      "Five-course tasting menu"
-    ],
-    "reached": 0
-  },
-  "O004": {
-    "unit": "teaching",
-    "steps": [
-      "Guest lecture",
-      "College course"
-    ],
-    "reached": 0
-  },
-  "O068": {
-    "unit": "Giza",
-    "steps": [
-      "Visit the pyramids",
-      "Ride a camel"
-    ],
-    "reached": 0
-  },
   "O075": {
     "unit": "reps",
     "steps": [
@@ -149,11 +103,11 @@
     "reached": 2,
     "events": [
       {
-        "label": "First muscle-up",
-        "date": "2022-09"
+        "label": "1 bar muscle-up",
+        "date": "2021-05"
       },
       {
-        "label": "3 consecutive muscle-ups",
+        "label": "3 bar muscle-ups",
         "date": "2022-09-04"
       }
     ]
@@ -230,28 +184,19 @@
     ]
   },
   "O080": {
-    "unit": "tumbling",
+    "unit": "surface",
     "steps": [
-      "Trampoline backflip",
-      "Sprung-floor front flip",
-      "Sprung-floor front handspring",
-      "Standing floor backflip"
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
     ],
+    "reached": 1,
     "events": [
       {
-        "label": "Trampoline backflip"
-      },
-      {
-        "label": "Sprung-floor front flip"
-      },
-      {
-        "label": "Sprung-floor front handspring"
+        "label": "Backflip on a trampoline",
+        "date": "2026-09"
       }
-    ],
-    "checked": [
-      "Trampoline backflip",
-      "Sprung-floor front flip",
-      "Sprung-floor front handspring"
     ]
   },
   "O081": {
@@ -262,22 +207,13 @@
       60,
       120
     ],
-    "reached": 0,
-    "provisional": 1,
+    "reached": 1,
     "events": [
       {
-        "label": "10 seconds · form unconfirmed"
+        "label": "10-second freestanding handstand",
+        "date": "2026-10"
       }
     ]
-  },
-  "O082": {
-    "unit": "splits",
-    "steps": [
-      "Left front",
-      "Right front",
-      "Middle"
-    ],
-    "checked": []
   },
   "O083": {
     "unit": "reps",
@@ -287,70 +223,62 @@
       75,
       100
     ],
-    "reached": 0
-  },
-  "O084": {
-    "unit": "pull-ups",
-    "steps": [
-      "10",
-      "15",
-      "20",
-      "One-arm left",
-      "One-arm right"
-    ],
-    "checked": []
-  },
-  "O085": {
-    "unit": "dancing",
-    "steps": [
-      "One social dance",
-      "Ten social dances",
-      "Public performance or competition"
-    ],
     "reached": 1,
     "events": [
       {
-        "label": "Social dance",
-        "date": "2022-05"
+        "label": "25 push-ups",
+        "date": "2022-02-18"
       }
     ]
   },
-  "O086": {
-    "unit": "guitar",
+  "O085": {
+    "unit": "styles",
     "steps": [
-      "One song",
-      "Three-song live set"
+      "Salsa",
+      "Bachata",
+      "Swing",
+      "Brazilian zouk",
+      "Samba"
     ],
-    "reached": 1,
-    "events": [
-      {
-        "label": "Learned “betty”",
-        "date": "2021-07"
-      }
+    "checked": [
+      "Salsa",
+      "Bachata",
+      "Swing"
     ]
   },
   "O088": {
-    "unit": "bout",
+    "unit": "fencing",
     "steps": [
-      "Trained opponent",
-      "Organized competition"
+      "Club win",
+      "Pool win",
+      "Direct elimination win",
+      "Open medal"
     ],
     "reached": 0
   },
   "O089": {
-    "unit": "qualification",
+    "unit": "KMG Practitioner grades",
     "steps": [
-      "P1 or equivalent",
-      "Next level"
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
     ],
     "reached": 0
   },
   "O090": {
     "unit": "V scale",
     "steps": [
+      "V0",
+      "V1",
+      "V2",
       "V3",
+      "V4",
       "V5",
+      "V6",
       "V7",
+      "V8",
       "V9"
     ],
     "reached": 0
@@ -366,8 +294,8 @@
   "O093": {
     "unit": "magic",
     "steps": [
-      "Three tricks for five people",
-      "10-minute act",
+      "3 tricks for 5 people",
+      "10-minute set",
       "30-minute show"
     ],
     "reached": 0
@@ -403,24 +331,160 @@
     "reached": 0,
     "events": [
       {
-        "label": "50 Broadway shows",
+        "label": "50 distinct titles",
         "date": "2022-11"
       },
       {
-        "label": "50 distinct titles"
-      },
-      {
-        "label": "100 distinct titles"
+        "label": "100 distinct titles",
+        "date": "2026-03"
       }
     ]
   },
-  "O115": {
-    "unit": "business",
+  "N041": {
+    "unit": "pull-ups",
     "steps": [
-      "Launch",
-      "First revenue",
-      "Profitability",
-      "Sustainable operations"
+      10,
+      15,
+      20
+    ],
+    "reached": 3,
+    "events": [
+      {
+        "label": "10 reps",
+        "date": "2018-07-16"
+      },
+      {
+        "label": "15 reps",
+        "date": "2019-05-14"
+      }
+    ]
+  },
+  "N101": {
+    "unit": "surface",
+    "steps": [
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
+    ],
+    "reached": 3,
+    "events": [
+      {
+        "label": "Front flip on a sprung floor",
+        "date": "2024-05"
+      }
+    ]
+  },
+  "N102": {
+    "unit": "surface",
+    "steps": [
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
+    ],
+    "reached": 3,
+    "events": [
+      {
+        "label": "Front handspring on a sprung floor",
+        "date": "2024-04"
+      }
+    ]
+  },
+  "N140": {
+    "unit": "CEFR",
+    "steps": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+    ],
+    "reached": 0
+  },
+  "N141": {
+    "unit": "CEFR",
+    "steps": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1"
+    ],
+    "reached": 4,
+    "languages": {
+      "French": "B2"
+    }
+  },
+  "N152": {
+    "unit": "customers",
+    "steps": [
+      1,
+      10,
+      50,
+      100
+    ],
+    "reached": 0
+  },
+  "N167": {
+    "unit": "surface",
+    "steps": [
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
+    ],
+    "reached": 0
+  },
+  "N168": {
+    "unit": "surface",
+    "steps": [
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
+    ],
+    "reached": 1,
+    "events": [
+      {
+        "label": "Back handspring on a trampoline",
+        "date": "2026-09"
+      }
+    ]
+  },
+  "N169": {
+    "unit": "surface",
+    "steps": [
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
+    ],
+    "reached": 0
+  },
+  "N170": {
+    "unit": "surface",
+    "steps": [
+      "Trampoline",
+      "Air track",
+      "Sprung floor",
+      "Ground"
+    ],
+    "reached": 2,
+    "events": [
+      {
+        "label": "Full-turn tuck jump on an air track",
+        "date": "2026-09"
+      }
+    ]
+  },
+  "N166": {
+    "unit": "piste",
+    "steps": [
+      "Green",
+      "Blue",
+      "Red",
+      "Black"
     ],
     "reached": 0
   }

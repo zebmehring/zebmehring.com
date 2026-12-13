@@ -28,6 +28,7 @@ export function validate({ goals, collections, progress, inventory }) {
     assert(['singular','progressive','counter','checklist'].includes(g.type), g.id);
     if (['progressive','counter'].includes(g.type)) assert(progress[g.id], g.id);
     if (g.date || g.photo || g.editions) assert.equal(g.status, 'Completed', g.id);
+    if (g.art) assert(g.status !== 'Completed' && keys.includes(g.art) && g.art !== g.id, g.id);
     if (g.photo) assert.match(g.photo, /^\/images\/[\w/-]+\.webp$/);
     if (g.evidence) assert.match(g.evidence, /^(https:\/\/|\/(?!\/))/);
     date(g.date);
@@ -46,13 +47,13 @@ export function validate({ goals, collections, progress, inventory }) {
     assert(keys.includes(id) && r.unit && r.steps.length, id);
     unique(r.steps, id + ' steps');
     if (r.steps.every(Number.isFinite)) assert(r.steps.every((n,i) => n > (r.steps[i-1] ?? 0)), id);
-    for (const n of [r.reached, r.provisional]) {
-      if (n !== undefined) assert(Number.isInteger(n) && n >= 0 && n <= r.steps.length, id);
+    if (r.reached !== undefined) {
+      assert(Number.isInteger(r.reached) && r.reached >= 0 && r.reached <= r.steps.length, id);
     }
     for (const step of r.checked ?? []) assert(r.steps.includes(step), id);
     for (const level of Object.values(r.languages ?? {})) assert(r.steps.includes(level), id);
     unique((r.events ?? []).map(e => [e.date, e.label].join('/')), id + ' event');
-    for (const e of r.events ?? []) { assert(e.label); date(e.date); }
+    for (const e of r.events ?? []) { assert(e.label); date(e.date); if (e.photo) assert.match(e.photo, /^\/images\/[\w/-]+\.webp$/); }
     for (const lift of r.lifts ?? []) {
       assert(lift.kg > 0 && lift.bodyweight > 0 && typeof lift.approximate === 'boolean');
       date(lift.date);

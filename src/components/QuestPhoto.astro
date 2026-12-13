@@ -2,18 +2,14 @@
 import { readFile } from 'node:fs/promises';
 import { Image } from 'astro:assets';
 import { imageMetadata } from 'astro/assets/utils';
-import credits from '../data/impossible/credits.json';
 
 const { goal, cover = false } = Astro.props;
-const size = goal.photo && await imageMetadata(await readFile('public' + goal.photo));
+import focus from '../data/impossible/focus.json';
+const [slice, card = slice] = (focus as Record<string, number[]>)[goal.id] ?? [50];
+const position = `--slice: ${slice}%; --card: ${card}%`;
+const size = goal.personalPhoto && await imageMetadata(await readFile('public' + goal.personalPhoto));
 const images = import.meta.glob<{default: ImageMetadata}>('../assets/impossible/*.webp', { eager: true });
-const illustration = goal.status !== 'Completed' && images[`../assets/impossible/${goal.id}.webp`]?.default;
-const credit = credits[goal.id as keyof typeof credits];
+const illustration = !goal.personalPhoto && goal.status !== 'Completed' && images[`../assets/impossible/${goal.art ?? goal.id}.webp`]?.default;
 ---
-{goal.photo && <img src={goal.photo} alt={cover ? '' : goal.title} width={size.width} height={size.height} loading="lazy" decoding="async" />}
-{illustration && <>
-  <Image src={illustration} widths={[360, 640, 960]} sizes="(max-width: 700px) 90vw, 420px" alt="" loading="lazy" />
-  {!cover && credit && <figcaption>
-    <a href={credit.source} title={credit.name}>Image · {credit.author}</a> · <a href={credit.terms}>{credit.license}</a> · resized &amp; cropped
-  </figcaption>}
-</>}
+{goal.personalPhoto && <img style={position} src={goal.personalPhoto} alt={cover ? '' : goal.title} width={size.width} height={size.height} loading="lazy" decoding="async" />}
+{illustration && <Image style={position} src={illustration} widths={cover ? [360, 640, 960] : [360, 640]} sizes={cover ? '(max-width: 700px) 90vw, 420px' : '50vw'} alt="" loading="lazy" />}

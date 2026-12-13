@@ -2,169 +2,169 @@
   {
     "id": "world",
     "title": "Mr. Worldwide",
-    "category": "Exploration & Adventure",
+    "category": "The World Is My Oyster",
     "cover": "N028"
   },
   {
     "id": "life",
-    "title": "Global Citizen",
-    "category": "Exploration & Adventure",
-    "cover": "O074"
+    "title": "No Place Like Home",
+    "category": "The World Is My Oyster",
+    "cover": "O006"
   },
   {
     "id": "ancient",
-    "title": "Ancient Wonders",
-    "category": "Exploration & Adventure",
+    "title": "The Old World",
+    "category": "The World Is My Oyster",
     "cover": "O049"
   },
   {
     "id": "nature",
-    "title": "Natural Wonders",
-    "category": "Exploration & Adventure",
+    "title": "Forces of Nature",
+    "category": "The World Is My Oyster",
     "cover": "O005"
   },
   {
     "id": "journeys",
-    "title": "Extraordinary Journeys",
-    "category": "Exploration & Adventure",
+    "title": "The Scenic Route",
+    "category": "The World Is My Oyster",
     "cover": "N064"
   },
   {
     "id": "underwater",
-    "title": "Below the Surface",
-    "category": "Exploration & Adventure",
+    "title": "Under the Sea",
+    "category": "The World Is My Oyster",
     "cover": "O066"
   },
   {
     "id": "airborne",
     "title": "Above the Clouds",
-    "category": "Exploration & Adventure",
+    "category": "The World Is My Oyster",
     "cover": "O061"
   },
   {
     "id": "balls",
-    "title": "A Night at the Ball",
-    "category": "Culture & Spectacle",
-    "cover": "N074"
+    "title": "Glass Slippers",
+    "category": "The World Is My Oyster",
+    "cover": "O094"
   },
   {
     "id": "festival",
     "title": "Festival Passport",
-    "category": "Culture & Spectacle",
-    "cover": "N021"
+    "category": "The World Is My Oyster",
+    "cover": "O095"
   },
   {
     "id": "spectacle",
-    "title": "Live Spectacles",
-    "category": "Culture & Spectacle",
-    "cover": "N073"
+    "title": "All Access",
+    "category": "The World Is My Oyster",
+    "cover": "O098"
   },
   {
     "id": "traditions",
-    "title": "Living Traditions",
-    "category": "Culture & Spectacle",
-    "cover": "N037"
+    "title": "When in Rome",
+    "category": "The World Is My Oyster",
+    "cover": "O040"
   },
   {
     "id": "fiction",
-    "title": "Fictional Worlds",
-    "category": "Culture & Spectacle",
+    "title": "On Location",
+    "category": "The World Is My Oyster",
     "cover": "O035"
   },
   {
     "id": "strength",
     "title": "The Iron Triangle",
-    "category": "Strength & Movement",
+    "category": "Faster, Higher, Stronger",
     "cover": "O076"
   },
   {
     "id": "calisthenics",
-    "title": "Let's Get Physical",
-    "category": "Strength & Movement",
-    "cover": "N038"
+    "title": "Let’s Get Physical",
+    "category": "Faster, Higher, Stronger",
+    "cover": "O075"
   },
   {
     "id": "gymnastics",
     "title": "Defying Gravity",
-    "category": "Strength & Movement",
+    "category": "Faster, Higher, Stronger",
     "cover": "O081"
   },
   {
     "id": "sport",
-    "title": "Athletic Challenges",
-    "category": "Strength & Movement",
+    "title": "Game, Set, Match",
+    "category": "Faster, Higher, Stronger",
     "cover": "O090"
   },
   {
     "id": "stage",
-    "title": "Stage & Screen",
-    "category": "Performance & Creativity",
-    "cover": "N044"
+    "title": "In the Limelight",
+    "category": "Show and Tell",
+    "cover": "O087"
   },
   {
     "id": "perform",
-    "title": "Music, Dance & Magic",
-    "category": "Performance & Creativity",
-    "cover": "O086"
+    "title": "Party Tricks",
+    "category": "Show and Tell",
+    "cover": "O085"
   },
   {
     "id": "creative",
-    "title": "Original Works",
-    "category": "Performance & Creativity",
+    "title": "In Print and On Display",
+    "category": "Show and Tell",
     "cover": "N047"
   },
   {
     "id": "practical",
     "title": "Tools of the Trade",
-    "category": "Learning & Mastery",
+    "category": "Show and Tell",
     "cover": "N083"
   },
   {
     "id": "academia",
-    "title": "Academia",
-    "category": "Learning & Mastery",
+    "title": "By Degrees",
+    "category": "Show and Tell",
     "cover": "O002"
   },
   {
     "id": "mastery",
-    "title": "Words & Ideas",
-    "category": "Learning & Mastery",
-    "cover": "N055"
+    "title": "Speaking in Tongues",
+    "category": "Show and Tell",
+    "cover": "N141"
   },
   {
     "id": "research",
-    "title": "Career & Research",
-    "category": "Creation & Innovation",
-    "cover": "N069"
+    "title": "The Day Job",
+    "category": "Making My Mark",
+    "cover": "O109"
   },
   {
     "id": "build",
-    "title": "Build & Ship",
-    "category": "Creation & Innovation",
+    "title": "Some Assembly Required",
+    "category": "Making My Mark",
     "cover": "N070"
   },
   {
     "id": "business",
-    "title": "Entrepreneurship",
-    "category": "Creation & Innovation",
+    "title": "Open for Business",
+    "category": "Making My Mark",
     "cover": "O115"
   },
   {
     "id": "projectz",
     "title": "Project Z",
-    "category": "Community & Impact",
+    "category": "Making My Mark",
     "cover": "N059"
   },
   {
     "id": "impact",
     "title": "Pass It On",
-    "category": "Community & Impact",
+    "category": "Making My Mark",
     "cover": "O111"
   },
   {
     "id": "playful",
-    "title": "Cultural Curiosities",
-    "category": "Culture & Spectacle",
+    "title": "For the Plot",
+    "category": "The World Is My Oyster",
     "cover": "O010"
   }
 ]

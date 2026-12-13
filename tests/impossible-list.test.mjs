@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { library, publicLibrary, describe } from '../src/lib/impossible/library.mjs';
+import { compareEntries, compareEvents, groupOrder } from '../src/lib/impossible/order.mjs';
 import { validate } from '../src/lib/impossible/validate.mjs';
 import credits from '../src/data/impossible/credits.json' with { type: 'json' };
 
@@ -13,16 +14,16 @@ test('the public library has one home per canonical goal and one entry per celeb
   validate(library);
   const goals = publicGoals(library);
   assert.equal(publicLibrary().filter(c => c.goals.some(g => g.tier === 'main')).length, 27);
-  assert.equal(goals.filter(g => g.tier === 'main').length, 122);
-  assert.equal(goals.filter(g => g.tier === 'side').length, 13);
-  assert.equal(goals.filter(g => g.event).length, 31);
-  assert.equal(goals.filter(g => g.event && g.status === 'Completed').length, 9);
-  assert.equal(get({goals}, 'N011').events.length, 2);
-  assert.equal(get({goals}, 'N075').date, undefined);
+  assert.equal(goals.filter(g => g.tier === 'main').length, 184);
+  assert.equal(goals.filter(g => g.tier === 'side').length, 43);
+  assert.equal(goals.filter(g => g.event).length, 35);
+  assert.equal(goals.filter(g => g.event && g.status === 'Completed').length, 10);
+  assert.equal(get({goals}, 'N011').events.length, 1);
+  assert.equal(get({goals}, 'N075').date, '2025-11-05');
   assert.equal(get({goals}, 'N028').items.length, 61);
-  assert.equal(get({goals}, 'O078').ladder[2].state, 'Provisional');
-  assert.equal(get({goals}, 'O081').ladder[0].state, 'Provisional');
-  assert.equal(get({goals}, 'O103').summary, '104 titles');
+  assert.equal(get({goals}, 'O078').ladder[2].state, 'Reached');
+  assert.equal(get({goals}, 'O081').ladder[0].state, 'Reached');
+  assert.equal(get({goals}, 'O103').summary, '104 / 500 titles');
 });
 
 test('each original maps by position to a live ID or private history', () => {
@@ -38,23 +39,27 @@ test('each original maps by position to a live ID or private history', () => {
     assert(existsSync('public' + g.original.image));
     if (text.includes('[Completed](')) assert(g.evidence && text.includes(g.evidence));
   });
-  assert.equal(archived, 29);
+  assert.equal(archived, 31);
 });
 
-test('each unfinished goal uses a distinct credited illustration and completions never use stock', () => {
+test('unfinished goals use CC0 or public domain art and completions never use stock', () => {
   const seen = new Set();
   for (const g of publicGoals(library)) {
-    const credit = credits[g.id];
-    const file = 'src/assets/impossible/'+g.id+'.webp';
+    const key = g.art ?? g.id;
+    const credit = credits[key];
+    const file = 'src/assets/impossible/'+key+'.webp';
     if (g.status === 'Completed') {
       assert(!credit && !existsSync(file));
       if (g.photo) assert(existsSync('public' + g.photo));
     } else {
       assert(existsSync(file) && credit?.author && credit.name && credit.license, g.id);
+      assert(['CC0', 'Public domain'].includes(credit.license), g.id);
       assert.match(credit.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       assert.match(credit.terms, /^https:\/\/creativecommons\.org\//);
-      assert(!seen.has(credit.source), g.id);
-      seen.add(credit.source);
+      if (!g.art) {
+        assert(!seen.has(credit.source), g.id);
+        seen.add(credit.source);
+      }
     }
   }
 });
@@ -73,7 +78,7 @@ test('a later PB keeps the old measurement and uses the new bodyweight', () => {
   validate(data);
   const g = describe(get(data,'O076'),data);
   assert.equal(g.ladder.at(-1).state,'Reached');
-  assert.equal(g.events[0].date,'2022-07-21');
+  assert.equal(g.events.at(-1).date,'2022-07-21');
   assert.equal(g.current, undefined);
 });
 test('editing a title keeps source history and links', () => {
@@ -81,7 +86,8 @@ test('editing a title keeps source history and links', () => {
   get(data,'O065').title = 'Seven Up';
   validate(data);
   assert.equal(get(data,'O065').original.title, 'Pieces of 7');
-  assert.equal(publicLibrary(data).find(c => c.id === 'journeys').links[0].canonical,'O065');
+  assert.equal(get(data,'O065').aliases[0].id,'N027');
+  assert(!get({goals:publicGoals(data)},'N027'));
 });
 test('recategorization changes the home once and rejects unknown collections', () => {
   const data = fixture();
@@ -95,7 +101,7 @@ test('recategorization changes the home once and rejects unknown collections', (
 test('retirement is reversible and suppresses empty collections', () => {
   const data = fixture();
   const g = get(data,'O115');
-  g.status = 'Retired';
+  for (const goal of data.goals.filter(q => q.collection === 'business')) goal.status = 'Retired';
   assert(!publicLibrary(data).some(c => c.id === 'business'));
   g.status = 'Open';
   assert.equal(get(data,'O115').original.criterion,'Start a business.');
@@ -111,4 +117,115 @@ test('invalid milestones, duplicate IDs and repeated countries fail validation',
     change(data);
     assert.throws(() => validate(data));
   }
+});
+
+test('goals and groups use the same ordering, with alphabetical defaults and newest first on request', () => {
+  const members = [
+    { title: 'Zoo', recent: '2025', active: true },
+    { title: 'Art', recent: '', active: false },
+    { title: 'Books', recent: '2025', active: false },
+    { title: 'Music', recent: '2026-03', active: false },
+  ];
+  for (const items of [members, members.map(m => groupOrder(m.title, m.title, [m]))]) {
+    const titles = mode => items.toSorted((a,b) => compareEntries(a,b,mode)).map(m => m.title);
+    assert.deepEqual(titles(), ['Art','Books','Music','Zoo']);
+    assert.deepEqual(titles('recent'), ['Music','Books','Zoo','Art']);
+    assert.deepEqual(titles('active'), ['Zoo','Music','Books','Art']);
+    assert.deepEqual(titles('title'), ['Art','Books','Music','Zoo']);
+  }
+  const events = members.map(({title, recent}) => ({label:title, date:recent || undefined}));
+  assert.deepEqual(events.sort(compareEvents).map(e => e.label), ['Music','Books','Zoo','Art']);
+});
+
+test('confirmed milestones use the precision supplied, including the first Paris visit', () => {
+  const data = { goals: publicGoals(library) };
+  assert(!get(data,'O102'));
+  assert.equal(get(data,'O081').recent, '2026-10');
+  assert.match(get(data,'O081').events[0].label, /freestanding/);
+  assert.equal(get(data,'N028').recent, '2023-09');
+  assert.equal(get(data,'N059').recent, '2026-07-16');
+  assert.deepEqual(['O080','N101','N102'].map(id => get(data,id).recent), ['2026-09','2024-05','2024-04']);
+  assert.deepEqual(get(data,'N011').events.map(e => e.date), ['2016']);
+  assert.equal(get(data,'N010').date, '2024-09-14');
+  assert.equal(get(data,'N050').languages.Spanish, 'C1');
+  assert.equal(get(data,'N050').recent, '2015');
+  assert.match(get(data,'O075').events[0].label, /bar muscle-ups/);
+});
+
+test('each split and each arm has its own goal and completion history', () => {
+  const data = fixture();
+  for (const id of ['O082','N225','N226','O084','N227']) {
+    assert.equal(get(data,id).type,'singular');
+    assert(!data.progress[id]);
+  }
+  Object.assign(get(data,'O084'),{status:'Completed',date:'2026-10'});
+  validate(data);
+  assert.equal(get(data,'N227').status,'In progress');
+});
+
+test('reviewed milestones and titles use the updated rules', () => {
+  const data = {goals:publicGoals(library)};
+  assert(compareEntries({title:'The Alps'}, {title:'Berlin'}) < 0);
+  assert.deepEqual(get(data,'N166').ladder.map(s=>s.step), ['Green','Blue','Red','Black']);
+  assert.equal(get(data,'N037').meter.value,25);
+  assert.equal(get(data,'N170').contribution,0.5);
+  assert.deepEqual(get(data,'N041').events.map(e=>e.date), ['2020-04-17','2019-05-14','2018-07-16']);
+  assert.equal(get(data,'N229').date,'2023-08');
+});
+
+test('maps and meters share the same inventory, including the smallest countries', () => {
+  const shapes = region => JSON.parse(readFileSync('src/data/impossible/maps/'+region+'.json','utf8')).shapes;
+  const maps = publicGoals(library).filter(g => g.region && g.region !== 'States');
+  assert.equal(Object.keys(shapes('States')).length,50);
+  assert.equal(describe(get(library,'O070')).meter,undefined);
+  const world = maps.find(g => g.region === 'World');
+  const regional = maps.filter(g => g !== world);
+  assert.equal(regional.length,5);
+  assert.equal(regional.reduce((n,g) => n + g.meter.max,0),world.meter.max);
+  assert.deepEqual(regional.flatMap(g => g.items).sort(),[...world.items].sort());
+  for (const g of maps) {
+    const borders = shapes(g.region);
+    assert.equal(Object.keys(borders).length,g.meter.max);
+    assert.equal(g.items.length,g.meter.value);
+    for (const name of g.items) assert(borders[name]?.[0],name);
+  }
+  assert.equal(describe(get(library,'N060')).meter,undefined);
+  assert.deepEqual(describe(get(library,'O076')).meter,{value:2.75,max:3});
+});
+
+test('language milestones, dance styles and newly tracked targets stay separate', () => {
+  const data = {goals:publicGoals(library)};
+  assert.equal(get(data,'N141').ladder.find(s => s.state === 'Next').step,'C1');
+  assert.equal(get(data,'N141').languages.French,'B2');
+  assert.deepEqual(get(data,'N054').meter,{value:0,max:10000});
+  assert.equal(get(data,'O085').ladder.length,5);
+  assert.equal(get(data,'O085').contribution,3/5);
+  assert.equal(get(data,'O068').ladder.length,0);
+  assert.equal(get(data,'O086').tier,'side');
+  assert.equal(get(data,'O103').events.length,2);
+  assert.equal(get(data,'O037').aliases[0].id,'N135');
+  for (const id of ['N046','N057','N135']) assert(!get(data,id));
+});
+
+test('partial credit follows the measured fraction or reached steps', () => {
+  const data = {goals:publicGoals(library)};
+  for (const [id, value] of Object.entries({O001:1,N141:4/5,O080:1/4,N028:61/195,O076:2.75/3,O070:0,N054:0})) {
+    assert.equal(get(data,id).contribution,value,id);
+  }
+  const edited = fixture();
+  edited.progress.O085.checked = ['Swing'];
+  assert.equal(describe(get(edited,'O085'),edited).contribution,1/5);
+});
+
+test('personal photos follow the achievement and only its matching timeline event', () => {
+  const goals = publicGoals(library);
+  assert.equal(get({goals}, 'O108').tier, 'side');
+  for (const id of ['O075','O085','O101','O103']) {
+    const g = get({goals}, id);
+    assert.equal(g.personalPhoto, g.original.image);
+  }
+  assert.equal(get({goals}, 'O081').personalPhoto, undefined);
+  const eclipse = get({goals}, 'O101');
+  assert.equal(eclipse.events.filter(e => e.photo).length, 1);
+  assert.equal(eclipse.events.find(e => e.photo).date.slice(0,7), '2024-04');
 });

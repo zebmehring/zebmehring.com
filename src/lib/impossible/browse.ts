@@ -1,15 +1,19 @@
+import { progressPercent } from './completion.mjs';
+import { compareEntries, groupOrder } from './order.mjs';
+
+type Entry = { id: string, title: string, recent: string, active: boolean };
+
 const root = document.querySelector<HTMLElement>('.impossible')!;
 const form = root.querySelector('form')!;
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
 const side = field('side') as HTMLInputElement;
 const modes = [...form.querySelectorAll<HTMLButtonElement>('[data-mode]')];
 const albums = [...root.querySelectorAll<HTMLDetailsElement>('.album')];
-const quests = [...root.querySelectorAll<HTMLDetailsElement>('.quest')];
+const quests = [...root.querySelectorAll<HTMLElement>('.quest')];
 const categories = [...root.querySelectorAll<HTMLElement>('.category')];
 const panels = ['catalog','timeline','calendar'].map(id => document.getElementById(id)!);
 const filters = document.getElementById('filters')!;
 const toggle = form.querySelector<HTMLButtonElement>('.filter-toggle')!;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const names = ['q', 'category', 'status', 'collection', 'sort', 'year'];
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const byId = new Map(quests.map(q => [q.id, q]));
@@ -43,6 +47,17 @@ function saveUrl(hash = '') {
   history.replaceState(null, '', url);
 }
 
+function updateProgress(parent: HTMLElement, visible: HTMLElement[]) {
+  const completed = visible.filter(q => q.dataset.status === 'Completed').length;
+  const active = visible.filter(q => q.dataset.status === 'In progress').length;
+  parent.querySelector('.tally')!.textContent = `${visible.length} goal${visible.length === 1 ? '' : 's'} · ${active} in progress · ${completed} completed`;
+  const ring = parent.querySelector<HTMLElement>('.ring')!;
+  const percent = progressPercent(visible.map(q => Number(q.dataset.contribution))) + '%';
+  ring.style.setProperty('--portion', percent);
+  ring.textContent = percent;
+  ring.setAttribute('aria-label', percent+' progress including partial goals');
+}
+
 function render() {
   const [query, category, status, collection, sort, year] = names.map(name => field(name).value);
   const words = normalize(query).trim().split(/\s+/);
@@ -56,14 +71,14 @@ function render() {
   field('sort').parentElement!.hidden = !inCatalog;
 
   const found = new Set<string>();
-  const ranking = new Map<HTMLElement, { recent:string, active:boolean }>();
+  const ranking = new Map<HTMLElement, Entry>();
   for (const album of albums) {
     // In the unfiltered grid one open panel sits beneath its row of covers.
     if (mode === 'grid' && !filtering) album.name = album.closest<HTMLElement>('.category')!.dataset.category!;
     else album.removeAttribute('name');
     const inScope = (!category || album.closest<HTMLElement>('.category')!.dataset.category === category)
       && (!collection || album.id === collection);
-    const children = [...album.querySelectorAll<HTMLDetailsElement>('.quest')];
+    const children = [...album.querySelectorAll<HTMLElement>('.quest')];
     const visible = children.filter(q => {
       const d = q.dataset;
       q.hidden = !inScope || (!side.checked && d.tier === 'side')
@@ -71,28 +86,18 @@ function render() {
         || !!year && !d.years!.split(' ').includes(year)
         || !words.every(w => matches.get(q)!.includes(w));
       if (!q.hidden) found.add(q.id);
-      ranking.set(q, { recent:d.recent!, active:d.status === 'In progress' });
+      const recent = year ? d.dates!.split(' ').find(date => date.startsWith(year)) ?? '' : d.recent!;
+      ranking.set(q, { id:q.id, title:d.title!, recent, active:d.status === 'In progress' });
       return !q.hidden;
     });
     album.hidden = !visible.length;
-    const complete = visible.filter(q => q.dataset.status === 'Completed').length;
-    album.querySelector('.tally')!.textContent = `${visible.length} goal${visible.length === 1 ? '' : 's'} · ${complete} completed`;
-    ranking.set(album, {
-      recent:visible.map(q => q.dataset.recent!).sort().at(-1) ?? '',
-      active:visible.some(q => q.dataset.status === 'In progress'),
-    });
-    if (changedMode || filtering || album.dataset.filtered) album.open = mode === 'list' || filtering;
+    updateProgress(album, visible);
+    ranking.set(album, groupOrder(album.id, album.dataset.title, visible.map(q => ranking.get(q)!)));
+    if (changedMode || filtering || album.dataset.filtered) album.open = filtering;
     album.dataset.filtered = filtering ? 'true' : '';
-    for (const link of album.querySelectorAll<HTMLElement>('.linked')) link.hidden = filtering;
   }
   function rank(items: HTMLElement[]) {
-    const ordered = [...items].sort((a,b) => {
-      const left = ranking.get(a)!, right = ranking.get(b)!;
-      if (sort === 'title') return a.dataset.title!.localeCompare(b.dataset.title!);
-      if (sort === 'active') return Number(right.active) - Number(left.active);
-      if (sort === 'recent') return right.recent.localeCompare(left.recent);
-      return 0;
-    });
+    const ordered = [...items].sort((a,b) => compareEntries(ranking.get(a)!, ranking.get(b)!, sort));
     // Match keyboard navigation to visual order, including after resetting the sort.
     if (ordered.some((item, index) => item.parentElement!.children[index] !== item)) {
       for (const item of ordered) item.parentElement!.append(item);
@@ -101,9 +106,15 @@ function render() {
   for (const group of categories) {
     const cards = albums.filter(c => group.contains(c));
     group.hidden = cards.every(c => c.hidden);
+    const visible = [...group.querySelectorAll<HTMLElement>('.quest:not([hidden])')];
+    updateProgress(group, visible);
+    const title = group.dataset.category!;
+    ranking.set(group, groupOrder(title, title, cards.filter(c => !c.hidden).map(c => ranking.get(c)!)));
     rank(cards);
     for (const card of cards) rank(quests.filter(q => card.contains(q)));
   }
+
+  rank(categories);
 
   const total = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
   let message = total(albums.filter(c => !c.hidden).length, 'collection') + ' · ' + total(found.size, 'goal');
@@ -125,38 +136,32 @@ function render() {
 
 function update() {
   saveUrl();
-  if (!reduced.matches && document.startViewTransition && mode === 'grid' && root.dataset.view === 'grid') {
-    document.startViewTransition(render);
-  } else render();
+  render();
 }
 
 function followLink() {
   const target = document.getElementById(location.hash.slice(1));
-  const quest = target?.closest<HTMLDetailsElement>('.quest');
+  const quest = target?.closest<HTMLElement>('.quest');
   const album = target?.closest<HTMLDetailsElement>('.album');
   if (!album) return;
   if (album.hidden || quest?.hidden) {
     for (const name of names) field(name).value = '';
-    if (quest?.dataset.tier === 'side' || album.id === 'playful') side.checked = true;
+    if (quest?.dataset.tier === 'side') side.checked = true;
   }
   if (mode !== 'list') mode = 'grid';
   render();
   album.open = true;
-  if (quest) quest.open = true;
+
   saveUrl(location.hash);
-  const summary = (quest ?? album).querySelector('summary')!;
-  summary.focus({preventScroll:true});
-  summary.scrollIntoView({block:'start'});
+  const destination = quest ?? album.querySelector('summary')!;
+  destination.focus({ preventScroll: true });
+  destination.scrollIntoView({ block: 'start' });
 }
 
-for (const album of albums) album.style.viewTransitionName = 'album-' + album.id;
 toggle.addEventListener('click', () => showFilters(filters.hidden));
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('reset', () => requestAnimationFrame(update));
-form.addEventListener('input', event => {
-  if (event.target === field('collection') && field('collection').value === 'playful') side.checked = true;
-  update();
-});
+form.addEventListener('input', update);
 for (const button of modes) button.addEventListener('click', () => {
   mode = button.dataset.mode!;
   update();

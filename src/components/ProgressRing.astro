@@ -1,0 +1,5 @@
+---
+import { progressPercent } from '../lib/impossible/completion.mjs';
+const percent = progressPercent(Astro.props.goals.filter(g => g.tier==='main').map(g => g.contribution));
+---
+<span class="ring" aria-label={percent+'% progress including partial goals'} role="img" style={'--portion:'+percent+'%'}>{percent}%</span>
