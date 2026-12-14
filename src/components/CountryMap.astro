@@ -4,7 +4,7 @@ const states = region === 'States';
 const places = items ?? [];
 ---
 <details class="atlas" data-region={region} data-known={Array.isArray(items) ? 'yes' : 'no'}>
-  <summary>{states ? 'Map of US states' : 'Map of visited countries'} <span aria-hidden="true">⌄</span></summary>
+  <summary>{states ? 'Map of US states' : 'Map of visited countries'} <span aria-hidden="true"></span></summary>
   <div class="chart" hidden>
     <div class="toolbar">
       <small>{items ? <><b>● Visited</b> <em>● Still to go</em></> : 'Visits not recorded yet'}</small>
@@ -19,37 +19,66 @@ const places = items ?? [];
   {!items && <noscript>Visits not recorded yet</noscript>}
 </details>
 <script>
-  const maps = import.meta.glob<{default:{height:number,shapes:Record<string,[string,number,number,number]>}}>('../data/impossible/maps/*.json');
+  type Shapes = Record<string,[string,number,number,number]>;
+  type Atlas = {world: Shapes, states: Shapes, regions: Record<string,{names:string[],frame:number[]}>};
   const ns = 'http://www.w3.org/2000/svg';
   async function draw(panel: HTMLDetailsElement) {
     const region = panel.dataset.region!;
     const chart = panel.querySelector<HTMLElement>('.chart')!;
     const visited = new Set([...panel.querySelectorAll('.country')].map(e => e.textContent));
-    const [{default:{height, shapes}}, {select}, {zoom, zoomIdentity}] = await Promise.all([
-      maps['../data/impossible/maps/'+region+'.json'](), import('d3-selection'), import('d3-zoom')
+    const [{default: data}, {select}, {zoom, zoomIdentity}] = await Promise.all([
+      import('../data/z-list/maps/atlas.json'), import('d3-selection'), import('d3-zoom')
     ]);
+    const atlas = data as unknown as Atlas;
+    const { names, frame: [left, top, width, depth] } = atlas.regions[region];
+    const focus = new Set(names);
     const svg = panel.querySelector('svg')!;
+    // One scale for both axes. Widen tall regions by showing more neighboring land.
+    const scale = 960 / Math.max(width, depth / .86);
+    const height = depth * scale + 40;
+    const x0 = 500 - (left + width/2)*scale;
+    const y0 = 20 - top*scale;
     svg.setAttribute('viewBox', '0 0 1000 '+height);
     const group = document.createElementNS(ns,'g');
+    const landLayer = document.createElementNS(ns,'g');
+    landLayer.setAttribute('transform',`translate(${x0} ${y0}) scale(${scale})`);
+    group.append(landLayer);
     const dots = document.createDocumentFragment();
     const known = panel.dataset.known === 'yes';
-    for (const [name,[d,x,y,area]] of Object.entries(shapes)) {
-      const land = document.createElementNS(ns,'path');
-      land.setAttribute('d',d);
-      const state = !known ? 'unrecorded' : visited.has(name) ? 'visited' : 'remaining';
-      land.classList.add(state);
-      land.dataset.name = name;
-      group.append(land);
-      if (area < 15) {
-        const dot = document.createElementNS(ns,'circle');
-        dot.setAttribute('cx',String(x));
-        dot.setAttribute('cy',String(y));
-        dot.setAttribute('r','3.8');
-        dot.dataset.name = name;
-        dot.classList.add(state);
-        dots.append(dot);
+    const states = region === 'States';
+    // Wrap across the date line, keeping Alaska and Pacific islands together.
+    const offsets = region === 'World' ? [0] : [-360000,0,360000];
+    function drawLand(shapes: Shapes, local: boolean) {
+      for (const [name,[d,x,y,area]] of Object.entries(shapes)) {
+        if (states && !local && name === 'United States') continue;
+        const active = local && focus.has(name);
+        const state = !active ? 'context' : !known ? 'unrecorded' : visited.has(name) ? 'visited' : 'remaining';
+        const land = document.createElementNS(ns,'path');
+        land.setAttribute('d',d);
+        land.id = region+'-land-'+landLayer.childElementCount;
+        for (const offset of offsets) {
+          const piece = offset ? document.createElementNS(ns,'use') : land;
+          if (offset) {
+            piece.setAttribute('href','#'+land.id);
+            piece.setAttribute('x',String(offset));
+          }
+          piece.classList.add(state);
+          piece.dataset.name = name;
+          landLayer.append(piece);
+          if (active && area * (scale*1000)**2 < 15) {
+            const dot = document.createElementNS(ns,'circle');
+            dot.setAttribute('cx',String(x0+(x+offset)*scale));
+            dot.setAttribute('cy',String(y0+y*scale));
+            dot.setAttribute('r','3.8');
+            dot.dataset.name = name;
+            dot.classList.add(state);
+            dots.append(dot);
+          }
+        }
       }
     }
+    drawLand(atlas.world, !states);
+    if (states) drawLand(atlas.states,true);
     group.append(dots);
     svg.append(group);
     const label = panel.querySelector('.place')!;
@@ -57,14 +86,26 @@ const places = items ?? [];
     function identify(e: PointerEvent) {
       const name = (e.target as SVGElement).dataset.name;
       const status = !known ? 'Not recorded' : visited.has(name ?? '') ? 'Visited' : 'Still to go';
-      label.textContent = name ? name+' · '+status : hint;
+      label.textContent = name ? (e.target as SVGElement).classList.contains('context') ? name : name+' · '+status : hint;
     }
     svg.addEventListener('pointermove', identify);
     svg.addEventListener('pointerdown', identify);
     const surface = select(svg);
     const controller = zoom<SVGSVGElement,unknown>()
-      .scaleExtent([1, 24])
-      .translateExtent([[-50,-50],[1050,height+50]])
+      .scaleExtent([region === 'World' ? 1 : .65, 32])
+      .constrain(t => {
+        // Resist overscroll progressively without a hard stop at the focus bounds.
+        function soften(value: number, size: number) {
+          const center = size*(1-t.k)/2;
+          const radius = size*Math.max(0,t.k-1)/2;
+          const delta = value-center;
+          const extra = Math.abs(delta)-radius;
+          if (extra <= 0) return value;
+          const slack = size*.14;
+          return center + Math.sign(delta)*(radius + slack*Math.log1p(extra/slack));
+        }
+        return zoomIdentity.translate(soften(t.x,1000),soften(t.y,height)).scale(t.k);
+      })
       .filter(e => e.type === 'wheel' ? e.ctrlKey || e.metaKey || document.activeElement === svg : !e.button)
       .on('zoom', ({transform}) => {
         group.setAttribute('transform',transform.toString());
@@ -95,19 +136,28 @@ const places = items ?? [];
 <style>
   .atlas { margin-top: .55rem; }
   .atlas summary { color: var(--accent); font: var(--label); gap: .45rem; width: fit-content; }
-  .atlas[open] summary span { transform: rotate(180deg); }
+  .atlas summary { align-items:center; min-height:2rem; }
+  .atlas summary span { display:grid; place-items:center; width:1rem; height:1rem; }
+  .atlas summary span::before, .atlas summary span::after {
+    content:''; grid-area:1/1; width:.7rem; height:1.5px; background:currentColor;
+  }
+  .atlas summary span::after { transform:rotate(90deg); }
+  .atlas[open] summary span::after { display:none; }
   .chart { margin: .55rem 0; background: #10191e; padding: .65rem; border-radius: .45rem; }
   .toolbar { display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; }
   .toolbar small { flex:1; }
   button { font:var(--label); color:white; background:#20323a; border:1px solid #536064; border-radius:.3rem; min-width:2rem; min-height:2rem; cursor:pointer; }
   button:hover { background:#38515b; }
-  svg { display: block; width:100%; max-height:26rem; cursor:grab; touch-action:none; }
+  svg { display: block; width:100%; max-height:32rem; cursor:grab; touch-action:none; }
   svg:active { cursor:grabbing; }
   svg :global(path), svg :global(circle) { stroke:#10191e; stroke-width:.6px; vector-effect:non-scaling-stroke; }
   svg :global(.visited), b { fill:#83e1c0; color:#83e1c0; font-weight:400; }
   svg :global(.remaining), em { fill:#bd8961; color:#edbc91; font-style:normal; }
+  svg :global(path) { fill-rule:evenodd; stroke-linejoin:round; }
+  svg :global(.context) { fill:#465259; }
+  svg :global(.context:hover) { fill:#637078; }
   svg :global(.unrecorded) { fill:#778b99; }
-  svg :global(path:hover), svg :global(circle:hover) { fill:white; }
+  svg :global(path:not(.context):hover), svg :global(circle:hover) { fill:white; }
   .place { text-align:center; font:var(--label); color:#c0cdd2; }
   .country:not(:last-child)::after { content:' · '; color:var(--muted); }
 </style>

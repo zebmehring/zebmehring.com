@@ -789,7 +789,7 @@
     "description": "Visit all 50 US states.",
     "collection": "world",
     "tier": "main",
-    "status": "Open",
+    "status": "In progress",
     "original": {
       "title": "Star-Spangled",
       "criterion": "Visit every state in the US.",
@@ -1823,7 +1823,7 @@
   {
     "id": "N060",
     "title": "The More the Merrier",
-    "description": "Get 250 people to RSVP “Going” to a single Project Z event.",
+    "description": "Get 100 people to RSVP “Going” to a single Project Z event.",
     "collection": "projectz",
     "tier": "main",
     "status": "In progress",

@@ -77,8 +77,7 @@
     "unit": "Going RSVPs",
     "steps": [
       50,
-      100,
-      250
+      100
     ],
     "reached": 0,
     "unknown": true

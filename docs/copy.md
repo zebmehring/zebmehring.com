@@ -69,4 +69,4 @@ An entirely arbitrary catalogue of personal ambitions, accomplishments, curiosit
 
 Credit at the bottom of the page: Inspired by Thomas Frank’s Impossible List.
 
-Retain `/impossible-list/` and its existing fragment IDs. The source Markdown is historical; the live introduction is in `src/pages/impossible-list.astro`.
+Use `/z-list/` as the canonical route, redirect `/impossible-list/`, and preserve existing fragment IDs. The source Markdown is historical; the live introduction is in `src/pages/z-list.astro`.

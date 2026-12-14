@@ -84,7 +84,8 @@ Paths cover both apex and www. Use www as the canonical host for published pages
 | `/grand-european-tour?author=62c4567a7634003b8bb8b049` | Retire alias, archive view or feed | `404` |
 | `/grand-european-tour?format=rss` | Retire alias, archive view or feed | `404` |
 | `/home` | Redirect permanently | `/` |
-| `/impossible-list` | Keep public under the name The Z List; preserve the existing route | `/impossible-list` |
+| `/impossible-list` | Static redirect; preserve query strings and fragments | `/z-list/` |
+| `/z-list` | Canonical public Z List page | `/z-list/` |
 | `/photos` | Rewrite as Instagram gallery | `/photos` |
 | `/tour` | Retire alias, archive view or feed | `404` |
 | `/writing` | Migrate as private draft | `404` |

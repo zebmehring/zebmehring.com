@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { library, publicLibrary, describe } from '../src/lib/impossible/library.mjs';
-import { compareEntries, compareEvents, groupOrder } from '../src/lib/impossible/order.mjs';
-import { validate } from '../src/lib/impossible/validate.mjs';
-import credits from '../src/data/impossible/credits.json' with { type: 'json' };
+import { library, publicLibrary, describe } from '../src/lib/z-list/library.mjs';
+import { compareEntries, compareEvents, groupOrder } from '../src/lib/z-list/order.mjs';
+import { validate } from '../src/lib/z-list/validate.mjs';
+import credits from '../src/data/z-list/credits.json' with { type: 'json' };
 
 const fixture = () => structuredClone(library);
 const get = (data, id) => data.goals.find(g => g.id === id);
@@ -27,7 +27,7 @@ test('the public library has one home per canonical goal and one entry per celeb
 });
 
 test('each original maps by position to a live ID or private history', () => {
-  const originals = readFileSync('src/copy/impossible-list.md','utf8').split(/^### /m).slice(1);
+  const originals = readFileSync('src/copy/z-list.md','utf8').split(/^### /m).slice(1);
   assert.equal(originals.length, 115);
   let archived = 0;
   originals.forEach((text, index) => {
@@ -47,7 +47,7 @@ test('unfinished goals use CC0 or public domain art and completions never use st
   for (const g of publicGoals(library)) {
     const key = g.art ?? g.id;
     const credit = credits[key];
-    const file = 'src/assets/impossible/'+key+'.webp';
+    const file = 'src/assets/z-list/'+key+'.webp';
     if (g.status === 'Completed') {
       assert(!credit && !existsSync(file));
       if (g.photo) assert(existsSync('public' + g.photo));
@@ -189,10 +189,22 @@ test('reviewed milestones and titles use the updated rules', () => {
 });
 
 test('maps and meters share the same inventory, including the smallest countries', () => {
-  const shapes = region => JSON.parse(readFileSync('src/data/impossible/maps/'+region+'.json','utf8')).shapes;
+  const {world: land, states, regions} = JSON.parse(readFileSync('src/data/z-list/maps/atlas.json','utf8'));
+  const shapes = region => Object.fromEntries(regions[region].names.map(name =>
+    [name, (region === 'States' ? states : land)[name]]));
+  assert(land['Western Sahara'][0]);
+  assert(!regions.Africa.names.includes('Western Sahara'));
+  assert.equal(regions.World.names.length, 195);
+  for (const region of Object.keys(regions)) {
+    assert(Object.values(shapes(region)).every(shape => shape[0].startsWith('M')));
+  }
   const maps = publicGoals(library).filter(g => g.region && g.region !== 'States');
   assert.equal(Object.keys(shapes('States')).length,50);
-  assert.equal(describe(get(library,'O070')).meter,undefined);
+  const us = describe(get(library,'O070'));
+  assert.deepEqual(us.meter, {value:18, max:50});
+  assert.equal(us.status, 'In progress');
+  assert(us.items.every(name => shapes('States')[name]));
+  assert(!regions.States.names.includes('District of Columbia'));
   const world = maps.find(g => g.region === 'World');
   const regional = maps.filter(g => g !== world);
   assert.equal(regional.length,5);
@@ -204,7 +216,10 @@ test('maps and meters share the same inventory, including the smallest countries
     assert.equal(g.items.length,g.meter.value);
     for (const name of g.items) assert(borders[name]?.[0],name);
   }
-  assert.equal(describe(get(library,'N060')).meter,undefined);
+  const attendance = describe(get(library,'N060'));
+  assert.equal(attendance.meter, undefined);
+  assert.deepEqual(attendance.ladder.map(s => s.step), [50, 100]);
+  assert.match(attendance.description, /100 people/);
   assert.deepEqual(describe(get(library,'O076')).meter,{value:2.75,max:3});
 });
 
@@ -224,7 +239,7 @@ test('language milestones, dance styles and newly tracked targets stay separate'
 
 test('partial credit follows the measured fraction or reached steps', () => {
   const data = {goals:publicGoals(library)};
-  for (const [id, value] of Object.entries({O001:1,N141:4/5,O080:1/4,N028:61/195,O076:2.75/3,O070:0,N054:0})) {
+  for (const [id, value] of Object.entries({O001:1,N141:4/5,O080:1/4,N028:61/195,O076:2.75/3,O070:18/50,N054:0})) {
     assert.equal(get(data,id).contribution,value,id);
   }
   const edited = fixture();

@@ -20,43 +20,43 @@
   {
     "id": "nature",
     "title": "Forces of Nature",
-    "category": "The World Is My Oyster",
+    "category": "Off the Beaten Path",
     "cover": "O005"
   },
   {
     "id": "journeys",
     "title": "The Scenic Route",
-    "category": "The World Is My Oyster",
+    "category": "Off the Beaten Path",
     "cover": "N064"
   },
   {
     "id": "underwater",
     "title": "Under the Sea",
-    "category": "The World Is My Oyster",
+    "category": "Off the Beaten Path",
     "cover": "N159"
   },
   {
     "id": "airborne",
     "title": "Above the Clouds",
-    "category": "The World Is My Oyster",
+    "category": "Off the Beaten Path",
     "cover": "O061"
   },
   {
     "id": "balls",
     "title": "Glass Slippers",
-    "category": "The World Is My Oyster",
+    "category": "You Had to Be There",
     "cover": "O094"
   },
   {
     "id": "festival",
     "title": "Festival Passport",
-    "category": "The World Is My Oyster",
+    "category": "You Had to Be There",
     "cover": "O095"
   },
   {
     "id": "spectacle",
     "title": "All Access",
-    "category": "The World Is My Oyster",
+    "category": "You Had to Be There",
     "cover": "O098"
   },
   {
@@ -68,7 +68,7 @@
   {
     "id": "fiction",
     "title": "On Location",
-    "category": "The World Is My Oyster",
+    "category": "You Had to Be There",
     "cover": "O035"
   },
   {
@@ -164,7 +164,7 @@
   {
     "id": "playful",
     "title": "For the Plot",
-    "category": "The World Is My Oyster",
+    "category": "You Had to Be There",
     "cover": "O010"
   }
 ]

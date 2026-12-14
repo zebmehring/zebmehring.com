@@ -120,6 +120,25 @@
     "Oceania"
   ],
   "residenceCount": 2,
-  "states": null,
+  "states": [
+    "California",
+    "Colorado",
+    "Connecticut",
+    "Florida",
+    "Georgia",
+    "Hawaii",
+    "Illinois",
+    "Maryland",
+    "Massachusetts",
+    "New Jersey",
+    "New York",
+    "Ohio",
+    "Tennessee",
+    "Texas",
+    "Virginia",
+    "Washington",
+    "Wisconsin",
+    "Wyoming"
+  ],
   "oceans": null
 }

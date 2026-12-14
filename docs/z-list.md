@@ -1,8 +1,8 @@
 # Editing The Z List
 
-The Z List is the public name of the former Impossible List. Keep the existing route, IDs and data paths. The approved introductory copy lives in `docs/copy.md` and `src/pages/impossible-list.astro`.
+The Z List is the public name of the former Impossible List. Use `/z-list/` as the canonical route and preserve the legacy `/impossible-list/` redirect, IDs and historical records. The approved introductory copy lives in `docs/copy.md` and `src/pages/z-list.astro`.
 
-The editable data lives in `src/data/impossible/`. Astro builds the page at `/impossible-list/`. The original Markdown remains a historical source. To use the maintenance instructions if the skill is missing from Codex, prompt “Read and follow .agents/skills/impossible-list/SKILL.md”.
+The editable data lives in `src/data/z-list/`. Astro builds the page at `/z-list/`. The original Markdown remains a historical source. To use the maintenance instructions if the skill is missing from Codex, prompt “Read and follow .agents/skills/z-list/SKILL.md”.
 
 ## Goal and collection records
 
@@ -20,19 +20,19 @@ Use `inventory.json` for the shared geographic inventory, market cities and conf
 
 ## Maps and progress
 
-Country maps use the same named inventory as the counters. The public domain country and state outlines in maps/ come from [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/), simplified to 0.09 and 0.04 degrees respectively. Each file stores the height of a 1000-unit-wide view and an SVG path, centroid and projected area per place. Projections are Equal Earth for the world, azimuthal equal area per region and Albers USA for the states. Include all 50 state names in the outlines. In inventory.json keep states null until a list is supplied. Check the name against the inventory when adding a country. The map loads on demand.
+The maps share one lazy-loaded atlas in `maps/atlas.json`. Its public domain [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/) country and US state polygons were simplified as contiguous coverages (0.045° and 0.023°) to keep borders aligned. State coastlines match the country outline. Western Sahara is shown separately up to the northern territorial border. Land outside the active 195-country or 50-state inventory is gray and contributes no progress. The atlas stores paths, marker positions and areas by name, plus the active names and initial viewport for each map. All views use the same north-up cylindrical projection in thousandths of degrees, with y = −asinh(tan(0.55φ))/0.55 converted from radians. Regional views wrap across the date line. Update visits in inventory.json.
 
 Use one checklist per skill with independent checked values for each arm, split or dance style. Only final completions appear on the timeline and in date filters and sorts. Sequential tracks use reached counts. Numeric bars use the recorded count, best ratio or highest achieved numeric step against the final target. A numeric goal with no achieved step displays an empty bar labeled with its target. Explicitly unknown counts have no bar.
 
 ## Images and source history
 
-Completed goals can use an approved owner upload under `public/images/` with a site-relative photo path. Leave photo absent until an upload arrives. Link personal thumbnails to the original photo. Other goals use a collection motif or a star for side quests. Only maps expand. A goal can set art to the ID of an existing licensed background. Remove that reference on completion. For unfinished goals add a WebP in `src/assets/impossible/ID.webp` and the file name, author, Commons source, license and terms URL to `credits.json`. Use only CC0 or public domain photographs that require no attribution. Keep source records in the repository and omit inline credits. Strip location metadata and check the crop. Remove the old illustration and credit when a goal is completed.
+Completed goals can use an approved owner upload under `public/images/` with a site-relative photo path. Leave photo absent until an upload arrives. Link personal thumbnails to the original photo. Other goals use a collection motif or a star for side quests. Only maps expand. A goal can set art to the ID of an existing licensed background. Remove that reference on completion. For unfinished goals add a WebP in `src/assets/z-list/ID.webp` and the file name, author, Commons source, license and terms URL to `credits.json`. Use only CC0 or public domain photographs that require no attribution. Keep source records in the repository and omit inline credits. Strip location metadata and check the crop. Remove the old illustration and credit when a goal is completed.
 
-Source mapping uses blob `10cda1d8bf238abf3cf361a2fe3efba62505b8e9` of `src/copy/impossible-list.md`. The first third-level heading maps to O001, the second to O002 and so on through O115. Each live original retains its criterion, image path and any historical date and evidence. Absent IDs stay in private history. Keep a full copy with the reason for retirement in private storage before removing a record. Retain the source Markdown and assets. The postbuild step omits unreferenced original goal photos from the generated site. Only serve the built output for review.
+Source mapping uses blob `10cda1d8bf238abf3cf361a2fe3efba62505b8e9` of `src/copy/z-list.md`. The first third-level heading maps to O001, the second to O002 and so on through O115. Each live original retains its criterion, image path and any historical date and evidence. Absent IDs stay in private history. Keep a full copy with the reason for retirement in private storage before removing a record. Retain the source Markdown and assets. The postbuild step omits unreferenced original goal photos from the generated site. Only serve the built output for review.
 
 ## Verification
 
-Run `npm run test:impossible` and `npm run build`. The tests include fixture edits and launch totals. Update those totals only for intentional changes. Check the affected fragment and any aliases, keyboard operation, small screens and reduced motion. Check the generated output for stray private material before publication.
+Run `npm run test:z-list` and `npm run build`. The tests include fixture edits and launch totals. Update those totals only for intentional changes. Check the affected fragment and any aliases, keyboard operation, small screens and reduced motion. Check the generated output for stray private material before publication.
 
 ### Photo selection
 
