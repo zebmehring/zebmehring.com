@@ -1,6 +1,6 @@
 # Personal site brief
 
-Zeb’s public site introduces him as a Senior Software Engineer at Google DeepMind based in London. Rewrite the Home copy and About bio using the existing material as a factual starting point, retaining a personal voice and confirming outdated or unsupported claims. The Impossible List remains public, including its Travel goals, and will be audited and revamped. Instagram is the contact channel.
+Zeb’s public site introduces him as a Senior Software Engineer at Google DeepMind based in London. Rewrite the Home copy and About bio using the existing material as a factual starting point, retaining a personal voice and confirming outdated or unsupported claims. The Z List (formerly the Impossible List) remains public, including its Travel goals. Its approved name and introduction are recorded in `docs/copy.md`. Instagram is the contact channel.
 
 ## Content and design change plan
 
@@ -12,7 +12,7 @@ Updated 5 December 2026. This is the content and design plan. The items below ar
 - [ ] **D&D project:** Add the D&D project to the Achievement Library, covering its purpose, Zeb’s contribution, substantive work and current status. Confirm the description and any links or outcomes before writing the entry.
 - [ ] **Project Z:** Add a dedicated Project Z page or section with its own top-level navigation tab. Its purpose, scope, copy, supporting media and final URL still need to be established with Zeb.
 - [ ] **Bio and Home copy:** Revamp and rewrite the About bio and Home page copy as a coherent introduction to Zeb today. Review the existing material for outdated facts, repetition and generic language, and retain the personal voice.
-- [ ] **Impossible List:** Audit and revamp the introduction, goals, categories, wording and presentation. Identify completed, outdated, duplicate or no-longer-relevant goals and propose additions or revisions. Confirm status changes and removals with Zeb; preserve the original credit and historical completion dates unless he confirms a correction.
+- [ ] **The Z List:** Audit and revamp the goals, categories, wording and presentation. The approved rebrand and introduction are in `docs/copy.md`. Identify completed, outdated, duplicate or no-longer-relevant goals and propose additions or revisions. Confirm status changes and removals with Zeb; preserve the original credit and historical completion dates unless he confirms a correction.
 
 ### Visual design and motion
 
@@ -41,7 +41,7 @@ Use a public Photos gallery and a small Home selection with a direct profile lin
 
 ## Publication and migration
 
-Import Travel and Writing with their original slugs, chronology, text and associated media into private draft storage. Exclude those collections and their exclusive assets from deployment, public repository content, indexes, feeds, search, navigation and related-content links. Preserve draft-to-draft references privately. Check the generated output and request former URLs directly before launch. Use ordinary 404 responses for unpublished paths. Remove Contact and its entry points entirely. The planned public navigation is the name linking home, About, Achievement Library, Project Z and Impossible List, with Photos and Instagram reachable from Home and the footer. The Project Z tab and its destination are planned additions.
+Import Travel and Writing with their original slugs, chronology, text and associated media into private draft storage. Exclude those collections and their exclusive assets from deployment, public repository content, indexes, feeds, search, navigation and related-content links. Preserve draft-to-draft references privately. Check the generated output and request former URLs directly before launch. Use ordinary 404 responses for unpublished paths. Remove Contact and its entry points entirely. The planned public navigation is the name linking home, About, Achievement Library, Project Z and The Z List, with Photos and Instagram reachable from Home and the footer. The Project Z tab and its destination are planned additions.
 
 ## Route decisions
 
@@ -84,7 +84,7 @@ Paths cover both apex and www. Use www as the canonical host for published pages
 | `/grand-european-tour?author=62c4567a7634003b8bb8b049` | Retire alias, archive view or feed | `404` |
 | `/grand-european-tour?format=rss` | Retire alias, archive view or feed | `404` |
 | `/home` | Redirect permanently | `/` |
-| `/impossible-list` | Keep public; audit and revamp | `/impossible-list` |
+| `/impossible-list` | Keep public under the name The Z List; preserve the existing route | `/impossible-list` |
 | `/photos` | Rewrite as Instagram gallery | `/photos` |
 | `/tour` | Retire alias, archive view or feed | `404` |
 | `/writing` | Migrate as private draft | `404` |

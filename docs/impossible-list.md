@@ -1,4 +1,6 @@
-# Editing the Impossible List
+# Editing The Z List
+
+The Z List is the public name of the former Impossible List. Keep the existing route, IDs and data paths. The approved introductory copy lives in `docs/copy.md` and `src/pages/impossible-list.astro`.
 
 The editable data lives in `src/data/impossible/`. Astro builds the page at `/impossible-list/`. The original Markdown remains a historical source. To use the maintenance instructions if the skill is missing from Codex, prompt “Read and follow .agents/skills/impossible-list/SKILL.md”.
 

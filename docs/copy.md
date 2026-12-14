@@ -1,6 +1,6 @@
 # Launch copy
 
-Status, 5 December 2026: the text below is the current copy baseline. The [content and design change plan](brief.md#content-and-design-change-plan) calls for a Home copy and About bio rewrite, an Impossible List audit, expanded Achievement Library entries and a new Project Z section. Those revisions remain to be drafted and approved.
+Status, 5 December 2026: the text below is the current copy baseline. The [content and design change plan](brief.md#content-and-design-change-plan) calls for a Home copy and About bio rewrite, a Z List audit, expanded Achievement Library entries and a new Project Z section. Other revisions remain subject to review; the Z List name and introduction below are approved.
 
 ## Home
 
@@ -38,12 +38,12 @@ My hobbies include travel, dance, acting, exercise, exploring the city, and list
 
 ### Editorial handoff
 
-Rewrite the About bio using the captured biographical material as a starting point. Continue About with the captured Principles and Values in their existing order and wording. Audit and revamp the Impossible List introduction, headings, goals and presentation under the brief’s change plan. Preserve its credit and historical completion dates unless Zeb confirms a correction, and confirm changes to goal status or removals with him. Until revisions are approved, use the captured wording and formatting as the baseline. The confirmed role and location above supersede the older job lines. End the bio with the link “Explore my Achievement Library”.
+Rewrite the About bio using the captured biographical material as a starting point. Continue About with the captured Principles and Values in their existing order and wording. Maintain The Z List under the brief’s change plan and use the approved introduction below. Preserve its credit and historical completion dates unless Zeb confirms a correction, and confirm changes to goal status or removals with him. Until revisions are approved, use the captured wording and formatting as the baseline. The confirmed role and location above supersede the older job lines. End the bio with the link “Explore my Achievement Library”.
 
 ## Interface copy
 
 - Name link to Home — Zeb Mehring
-- Planned navigation — About · Achievement Library · Project Z · Impossible List (Project Z is pending)
+- Planned navigation — About · Achievement Library · Project Z · The Z List (Project Z is pending)
 - Photo section and gallery heading — Instagram
 - Gallery link — More photos
 - Contact link — Message me on Instagram
@@ -56,3 +56,17 @@ Rewrite the About bio using the captured biographical material as a starting poi
 Explore my experience and accomplishments. Choose a section or open an entry for the details.
 
 Default filter label — All achievements
+
+## The Z List — approved 14 December 2026
+
+Public heading and navigation label: The Z List.
+
+> “What dreams may come”
+>
+> William Shakespeare, *Hamlet*
+
+An entirely arbitrary catalogue of personal ambitions, accomplishments, curiosities and ill-advised undertakings. The criteria for inclusion are inconsistent, the likelihood of completion varies wildly, and the author takes the whole enterprise somewhat more seriously than he ought to.
+
+Credit at the bottom of the page: Inspired by Thomas Frank’s Impossible List.
+
+Retain `/impossible-list/` and its existing fragment IDs. The source Markdown is historical; the live introduction is in `src/pages/impossible-list.astro`.

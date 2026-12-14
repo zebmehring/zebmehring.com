@@ -20,6 +20,8 @@
   line-height: 1.25;
   margin: 0 3vw 0 0;
 }
+.list-heading cite { display: block; margin-top: .5rem; font-size: .75em; font-style: normal; color: var(--muted); }
+.list-credit { margin: 2rem 0 0; color: var(--muted); font: var(--label); }
 .opening { max-width: 68ch; margin: 1.15rem 0 2rem; color: var(--muted); line-height: 1.45; }
 .tools, .impossible small, .state, .log a span, .steps {
   font: var(--label);

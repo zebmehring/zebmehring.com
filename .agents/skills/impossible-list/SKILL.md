@@ -1,6 +1,6 @@
 ---
 name: impossible-list
-description: Add, edit, complete or archive Impossible List goals, update records and milestones, maintain collections and festivals, and attach approved public evidence.
+description: Add, edit, complete or archive The Z List (formerly Impossible List) goals, update records and milestones, maintain collections and festivals, and attach approved public evidence.
 ---
 
 Read docs/impossible-list.md, the latest src/data/impossible files and the current Git diff first.
