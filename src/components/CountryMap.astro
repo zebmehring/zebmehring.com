@@ -27,7 +27,7 @@ const places = items ?? [];
     const chart = panel.querySelector<HTMLElement>('.chart')!;
     const visited = new Set([...panel.querySelectorAll('.country')].map(e => e.textContent));
     const [{default: data}, {select}, {zoom, zoomIdentity}] = await Promise.all([
-      import('../data/impossible/maps/atlas.json'), import('d3-selection'), import('d3-zoom')
+      import('../data/z-list/maps/atlas.json'), import('d3-selection'), import('d3-zoom')
     ]);
     const atlas = data as unknown as Atlas;
     const { names, frame: [left, top, width, depth] } = atlas.regions[region];

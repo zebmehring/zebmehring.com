@@ -1,9 +1,9 @@
 import { contribution } from './completion.mjs';
 import { byTitle, compareEntries, compareEvents, groupOrder } from './order.mjs';
-import goals from '../../data/impossible/goals.json' with { type: 'json' };
-import collections from '../../data/impossible/collections.json' with { type: 'json' };
-import progress from '../../data/impossible/progress.json' with { type: 'json' };
-import inventory from '../../data/impossible/inventory.json' with { type: 'json' };
+import goals from '../../data/z-list/goals.json' with { type: 'json' };
+import collections from '../../data/z-list/collections.json' with { type: 'json' };
+import progress from '../../data/z-list/progress.json' with { type: 'json' };
+import inventory from '../../data/z-list/inventory.json' with { type: 'json' };
 
 export const library = { goals, collections, progress, inventory };
 export const statuses = ['Open', 'In progress', 'Completed', 'Paused', 'Needs confirmation', 'Retired'];

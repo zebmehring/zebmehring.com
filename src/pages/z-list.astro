@@ -1,0 +1,120 @@
+---
+import { byTitle, compareEvents } from '../lib/z-list/order.mjs';
+import Site from '../layouts/Site.astro';
+import ProgressRing from '../components/ProgressRing.astro';
+import Quest from '../components/Quest.astro';
+import QuestPhoto from '../components/QuestPhoto.astro';
+import { publicLibrary, formatDate } from '../lib/z-list/library.mjs';
+import '../styles/z-list.css';
+
+const collections = publicLibrary();
+const goals = collections.flatMap(c => c.goals);
+const categories = [...new Set(collections.map(c => c.category))]
+  .sort(byTitle);
+const timeline = goals.flatMap(g => g.completions.map(e => ({
+  ...e, goal:g,
+})))
+  .sort(compareEvents);
+const years = [...new Set(timeline.map(e => e.date?.slice(0,4) || 'unknown'))];
+const festivals = goals.filter(g => g.event).sort((a,b) => byTitle(a.event.name, b.event.name));
+const months = ['Variable season', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const views = [
+  ['grid','Collections','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['list','List','M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13'],
+  ['timeline','Timeline','M4 4v5h5 M4 9a9 9 0 1 1 0 6 M12 7v5l3 2'],
+  ['calendar','Festivals','M3 5h18v16H3z M3 10h18M8 3v4m8-4v4M7 14h2m3 0h2m3 0h1M7 17h2m3 0h2'],
+];
+---
+<Site title="The Z List — Zeb Mehring" description="An entirely arbitrary catalogue of personal ambitions, accomplishments, curiosities and ill-advised undertakings.">
+  <article class="article z-list" data-view="grid">
+    <div class="list-heading">
+      <h1>The Z List</h1>
+      <blockquote>“What dreams may come”<cite>William Shakespeare, <i>Hamlet</i></cite></blockquote>
+    </div>
+    <p class="opening">An entirely arbitrary catalogue of personal ambitions, accomplishments, curiosities and ill-advised undertakings. The criteria for inclusion are inconsistent, the likelihood of completion varies wildly, and the author takes the whole enterprise somewhat more seriously than he ought to.</p>
+
+    <form class="tools" hidden role="search" aria-label="Find goals">
+      <div class="bar">
+        <div class="views" role="group" aria-label="View">
+          {views.map(([key,label,path]) => <button type="button" data-mode={key} aria-pressed={key === 'grid'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>{label}
+          </button>)}
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" aria-label="Search goals" placeholder="Search goals" name="q"/>
+        </label>
+        <button type="button" aria-expanded="false" aria-controls="filters" class="filter-toggle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h6m4 0h10M2 17h11m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Filters
+        </button>
+      </div>
+      <div id="filters" hidden>
+        <label>Category<select name="category"><option value="">All categories</option>{categories.toSorted(byTitle).map(c => <option>{c}</option>)}</select></label>
+        <label>Collection<select name="collection"><option value="">All collections</option>{collections.toSorted((a,b) => byTitle(a.title,b.title)).map(c => <option value={c.id}>{c.title}</option>)}</select></label>
+        <label>Status<select name="status"><option value="">Any status</option>{[...new Set(goals.map(g => g.status))].sort(byTitle).map(s => <option>{s}</option>)}<option value="remaining">Remaining</option></select></label>
+        <label>Completion year<select name="year"><option value="">All years</option>{years.map(y => <option value={y}>{y === 'unknown' ? 'Date unknown' : y}</option>)}</select></label>
+        <label>Sort by<select name="sort">
+          <option value="">Title (A–Z)</option><option value="active">In progress first</option><option value="recent">Newest completion</option>
+        </select></label>
+      </div>
+      <div class="results">
+        <output aria-live="polite"></output>
+        <button type="reset" hidden>Reset filters</button>
+        <label><input type="checkbox" name="side"/> Side quests</label>
+      </div>
+    </form>
+
+    <noscript><label><input id="show-side" type="checkbox"/> Side quests</label></noscript>
+    <div id="catalog">
+      {categories.map(category => <section class="category" data-category={category}>
+        <h2>{category}<ProgressRing goals={goals.filter(g => collections.some(c => c.id===g.collection && c.category===category))}/></h2>
+        <small class="tally category-tally"></small>
+        <div class="shelf">{collections.filter(c => c.category === category).map(c => {
+          const cover = c.goals.find(g => g.id === c.cover) ?? c.goals[0];
+          return <details class="album" id={c.id} data-title={c.title}>
+            <summary>
+              <QuestPhoto goal={cover} cover />
+              <ProgressRing goals={c.goals}/>
+              <span class="caption">
+                <strong>{c.title}</strong>
+                <small class="tally">{c.goals.filter(g => g.tier === 'main').length} main · {c.goals.filter(g => g.tier === 'side').length} side</small>
+              </span>
+              <span class="expand" aria-hidden="true"></span>
+            </summary>
+            <div class="children">
+              {c.goals.map(goal => <Quest goal={goal}/>)}
+            </div>
+          </details>
+        })}</div>
+      </section>)}
+    </div>
+    <section id="timeline" class="log" hidden>
+      <h2>Timeline</h2>
+      {years.map(year => <section class="period">
+        <h3>{year === 'unknown' ? 'Undated' : year}</h3>
+        <div>{timeline.filter(e => (e.date?.slice(0,4) || 'unknown') === year).map(e =>
+          <a data-id={e.goal.id} data-year={year} href={e.goal.video ?? '#'+e.goal.id}>
+            {e.photo && <div class="backdrop"><QuestPhoto goal={{id:e.goal.id, personalPhoto:e.photo}} cover /></div>}
+            <span>{formatDate(e.date)}</span><strong>{e.goal.title}</strong><span>{e.label}</span>
+          </a>)}</div>
+      </section>)}
+    </section>
+    <section id="calendar" class="log" hidden>
+      <h2>Festival calendar<ProgressRing goals={festivals}/></h2>
+      {[1,2,3,4,5,6,7,8,9,10,11,12,0].map(m => <section class="period">
+        <h3>{months[m]}</h3>
+        <div>{festivals.filter(g => g.event.month === m).map(g =>
+          <a data-id={g.id} href={'#'+g.id} data-status={g.status}>
+            <div class="backdrop"><QuestPhoto goal={g} cover /></div>
+            <span>{g.event.window}</span><strong>{g.event.name}<small>{g.event.location}</small></strong>
+            <span>{g.status === 'Completed' && '✓ '}{g.status}{g.event.next && <small>Next · {formatDate(g.event.next)}</small>}</span>
+          </a>)}</div>
+      </section>)}
+    </section>
+    <p id="nothing" hidden>No matches. Try a different search or reset the filters.</p>
+    <p class="list-credit">Inspired by Thomas Frank’s Impossible List.</p>
+  </article>
+</Site>
+<script>
+  import '../lib/z-list/browse';
+</script>

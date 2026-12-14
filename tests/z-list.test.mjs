@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { library, publicLibrary, describe } from '../src/lib/impossible/library.mjs';
-import { compareEntries, compareEvents, groupOrder } from '../src/lib/impossible/order.mjs';
-import { validate } from '../src/lib/impossible/validate.mjs';
-import credits from '../src/data/impossible/credits.json' with { type: 'json' };
+import { library, publicLibrary, describe } from '../src/lib/z-list/library.mjs';
+import { compareEntries, compareEvents, groupOrder } from '../src/lib/z-list/order.mjs';
+import { validate } from '../src/lib/z-list/validate.mjs';
+import credits from '../src/data/z-list/credits.json' with { type: 'json' };
 
 const fixture = () => structuredClone(library);
 const get = (data, id) => data.goals.find(g => g.id === id);
@@ -27,7 +27,7 @@ test('the public library has one home per canonical goal and one entry per celeb
 });
 
 test('each original maps by position to a live ID or private history', () => {
-  const originals = readFileSync('src/copy/impossible-list.md','utf8').split(/^### /m).slice(1);
+  const originals = readFileSync('src/copy/z-list.md','utf8').split(/^### /m).slice(1);
   assert.equal(originals.length, 115);
   let archived = 0;
   originals.forEach((text, index) => {
@@ -47,7 +47,7 @@ test('unfinished goals use CC0 or public domain art and completions never use st
   for (const g of publicGoals(library)) {
     const key = g.art ?? g.id;
     const credit = credits[key];
-    const file = 'src/assets/impossible/'+key+'.webp';
+    const file = 'src/assets/z-list/'+key+'.webp';
     if (g.status === 'Completed') {
       assert(!credit && !existsSync(file));
       if (g.photo) assert(existsSync('public' + g.photo));
@@ -189,7 +189,7 @@ test('reviewed milestones and titles use the updated rules', () => {
 });
 
 test('maps and meters share the same inventory, including the smallest countries', () => {
-  const {world: land, states, regions} = JSON.parse(readFileSync('src/data/impossible/maps/atlas.json','utf8'));
+  const {world: land, states, regions} = JSON.parse(readFileSync('src/data/z-list/maps/atlas.json','utf8'));
   const shapes = region => Object.fromEntries(regions[region].names.map(name =>
     [name, (region === 'States' ? states : land)[name]]));
   assert(land['Western Sahara'][0]);
@@ -289,7 +289,7 @@ test('a card photo does not replace a dated milestone or create a new event', ()
 });
 
 test('lake interiors are water across the atlas and Michigan has two peninsulas', () => {
-  const {world, states} = JSON.parse(readFileSync('src/data/impossible/maps/atlas.json','utf8'));
+  const {world, states} = JSON.parse(readFileSync('src/data/z-list/maps/atlas.json','utf8'));
   // Test the generated SVG rings with the same even-odd rule as the browser.
   function contains([path], lon, lat) {
     const x = lon * 1000;

@@ -1,6 +1,8 @@
-# Editing the Impossible List
+# Editing The Z List
 
-The editable data lives in `src/data/impossible/`. Astro builds the page at `/impossible-list/`. The original Markdown remains a historical source. To use the maintenance instructions if the skill is missing from Codex, prompt “Read and follow .agents/skills/impossible-list/SKILL.md”.
+The Z List is the public name of the former Impossible List. Use `/z-list/` as the canonical route and preserve the legacy `/impossible-list/` redirect, IDs and historical records. The approved introductory copy lives in `docs/copy.md` and `src/pages/z-list.astro`.
+
+The editable data lives in `src/data/z-list/`. Astro builds the page at `/z-list/`. The original Markdown remains a historical source. To use the maintenance instructions if the skill is missing from Codex, prompt “Read and follow .agents/skills/z-list/SKILL.md”.
 
 ## Goal and collection records
 
@@ -24,13 +26,13 @@ Use one checklist per skill with independent checked values for each arm, split 
 
 ## Images and source history
 
-Completed goals can use an approved owner upload under `public/images/` with a site-relative photo path. Leave photo absent until an upload arrives. Link personal thumbnails to the original photo. Other goals use a collection motif or a star for side quests. Only maps expand. A goal can set art to the ID of an existing licensed background. Remove that reference on completion. For unfinished goals add a WebP in `src/assets/impossible/ID.webp` and the file name, author, Commons source, license and terms URL to `credits.json`. Use only CC0 or public domain photographs that require no attribution. Keep source records in the repository and omit inline credits. Strip location metadata and check the crop. Remove the old illustration and credit when a goal is completed.
+Completed goals can use an approved owner upload under `public/images/` with a site-relative photo path. Leave photo absent until an upload arrives. Link personal thumbnails to the original photo. Other goals use a collection motif or a star for side quests. Only maps expand. A goal can set art to the ID of an existing licensed background. Remove that reference on completion. For unfinished goals add a WebP in `src/assets/z-list/ID.webp` and the file name, author, Commons source, license and terms URL to `credits.json`. Use only CC0 or public domain photographs that require no attribution. Keep source records in the repository and omit inline credits. Strip location metadata and check the crop. Remove the old illustration and credit when a goal is completed.
 
-Source mapping uses blob `10cda1d8bf238abf3cf361a2fe3efba62505b8e9` of `src/copy/impossible-list.md`. The first third-level heading maps to O001, the second to O002 and so on through O115. Each live original retains its criterion, image path and any historical date and evidence. Absent IDs stay in private history. Keep a full copy with the reason for retirement in private storage before removing a record. Retain the source Markdown and assets. The postbuild step omits unreferenced original goal photos from the generated site. Only serve the built output for review.
+Source mapping uses blob `10cda1d8bf238abf3cf361a2fe3efba62505b8e9` of `src/copy/z-list.md`. The first third-level heading maps to O001, the second to O002 and so on through O115. Each live original retains its criterion, image path and any historical date and evidence. Absent IDs stay in private history. Keep a full copy with the reason for retirement in private storage before removing a record. Retain the source Markdown and assets. The postbuild step omits unreferenced original goal photos from the generated site. Only serve the built output for review.
 
 ## Verification
 
-Run `npm run test:impossible` and `npm run build`. The tests include fixture edits and launch totals. Update those totals only for intentional changes. Check the affected fragment and any aliases, keyboard operation, small screens and reduced motion. Check the generated output for stray private material before publication.
+Run `npm run test:z-list` and `npm run build`. The tests include fixture edits and launch totals. Update those totals only for intentional changes. Check the affected fragment and any aliases, keyboard operation, small screens and reduced motion. Check the generated output for stray private material before publication.
 
 ### Photo selection
 

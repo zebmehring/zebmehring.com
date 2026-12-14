@@ -3,7 +3,7 @@ import { compareEntries, groupOrder } from './order.mjs';
 
 type Entry = { id: string, title: string, recent: string, active: boolean };
 
-const root = document.querySelector<HTMLElement>('.impossible')!;
+const root = document.querySelector<HTMLElement>('.z-list')!;
 const form = root.querySelector('form')!;
 const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
 const side = field('side') as HTMLInputElement;
