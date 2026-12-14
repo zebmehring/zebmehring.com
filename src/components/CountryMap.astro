@@ -52,7 +52,9 @@ const places = items ?? [];
       for (const [name,[d,x,y,area]] of Object.entries(shapes)) {
         if (states && !local && name === 'United States') continue;
         const active = local && focus.has(name);
-        const state = !active ? 'context' : !known ? 'unrecorded' : visited.has(name) ? 'visited' : 'remaining';
+        // Northern Cyprus has its own travel status but contributes no extra country.
+        const north = name === 'Northern Cyprus (Cyprus)' && local && focus.has('Cyprus');
+        const state = north ? 'unvisited-territory' : !active ? 'context' : !known ? 'unrecorded' : visited.has(name) ? 'visited' : 'remaining';
         const land = document.createElementNS(ns,'path');
         land.setAttribute('d',d);
         land.id = region+'-land-'+landLayer.childElementCount;
@@ -152,7 +154,7 @@ const places = items ?? [];
   svg:active { cursor:grabbing; }
   svg :global(path), svg :global(circle) { stroke:#10191e; stroke-width:.6px; vector-effect:non-scaling-stroke; }
   svg :global(.visited), b { fill:#83e1c0; color:#83e1c0; font-weight:400; }
-  svg :global(.remaining), em { fill:#bd8961; color:#edbc91; font-style:normal; }
+  svg :global(.remaining), svg :global(.unvisited-territory), em { fill:#bd8961; color:#edbc91; font-style:normal; }
   svg :global(path) { fill-rule:evenodd; stroke-linejoin:round; }
   svg :global(.context) { fill:#465259; }
   svg :global(.context:hover) { fill:#637078; }
