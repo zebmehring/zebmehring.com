@@ -20,7 +20,7 @@ test('the public library has one home per canonical goal and one entry per celeb
   assert.equal(goals.filter(g => g.event && g.status === 'Completed').length, 10);
   assert.equal(get({goals}, 'N011').events.length, 1);
   assert.equal(get({goals}, 'N075').date, '2025-11-05');
-  assert.equal(get({goals}, 'N028').items.length, 61);
+  assert.equal(get({goals}, 'N028').items.length, 62);
   assert.equal(get({goals}, 'O078').ladder[2].state, 'Reached');
   assert.equal(get({goals}, 'O081').ladder[0].state, 'Reached');
   assert.equal(get({goals}, 'O103').summary, '104 / 500 titles');
@@ -194,7 +194,16 @@ test('maps and meters share the same inventory, including the smallest countries
     [name, (region === 'States' ? states : land)[name]]));
   assert(land['Western Sahara'][0]);
   assert(!regions.Africa.names.includes('Western Sahara'));
-  assert.equal(regions.World.names.length, 195);
+  assert.equal(regions.World.names.length, 197);
+  assert(regions.Americas.names.includes('Suriname'));
+  assert(regions.Europe.names.includes('Kosovo'));
+  assert(regions.Europe.names.includes('Cyprus'));
+  assert(regions.Asia.names.includes('Taiwan'));
+  assert(!regions.Asia.names.includes('Cyprus'));
+  assert(library.inventory.regions.Asia.includes('Taiwan'));
+  assert(library.inventory.regions.Europe.includes('Cyprus'));
+  assert(!library.inventory.regions.Europe.includes('Kosovo'));
+  assert.equal(new Set(Object.values(regions).filter(r => r !== regions.World && r !== regions.States).flatMap(r => r.names)).size, 197);
   for (const region of Object.keys(regions)) {
     assert(Object.values(shapes(region)).every(shape => shape[0].startsWith('M')));
   }
@@ -239,7 +248,7 @@ test('language milestones, dance styles and newly tracked targets stay separate'
 
 test('partial credit follows the measured fraction or reached steps', () => {
   const data = {goals:publicGoals(library)};
-  for (const [id, value] of Object.entries({O001:1,N141:4/5,O080:1/4,N028:61/195,O076:2.75/3,O070:18/50,N054:0})) {
+  for (const [id, value] of Object.entries({O001:1,N141:4/5,O080:1/4,N028:62/197,O076:2.75/3,O070:18/50,N054:0})) {
     assert.equal(get(data,id).contribution,value,id);
   }
   const edited = fixture();

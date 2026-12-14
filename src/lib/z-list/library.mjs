@@ -18,12 +18,12 @@ export function formatDate(date) {
 
 function inventoryFor(id, data) {
   const { regions, theatre, projectZ: z } = data;
-  // UN M49 with the two observer states. Regional totals are views of one list.
+  // Personal travel list includes Taiwan and Kosovo, with Cyprus in Europe.
   switch (id) {
-    case 'N028': return { items: Object.values(regions).flat(), target: 195, unit: 'countries', region: 'World' };
+    case 'N028': return { items: Object.values(regions).flat(), target: 197, unit: 'countries', region: 'World' };
     case 'O052': return { items: regions.Americas, target: 35, unit: 'countries', region: 'Americas' };
     case 'O064': return { items: regions.Asia, target: 48, unit: 'countries', region: 'Asia' };
-    case 'O072': return { items: regions.Europe, target: 44, unit: 'countries', region: 'Europe' };
+    case 'O072': return { items: regions.Europe, target: 46, unit: 'countries', region: 'Europe' };
     case 'N117': return { items: regions.Africa, target: 54, unit: 'countries', region: 'Africa' };
     case 'N118': return { items: regions.Oceania, target: 14, unit: 'countries', region: 'Oceania' };
     case 'O065': return { items: data.continents, target: 7, unit: 'continents' };
