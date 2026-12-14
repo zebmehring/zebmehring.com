@@ -128,7 +128,7 @@ function render() {
       period.hidden = !period.querySelector('a:not([hidden])');
     }
     const done = shown.filter(row => byId.get(row.dataset.id!)?.dataset.status === 'Completed').length;
-    message = mode === 'calendar' ? `${total(shown.length, 'festival')} · ${done} completed` : total(shown.length, 'milestone');
+    message = mode === 'calendar' ? `${total(shown.length, 'festival')} · ${done} completed` : total(shown.length, 'completion');
   }
   form.querySelector('output')!.textContent = message;
   document.getElementById('nothing')!.hidden = !message.startsWith('0 ');
