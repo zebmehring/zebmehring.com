@@ -59,7 +59,7 @@ const views = [
       </div>
       <div class="results">
         <output aria-live="polite"></output>
-        <button type="reset">Reset</button>
+        <button type="reset" hidden>Reset filters</button>
         <label><input type="checkbox" name="side"/> Side quests</label>
       </div>
     </form>
@@ -100,8 +100,7 @@ const views = [
       </section>)}
     </section>
     <section id="calendar" class="log" hidden>
-      <h2>Festival calendar</h2>
-      <p>I’ve been to {festivals.filter(g => g.status === 'Completed').length} of these {festivals.length} so far, counting side quests. Give or take a few days, here’s when to go.</p>
+      <h2>Festival calendar<ProgressRing goals={festivals}/></h2>
       {[1,2,3,4,5,6,7,8,9,10,11,12,0].map(m => <section class="period">
         <h3>{months[m]}</h3>
         <div>{festivals.filter(g => g.event.month === m).map(g =>
