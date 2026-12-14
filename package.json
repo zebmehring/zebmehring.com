@@ -10,8 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test:impossible": "node --test tests/impossible-list.test.mjs",
-    "postbuild": "node scripts/impossible-assets.mjs"
+    "test:z-list": "node --test tests/z-list.test.mjs",
+    "postbuild": "node scripts/z-list-assets.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
