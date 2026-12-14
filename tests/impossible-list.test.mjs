@@ -278,3 +278,33 @@ test('a card photo does not replace a dated milestone or create a new event', ()
     for (const event of entry.events) if (event.photo) assert(existsSync('public' + event.photo), entry.id);
   }
 });
+
+test('lake interiors are water across the atlas and Michigan has two peninsulas', () => {
+  const {world, states} = JSON.parse(readFileSync('src/data/impossible/maps/atlas.json','utf8'));
+  // Test the generated SVG rings with the same even-odd rule as the browser.
+  function contains([path], lon, lat) {
+    const x = lon * 1000;
+    const y = -Math.asinh(Math.tan(lat * Math.PI / 180 * .55)) * 180000 / Math.PI / .55;
+    let inside = false;
+    for (const ring of path.split('Z').filter(Boolean)) {
+      const points = ring.slice(1).split(' ').map(pair => pair.split(',').map(Number));
+      let [a,b] = points.at(-1);
+      for (const [c,d] of points) {
+        if ((b > y) !== (d > y) && x < a + (c-a)*(y-b)/(d-b)) inside = !inside;
+        [a,b] = [c,d];
+      }
+    }
+    return inside;
+  }
+  for (const point of [[-87,44],[-88,47.9],[-82.5,44.8],[-81.5,42],[-77.8,43.6]]) {
+    for (const region of [states.Michigan, states.Wisconsin, states.Ohio, states['New York'], world.Canada, world['United States']]) {
+      assert(!contains(region,...point), 'Expected water at ' + point);
+    }
+  }
+  for (const [country, lon, lat] of [
+    ['Tanzania',32.87,-1.26], ['Russia',108.15,53.62], ['Bolivia',-69.31,-15.93],
+    ['Switzerland',6.55,46.47], ['New Zealand',175.92,-38.83],
+  ]) assert(!contains(world[country],lon,lat), 'Expected lake in ' + country);
+  assert(contains(states.Michigan,-87.5,46.3)); // Upper Peninsula
+  assert(contains(states.Michigan,-84.55,42.73)); // Lansing
+});
