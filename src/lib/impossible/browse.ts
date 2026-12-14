@@ -14,6 +14,7 @@ const categories = [...root.querySelectorAll<HTMLElement>('.category')];
 const panels = ['catalog','timeline','calendar'].map(id => document.getElementById(id)!);
 const filters = document.getElementById('filters')!;
 const toggle = form.querySelector<HTMLButtonElement>('.filter-toggle')!;
+const reset = form.querySelector<HTMLButtonElement>('[type=reset]')!;
 const names = ['q', 'category', 'status', 'collection', 'sort', 'year'];
 const normalize = (s: string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const byId = new Map(quests.map(q => [q.id, q]));
@@ -51,6 +52,10 @@ function updateProgress(parent: HTMLElement, visible: HTMLElement[]) {
   const completed = visible.filter(q => q.dataset.status === 'Completed').length;
   const active = visible.filter(q => q.dataset.status === 'In progress').length;
   parent.querySelector('.tally')!.textContent = `${visible.length} goal${visible.length === 1 ? '' : 's'} · ${active} in progress · ${completed} completed`;
+  updateRing(parent, visible);
+}
+
+function updateRing(parent: HTMLElement, visible: HTMLElement[]) {
   const ring = parent.querySelector<HTMLElement>('.ring')!;
   const percent = progressPercent(visible.map(q => Number(q.dataset.contribution))) + '%';
   ring.style.setProperty('--portion', percent);
@@ -63,6 +68,7 @@ function render() {
   const words = normalize(query).trim().split(/\s+/);
   const inCatalog = mode === 'grid' || mode === 'list';
   const filtering = !!(query || status || year || collection);
+  reset.hidden = !(query.trim() || category || status || collection || year || side.checked);
   const changedMode = mode !== root.dataset.view;
   root.dataset.view = mode;
   root.classList.toggle('browsing', mode === 'grid' && !filtering);
@@ -120,6 +126,12 @@ function render() {
   let message = total(albums.filter(c => !c.hidden).length, 'collection') + ' · ' + total(found.size, 'goal');
   if (!inCatalog) {
     const rows = [...document.querySelectorAll<HTMLElement>(`#${mode} [data-id]`)];
+    if (mode === 'calendar') {
+      // Keep overall progress stable while searching or filtering by completion.
+      const goals = rows.map(row => byId.get(row.dataset.id!)!)
+        .filter(goal => side.checked || goal.dataset.tier === 'main');
+      updateRing(document.getElementById('calendar')!, goals);
+    }
     const shown = rows.filter(row => {
       row.hidden = !found.has(row.dataset.id!) || !!(year && row.dataset.year && year !== row.dataset.year);
       return !row.hidden;
@@ -160,7 +172,12 @@ function followLink() {
 
 toggle.addEventListener('click', () => showFilters(filters.hidden));
 form.addEventListener('submit', event => event.preventDefault());
-form.addEventListener('reset', () => requestAnimationFrame(update));
+form.addEventListener('reset', event => {
+  event.preventDefault();
+  for (const name of names) if (name !== 'sort') field(name).value = '';
+  side.checked = false;
+  update();
+});
 form.addEventListener('input', update);
 for (const button of modes) button.addEventListener('click', () => {
   mode = button.dataset.mode!;

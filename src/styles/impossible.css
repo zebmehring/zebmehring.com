@@ -62,7 +62,7 @@
   font-size: clamp(1.7rem, 3.1vw, 2.55rem);
   margin: 0 0 .95rem;
 }
-.category h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+:is(.category, #calendar) h2::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
 .shelf { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; align-items: start; }
 .album { background: var(--surface); border: 1px solid var(--rule); border-radius: .45rem; }
 .album[open] { grid-column: 1 / -1; }
@@ -124,7 +124,7 @@ summary:hover .expand { color: var(--accent); background: #10191c; }
   background:radial-gradient(closest-side,#0b1417 82%,transparent 84%),
     conic-gradient(#8edbc3 var(--portion),#516168 0);
 }
-.category h2 .ring { order:2; }
+:is(.category, #calendar) h2 .ring { order:2; }
 .album > summary .ring { position:absolute; top:.85rem; right:.85rem; box-shadow:0 0 0 3px #05090b80; }
 :is([data-view=list] .album,.album[open]) > summary .ring { position:static; order:1; }
 .album .expand { order:2; }
@@ -270,7 +270,7 @@ progress::-moz-progress-bar { background: #8edbc3; }
   .views, .results { gap: .4rem; font-size: .6rem; }
   .views button { flex-direction: column; justify-content: center; gap: .2rem; }
   .results { flex-wrap: wrap; }
-  .category h2 { gap: .35rem; font-size: 1.55rem; }
+  :is(.category, #calendar) h2 { gap: .35rem; font-size: 1.55rem; }
   .caption strong { font-size: 1.45rem; }
   .quest { padding:.85rem .75rem; }
   .quest .backdrop img { opacity:.24; }
