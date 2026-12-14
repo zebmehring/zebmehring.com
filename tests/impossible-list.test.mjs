@@ -14,7 +14,7 @@ test('the public library has one home per canonical goal and one entry per celeb
   validate(library);
   const goals = publicGoals(library);
   assert.equal(publicLibrary().filter(c => c.goals.some(g => g.tier === 'main')).length, 27);
-  assert.equal(goals.filter(g => g.tier === 'main').length, 184);
+  assert.equal(goals.filter(g => g.tier === 'main').length, 182);
   assert.equal(goals.filter(g => g.tier === 'side').length, 43);
   assert.equal(goals.filter(g => g.event).length, 35);
   assert.equal(goals.filter(g => g.event && g.status === 'Completed').length, 10);
@@ -140,11 +140,11 @@ test('goals and groups use the same ordering, with alphabetical defaults and new
 test('confirmed milestones use the precision supplied, including the first Paris visit', () => {
   const data = { goals: publicGoals(library) };
   assert(!get(data,'O102'));
-  assert.equal(get(data,'O081').recent, '2026-10');
+  assert.equal(get(data,'O081').events[0].date, '2026-10');
   assert.match(get(data,'O081').events[0].label, /freestanding/);
-  assert.equal(get(data,'N028').recent, '2023-09');
-  assert.equal(get(data,'N059').recent, '2026-07-16');
-  assert.deepEqual(['O080','N101','N102'].map(id => get(data,id).recent), ['2026-09','2024-05','2024-04']);
+  assert.equal(get(data,'N028').events[0].date, '2023-09');
+  assert.equal(get(data,'N059').events[0].date, '2026-07-16');
+  assert.deepEqual(['O080','N101','N102'].map(id => get(data,id).events[0].date), ['2026-09','2024-05','2024-04']);
   assert.deepEqual(get(data,'N011').events.map(e => e.date), ['2016']);
   assert.equal(get(data,'N010').date, '2024-09-14');
   assert.equal(get(data,'N050').languages.Spanish, 'C1');
@@ -152,15 +152,30 @@ test('confirmed milestones use the precision supplied, including the first Paris
   assert.match(get(data,'O075').events[0].label, /bar muscle-ups/);
 });
 
-test('each split and each arm has its own goal and completion history', () => {
+test('splits and arms accept independent completions in any order', () => {
   const data = fixture();
-  for (const id of ['O082','N225','N226','O084','N227']) {
-    assert.equal(get(data,id).type,'singular');
-    assert(!data.progress[id]);
+  for (const id of ['O082','O084']) {
+    const record = data.progress[id];
+    record.checked = [record.steps.at(-1)];
+    const g = describe(get(data,id),data);
+    assert(g.independent);
+    assert.equal(g.ladder[0].state,'Open');
+    assert.equal(g.ladder.at(-1).state,'Reached');
+    assert.equal(g.contribution,1 / record.steps.length);
   }
-  Object.assign(get(data,'O084'),{status:'Completed',date:'2026-10'});
   validate(data);
-  assert.equal(get(data,'N227').status,'In progress');
+});
+
+test('only final dates reach the timeline, filters and completion sort', () => {
+  const goals = publicGoals(library);
+  assert.deepEqual(get({goals},'N041').completions.map(e => e.date), ['2020-04-17']);
+  for (const g of goals) {
+    if (g.status !== 'Completed') {
+      assert.equal(g.recent, '');
+      assert.deepEqual(g.completions, []);
+    }
+    if (g.video) assert(g.personalPhoto && existsSync('public' + g.video));
+  }
 });
 
 test('reviewed milestones and titles use the updated rules', () => {
@@ -220,12 +235,31 @@ test('partial credit follows the measured fraction or reached steps', () => {
 test('personal photos follow the achievement and only its matching timeline event', () => {
   const goals = publicGoals(library);
   assert.equal(get({goals}, 'O108').tier, 'side');
-  for (const id of ['O075','O085','O101','O103']) {
+  for (const id of ['O085','O101','O103']) {
     const g = get({goals}, id);
     assert.equal(g.personalPhoto, g.original.image);
   }
   assert.equal(get({goals}, 'O081').personalPhoto, undefined);
+  const muscleUp = get({goals}, 'O075');
+  assert.equal(muscleUp.personalPhoto, muscleUp.original.image);
+  assert.equal(muscleUp.events[0].photo, muscleUp.original.image);
   const eclipse = get({goals}, 'O101');
   assert.equal(eclipse.events.filter(e => e.photo).length, 1);
   assert.equal(eclipse.events.find(e => e.photo).date.slice(0,7), '2024-04');
+});
+
+test('a card photo does not replace a dated milestone or create a new event', () => {
+  const data = fixture();
+  const goal = get(data, 'N075');
+  goal.cardPhoto = '/images/library/alternate.webp';
+  const g = describe(goal, data);
+  assert.equal(g.personalPhoto, goal.cardPhoto);
+  assert.equal(g.events.length, 1);
+  assert.equal(g.events[0].photo, goal.photo);
+  delete goal.photo;
+  assert.equal(describe(goal, data).events[0].photo, undefined);
+  for (const entry of publicGoals(library)) {
+    if (entry.personalPhoto) assert(existsSync('public' + entry.personalPhoto), entry.id);
+    for (const event of entry.events) if (event.photo) assert(existsSync('public' + event.photo), entry.id);
+  }
 });

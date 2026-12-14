@@ -20,7 +20,7 @@ Use `inventory.json` for the shared geographic inventory, market cities and conf
 
 Country maps use the same named inventory as the counters. The public domain country and state outlines in maps/ come from [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/), simplified to 0.09 and 0.04 degrees respectively. Each file stores the height of a 1000-unit-wide view and an SVG path, centroid and projected area per place. Projections are Equal Earth for the world, azimuthal equal area per region and Albers USA for the states. Include all 50 state names in the outlines. In inventory.json keep states null until a list is supplied. Check the name against the inventory when adding a country. The map loads on demand.
 
-Track each arm and each split as a separate goal. Use checked values for unordered milestones such as dance styles. Sequential tracks use reached counts. Numeric bars use the recorded count, best ratio or highest achieved numeric step against the final target. A numeric goal with no achieved step displays an empty bar labeled with its target. Explicitly unknown counts have no bar.
+Use one checklist per skill with independent checked values for each arm, split or dance style. Only final completions appear on the timeline and in date filters and sorts. Sequential tracks use reached counts. Numeric bars use the recorded count, best ratio or highest achieved numeric step against the final target. A numeric goal with no achieved step displays an empty bar labeled with its target. Explicitly unknown counts have no bar.
 
 ## Images and source history
 
@@ -34,4 +34,6 @@ Run `npm run test:impossible` and `npm run build`. The tests include fixture edi
 
 ### Photo selection
 
-Use the completion photo first, then the most recent photographed progress event, then a dated original. Set the optional photo on the matching event in progress.json. A timeline row only uses its own event photo or a matching dated photo. Choose a personal collection cover where possible. In focus.json each goal ID maps to an array of vertical object positions in percent. The first is for thin timeline strips. An optional second value frames the taller cards and thumbnails. Missing positions default to center.
+Use an explicit `cardPhoto` for representative photos taken on another date. It overrides the goal card, festival and associated collection image without changing timeline events. Otherwise use the completion photo first, then the most recent photographed progress event, then a dated original. Set the optional photo on the matching event in progress.json. A timeline row only uses its own event photo or a matching dated photo. Choose a personal collection cover where possible. In focus.json each goal ID maps to an array of vertical object positions in percent. The first is for thin timeline strips. An optional second value frames the taller cards and thumbnails. Missing positions default to center.
+
+Use `photo` on a lift to illustrate that record. For a playable goal, set `video` to /videos/ID.mp4. The personal image is the poster.

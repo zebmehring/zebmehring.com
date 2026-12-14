@@ -861,7 +861,8 @@
       "date": "2022-09"
     },
     "evidence": "https://photos.app.goo.gl/pjk3y6iFGPin14cZA",
-    "type": "progressive"
+    "type": "progressive",
+    "video": "/videos/O075.mp4"
   },
   {
     "id": "O076",
@@ -875,7 +876,8 @@
       "criterion": "Achieve a 3x bodyweight deadlift.",
       "image": "/images/library/f70770a87993f8d3a008.webp"
     },
-    "type": "progressive"
+    "type": "progressive",
+    "video": "/videos/O076.mp4"
   },
   {
     "id": "O077",
@@ -889,7 +891,8 @@
       "criterion": "Achieve a 2.5x bodyweight squat.",
       "image": "/images/library/c03d2e499ad40e35ec9c.webp"
     },
-    "type": "progressive"
+    "type": "progressive",
+    "video": "/videos/O077.mp4"
   },
   {
     "id": "O078",
@@ -903,7 +906,8 @@
       "criterion": "Achieve a 2x bodyweight bench press.",
       "image": "/images/library/5deac41568cd58655135.webp"
     },
-    "type": "progressive"
+    "type": "progressive",
+    "video": "/videos/O078.mp4"
   },
   {
     "id": "O079",
@@ -949,8 +953,8 @@
   },
   {
     "id": "O082",
-    "title": "Ouch (Left)",
-    "description": "Do a front split with my left leg forward.",
+    "title": "Ouch",
+    "description": "Do the splits three ways.",
     "collection": "gymnastics",
     "tier": "main",
     "status": "Open",
@@ -959,7 +963,21 @@
       "criterion": "Perform the splits.",
       "image": "/images/library/d0e2ef8ace02ae536c37.webp"
     },
-    "type": "singular"
+    "type": "checklist",
+    "aliases": [
+      {
+        "id": "N225",
+        "title": "Ouch (Right)",
+        "description": "Do a front split with my right leg forward.",
+        "collection": "gymnastics"
+      },
+      {
+        "id": "N226",
+        "title": "Ouch (Middle)",
+        "description": "Do a middle split.",
+        "collection": "gymnastics"
+      }
+    ]
   },
   {
     "id": "O083",
@@ -977,8 +995,8 @@
   },
   {
     "id": "O084",
-    "title": "Look Ma, No Hands! (Left)",
-    "description": "Do a one-arm pull-up with my left arm.",
+    "title": "Look Ma, No Hands!",
+    "description": "Do a one-arm pull-up with each arm.",
     "collection": "calisthenics",
     "tier": "main",
     "status": "In progress",
@@ -987,7 +1005,15 @@
       "criterion": "Perform a one-arm pull up (on each side).",
       "image": "/images/library/cad8cb3c062b34e17de5.webp"
     },
-    "type": "singular"
+    "type": "checklist",
+    "aliases": [
+      {
+        "id": "N227",
+        "title": "Look Ma, No Hands! (Right)",
+        "description": "Do a one-arm pull-up with my right arm.",
+        "collection": "calisthenics"
+      }
+    ]
   },
   {
     "id": "O085",
@@ -1596,7 +1622,8 @@
       "window": "Late May/June, variable",
       "month": 5
     },
-    "type": "singular"
+    "type": "singular",
+    "photo": "/images/library/ffec6daf30f7873a8e83.webp"
   },
   {
     "id": "N011",
@@ -1612,7 +1639,9 @@
       "window": "July 14",
       "month": 7
     },
-    "type": "singular"
+    "type": "singular",
+    "cardPhoto": "/images/library/00ae04ca2ef2005dcc60.webp",
+    "photo": "/images/library/995f44c5d04853376e3e.webp"
   },
   {
     "id": "N013",
@@ -1703,7 +1732,8 @@
     "collection": "traditions",
     "tier": "main",
     "status": "In progress",
-    "type": "counter"
+    "type": "counter",
+    "cardPhoto": "/images/library/a1c9dc5615ff45d875ff.webp"
   },
   {
     "id": "N038",
@@ -1737,7 +1767,8 @@
       "N067"
     ],
     "type": "singular",
-    "date": "2012-10"
+    "date": "2012-10",
+    "photo": "/images/library/623374ae5bb0ab3e7050.webp"
   },
   {
     "id": "N047",
@@ -1786,7 +1817,8 @@
     "related": [
       "N060"
     ],
-    "type": "counter"
+    "type": "counter",
+    "cardPhoto": "/images/library/9ca3755c2bea09fcc14b.webp"
   },
   {
     "id": "N060",
@@ -1923,7 +1955,8 @@
       "month": 11
     },
     "type": "singular",
-    "date": "2025-11-05"
+    "date": "2025-11-05",
+    "photo": "/images/library/3ea9e8881d2b32888d23.webp"
   },
   {
     "id": "N076",
@@ -2045,7 +2078,9 @@
     "status": "Completed",
     "type": "progressive",
     "date": "2020-04-17",
-    "completionLabel": "20 reps"
+    "completionLabel": "20 reps",
+    "photo": "/images/library/f0c8e5f975ae0fd04b73.webp",
+    "video": "/videos/N041.mp4"
   },
   {
     "id": "N048",
@@ -2322,7 +2357,8 @@
     "status": "Completed",
     "type": "singular",
     "series": "Game of Thrones",
-    "date": "2019-03"
+    "date": "2019-03",
+    "photo": "/images/library/dd0f75f924fa1e7c59d7.webp"
   },
   {
     "id": "N136",
@@ -2351,7 +2387,8 @@
     "tier": "main",
     "status": "Completed",
     "type": "singular",
-    "date": "2019-12"
+    "date": "2023-12-08",
+    "photo": "/images/library/915bd7cdb50d821eb8fd.webp"
   },
   {
     "id": "N139",
@@ -2497,7 +2534,8 @@
     "status": "Completed",
     "type": "singular",
     "date": "2015-06",
-    "story": "Off the coast of Maui."
+    "story": "Off the coast of Maui.",
+    "photo": "/images/library/86b47dc89ab23f38e1e2.webp"
   },
   {
     "id": "N160",
@@ -2536,7 +2574,9 @@
     "tier": "main",
     "status": "Completed",
     "type": "singular",
-    "date": "2025-09"
+    "date": "2025-09",
+    "photo": "/images/library/3bc26e09b54441a5f1e9.webp",
+    "video": "/videos/N163.mp4"
   },
   {
     "id": "N164",
@@ -2556,7 +2596,8 @@
     "status": "Completed",
     "type": "singular",
     "date": "2021-12-24",
-    "story": "Christmas Eve at Rockefeller Center."
+    "story": "Christmas Eve at Rockefeller Center.",
+    "photo": "/images/library/55e5944614db7a195297.webp"
   },
   {
     "id": "N166",
@@ -2830,7 +2871,8 @@
     "tier": "side",
     "status": "Completed",
     "type": "singular",
-    "date": "2024-08"
+    "date": "2024-08",
+    "photo": "/images/library/7ddf40cbb8d86acb3ef9.webp"
   },
   {
     "id": "N207",
@@ -2903,36 +2945,6 @@
     "art": "O070"
   },
   {
-    "id": "N225",
-    "collection": "gymnastics",
-    "title": "Ouch (Right)",
-    "description": "Do a front split with my right leg forward.",
-    "tier": "main",
-    "status": "Open",
-    "type": "singular",
-    "art": "O082"
-  },
-  {
-    "id": "N226",
-    "collection": "gymnastics",
-    "title": "Ouch (Middle)",
-    "description": "Do a middle split.",
-    "tier": "main",
-    "status": "Open",
-    "type": "singular",
-    "art": "O082"
-  },
-  {
-    "id": "N227",
-    "collection": "calisthenics",
-    "title": "Look Ma, No Hands! (Right)",
-    "description": "Do a one-arm pull-up with my right arm.",
-    "tier": "main",
-    "status": "In progress",
-    "type": "singular",
-    "art": "O084"
-  },
-  {
     "id": "N228",
     "collection": "spectacle",
     "title": "Heute leider nicht",
@@ -2950,7 +2962,9 @@
     "status": "Completed",
     "type": "singular",
     "date": "2023-08",
-    "series": "Game of Thrones"
+    "series": "Game of Thrones",
+    "photo": "/images/library/cbc7731c97ffc72d3ef6.webp",
+    "video": "/videos/N229.mp4"
   },
   {
     "id": "N230",
@@ -2969,5 +2983,17 @@
     "tier": "main",
     "status": "Open",
     "type": "singular"
+  },
+  {
+    "id": "N232",
+    "title": "Going for Gold",
+    "description": "Drive Iceland’s Golden Circle, stopping at Þingvellir, Geysir and Gullfoss.",
+    "collection": "journeys",
+    "tier": "main",
+    "status": "Open",
+    "type": "singular",
+    "keywords": [
+      "Golden Road"
+    ]
   }
 ]

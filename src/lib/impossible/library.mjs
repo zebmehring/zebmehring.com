@@ -50,11 +50,12 @@ export function describe(goal, data = library) {
   const { steps = [], lifts = [], checked, languages = {} } = record;
   const { items, target, region, unit = record.unit, note, count: total } = inventoryFor(id, data.inventory);
   const count = id === 'O101' ? record.events.length : items?.length ?? total;
-  const events = [...(record.events ?? [])];
-  if (status === 'Completed') {
-    for (const when of editions ?? [date]) events.push({ date: when, label: editions ? 'Attended' : goal.completionLabel ?? 'Completed' });
-  }
-
+  // Source progress records stay available for photos and scoring, not public dates.
+  const completions = status === 'Completed' ? (editions ?? [date]).map(when => ({
+    date: when, label: editions ? 'Attended' : goal.completionLabel ?? 'Completed',
+    ...(goal.photo && when === date && { photo: goal.photo }),
+  })).sort(compareEvents) : [];
+  const events = [...(record.events ?? []), ...completions];
   let summary = '';
   let reached = count != null ? steps.filter(n => n <= count).length : record.reached ?? 0;
   let bestRatio = 0;
@@ -62,7 +63,7 @@ export function describe(goal, data = library) {
     const { kg, bodyweight, date } = lift;
     const ratio = kg / bodyweight;
     const label = `${kg} kg × 1 at ${bodyweight} kg · ${Number(ratio.toFixed(2))}× bodyweight`;
-    events.push({ date, label, lift: true });
+    events.push({ date, label, lift: true, ...(lift.photo && { photo: lift.photo }) });
     if (ratio > bestRatio) {
       bestRatio = ratio;
       summary = 'Personal best · ' + label;
@@ -98,11 +99,11 @@ export function describe(goal, data = library) {
       ?? (originalPhoto && event.date?.startsWith(goal.original.date) ? originalPhoto : undefined);
     return photo ? { ...event, photo } : event;
   });
-  const personalPhoto = goal.photo ?? history.find(event => event.photo)?.photo ?? originalPhoto;
-  const recent = events[0]?.date ?? '';
+  const personalPhoto = goal.cardPhoto ?? goal.photo ?? history.find(event => event.photo)?.photo ?? originalPhoto;
+  const recent = completions[0]?.date ?? '';
   return {
     ...goal, contribution: contribution({status, meter, ladder}), summary, note, meter, independent: !!checked, region, items: items?.toSorted(byTitle), ladder, languages, unit,
-    events: history, personalPhoto, recent, active: status === 'In progress', current: record.current,
+    events: history, completions, personalPhoto, recent, active: status === 'In progress', current: record.current,
   };
 }
 

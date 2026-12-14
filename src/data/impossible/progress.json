@@ -126,7 +126,8 @@
         "kg": 165,
         "bodyweight": 60,
         "approximate": true,
-        "date": "2022-07-21"
+        "date": "2022-07-21",
+        "photo": "/images/library/249437af52f88525088e.webp"
       }
     ]
   },
@@ -144,7 +145,8 @@
         "kg": 129,
         "bodyweight": 60,
         "approximate": true,
-        "date": "2021-05-14"
+        "date": "2021-05-14",
+        "photo": "/images/library/021a19be5a6eaf0128c6.webp"
       }
     ]
   },
@@ -163,7 +165,8 @@
         "kg": 90,
         "bodyweight": 60,
         "approximate": true,
-        "date": "2025-09-02"
+        "date": "2025-09-02",
+        "photo": "/images/library/c95026bc2777502575a4.webp"
       }
     ]
   },
@@ -487,5 +490,22 @@
       "Black"
     ],
     "reached": 0
+  },
+  "O082": {
+    "unit": "splits",
+    "steps": [
+      "Left leg forward",
+      "Right leg forward",
+      "Middle"
+    ],
+    "checked": []
+  },
+  "O084": {
+    "unit": "arms",
+    "steps": [
+      "Left arm",
+      "Right arm"
+    ],
+    "checked": []
   }
 }

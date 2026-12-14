@@ -6,21 +6,21 @@ import CountryMap from './CountryMap.astro';
 
 const { goal: g } = Astro.props;
 const completed = g.status === 'Completed';
-const years = [...new Set(g.events.map(e => e.date?.slice(0,4) || 'unknown'))];
-const search = [g.series, g.description, g.title, g.event?.name, g.event?.location,
+const years = [...new Set(g.completions.map(e => e.date?.slice(0,4) || 'unknown'))];
+const search = [...(g.keywords ?? []), ...g.ladder.map(s => s.step), g.series, g.description, g.title, g.event?.name, g.event?.location,
   ...g.events.map(e => e.label), ...(g.aliases ?? []).flatMap(a => [a.title, a.description]), ...(g.items ?? [])].join(' ');
-const dated = g.events.filter(e => e.date);
+const dated = g.completions.filter(e => e.date);
 const photo = g.personalPhoto;
 const labels = g.ladder.map(({step}) => typeof step === 'number' ? step.toLocaleString('en-US') : step);
 const compact = g.ladder.every(({step}) => typeof step === "number") || labels.every(label => label.length < 6);
 const showSteps = !completed && g.ladder.length > 0;
-const history = g.events.filter(e => !e.lift || g.events.length > 1);
+const media = g.video ?? photo;
 ---
 <article class="quest" id={g.id} tabindex="-1" data-title={g.title} data-search={search} data-status={g.status}
   data-contribution={g.contribution} data-tier={g.tier} data-years={years.join(' ')} data-dates={dated.map(e => e.date).join(' ')} data-recent={g.recent}>
   {g.aliases?.map(a => <span hidden id={a.id}></span>)}
   {!completed && <div class="backdrop"><QuestPhoto goal={g} /></div>}
-  {photo ? <a class="thumbnail" href={photo} aria-label={'View photo for '+g.title}>
+  {photo ? <a class:list={["thumbnail", { playable: !!g.video }]} href={media} aria-label={(g.video ? 'Play video for ' : 'View photo for ')+g.title}>
     <QuestPhoto goal={g} />
   </a> : <GoalMotif goal={g}/>}
   <div class="facts">
@@ -35,20 +35,17 @@ const history = g.events.filter(e => !e.lift || g.events.length > 1);
     </div>}
     {g.current && <p>Currently · {g.current}</p>}
     {g.note && <p>{g.note}</p>}
-    {showSteps && <ol class:list={['steps', { independent:g.independent, compact, numeric:g.meter && compact }]} aria-label={g.unit}>
+    {showSteps && <ul class:list={['steps', { independent:g.independent, compact, numeric:g.meter && compact }]} aria-label={g.unit}>
       {g.ladder.map(({state},i) =>
         <li data-state={state} aria-label={labels[i]+' · '+state}>
           <span aria-hidden="true">{state === 'Reached' ? '✓' : g.independent || compact ? '' : i+1}</span>{labels[i]}
         </li>)}
-    </ol>}
+    </ul>}
     {g.region ? <CountryMap region={g.region} items={g.items}/> :
       g.items?.length > 0 && <p>{g.items.join(' · ')}</p>}
-    {!completed && history.length > 0 && <div class="history">
-      {history.map(e => <small>{e.label}{e.date && <time datetime={e.date}> · {formatDate(e.date)}</time>}</small>)}
-    </div>}
-    {g.evidence && <a class="evidence" href={g.evidence}>{g.id === 'O109' ? 'Achievement Library' : 'See for yourself'}</a>}
+    {g.evidence && !g.video && <a class="evidence" href={g.evidence}>{g.id === 'O109' ? 'Achievement Library' : 'See for yourself'}</a>}
   </div>
   <div class="state">{g.tier === 'side' && 'Side quest · '}{completed && '✓ '}{g.status}
-    {(completed || g.events.length === 1 && g.events[0].lift) && dated.map(e => <time datetime={e.date}>{formatDate(e.date)}</time>)}
+    {dated.map(e => <time datetime={e.date}>{formatDate(e.date)}</time>)}
   </div>
 </article>

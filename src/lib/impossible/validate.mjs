@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { statuses } from './library.mjs';
 
+function validatePhoto(path) {
+  if (path !== undefined) assert.match(path, /^\/images\/[\w/-]+\.webp$/);
+}
 function unique(entries, label) {
   assert.equal(new Set(entries).size, entries.length, 'Duplicate ' + label);
 }
@@ -29,7 +32,9 @@ export function validate({ goals, collections, progress, inventory }) {
     if (['progressive','counter'].includes(g.type)) assert(progress[g.id], g.id);
     if (g.date || g.photo || g.editions) assert.equal(g.status, 'Completed', g.id);
     if (g.art) assert(g.status !== 'Completed' && keys.includes(g.art) && g.art !== g.id, g.id);
-    if (g.photo) assert.match(g.photo, /^\/images\/[\w/-]+\.webp$/);
+    if (g.video) assert.equal(g.video, '/videos/' + g.id + '.mp4');
+    validatePhoto(g.photo);
+    validatePhoto(g.cardPhoto);
     if (g.evidence) assert.match(g.evidence, /^(https:\/\/|\/(?!\/))/);
     date(g.date);
     date(g.original?.date);
@@ -53,10 +58,11 @@ export function validate({ goals, collections, progress, inventory }) {
     for (const step of r.checked ?? []) assert(r.steps.includes(step), id);
     for (const level of Object.values(r.languages ?? {})) assert(r.steps.includes(level), id);
     unique((r.events ?? []).map(e => [e.date, e.label].join('/')), id + ' event');
-    for (const e of r.events ?? []) { assert(e.label); date(e.date); if (e.photo) assert.match(e.photo, /^\/images\/[\w/-]+\.webp$/); }
+    for (const e of r.events ?? []) { assert(e.label); date(e.date); validatePhoto(e.photo); }
     for (const lift of r.lifts ?? []) {
       assert(lift.kg > 0 && lift.bodyweight > 0 && typeof lift.approximate === 'boolean');
       date(lift.date);
+      validatePhoto(lift.photo);
     }
   }
 }

@@ -11,7 +11,7 @@ const collections = publicLibrary();
 const goals = collections.flatMap(c => c.goals);
 const categories = [...new Set(collections.map(c => c.category))]
   .sort(byTitle);
-const timeline = goals.flatMap(g => g.events.map(e => ({
+const timeline = goals.flatMap(g => g.completions.map(e => ({
   ...e, goal:g,
 })))
   .sort(compareEvents);
@@ -52,9 +52,9 @@ const views = [
         <label>Category<select name="category"><option value="">All categories</option>{categories.toSorted(byTitle).map(c => <option>{c}</option>)}</select></label>
         <label>Collection<select name="collection"><option value="">All collections</option>{collections.toSorted((a,b) => byTitle(a.title,b.title)).map(c => <option value={c.id}>{c.title}</option>)}</select></label>
         <label>Status<select name="status"><option value="">Any status</option>{[...new Set(goals.map(g => g.status))].sort(byTitle).map(s => <option>{s}</option>)}<option value="remaining">Remaining</option></select></label>
-        <label>Milestone year<select name="year"><option value="">All years</option>{years.map(y => <option value={y}>{y === 'unknown' ? 'Date unknown' : y}</option>)}</select></label>
+        <label>Completion year<select name="year"><option value="">All years</option>{years.map(y => <option value={y}>{y === 'unknown' ? 'Date unknown' : y}</option>)}</select></label>
         <label>Sort by<select name="sort">
-          <option value="">Title (A–Z)</option><option value="active">In progress first</option><option value="recent">Newest milestone</option>
+          <option value="">Title (A–Z)</option><option value="active">In progress first</option><option value="recent">Newest completion</option>
         </select></label>
       </div>
       <div class="results">
@@ -93,7 +93,7 @@ const views = [
       {years.map(year => <section class="period">
         <h3>{year === 'unknown' ? 'Undated' : year}</h3>
         <div>{timeline.filter(e => (e.date?.slice(0,4) || 'unknown') === year).map(e =>
-          <a data-id={e.goal.id} data-year={year} href={'#'+e.goal.id}>
+          <a data-id={e.goal.id} data-year={year} href={e.goal.video ?? '#'+e.goal.id}>
             {e.photo && <div class="backdrop"><QuestPhoto goal={{id:e.goal.id, personalPhoto:e.photo}} cover /></div>}
             <span>{formatDate(e.date)}</span><strong>{e.goal.title}</strong><span>{e.label}</span>
           </a>)}</div>
