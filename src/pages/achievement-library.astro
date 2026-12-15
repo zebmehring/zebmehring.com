@@ -34,20 +34,23 @@ const entries = (frontmatter.entries as Entry[]).sort(
 </Site>
 
 <script>
-  const filter = document.querySelector<HTMLElement>('.section-filter')!;
-  const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
-  const sections = [...document.querySelectorAll<HTMLElement>('.achievement-section')];
-  const status = document.querySelector('#results-status')!;
+  document.addEventListener('astro:page-load', () => {
+    const filter = document.querySelector<HTMLElement>('.section-filter');
+    if (!filter) return;
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button')];
+    const sections = [...document.querySelectorAll<HTMLElement>('.achievement-section')];
+    const status = document.querySelector('#results-status')!;
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const selection = button.dataset.filter;
-      for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
-      for (const section of sections) section.hidden = !!selection && section.dataset.section !== selection;
-      const count = document.querySelectorAll('.achievement-section:not([hidden]) .achievement').length;
-      status.textContent = `${button.textContent?.trim()}: ${count} ${count === 1 ? 'achievement' : 'achievements'}`;
-    });
-  }
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const selection = button.dataset.filter;
+        for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+        for (const section of sections) section.hidden = !!selection && section.dataset.section !== selection;
+        const count = document.querySelectorAll('.achievement-section:not([hidden]) .achievement').length;
+        status.textContent = `${button.textContent?.trim()}: ${count} ${count === 1 ? 'achievement' : 'achievements'}`;
+      });
+    }
 
-  filter.hidden = false;
+    filter.hidden = false;
+  });
 </script>

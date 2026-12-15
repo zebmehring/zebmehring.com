@@ -1,0 +1,23 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import display from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import body from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url';
+import label from '@fontsource/poppins/files/poppins-latin-400-normal.woff2?url';
+import '../styles/shared.css';
+---
+{[display, body, label].map(href => (
+  <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+))}
+<ClientRouter fallback="swap" />
+
+<script>
+  // Fade in slow or lazy images as they arrive, without delaying the rest of the page.
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.addEventListener('load', event => {
+    const image = event.target;
+    if (!motion.matches || !(image instanceof HTMLImageElement)) return;
+    if (image.closest('.hero-back, .photo-grid, .school-photo')) {
+      image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    }
+  }, true);
+</script>

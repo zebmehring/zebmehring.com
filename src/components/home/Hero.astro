@@ -1,0 +1,50 @@
+---
+import HeroMedia from './HeroMedia.astro';
+const { title } = Astro.props;
+---
+<section class="hero" aria-labelledby="name">
+  <HeroMedia />
+  <div class="title">
+    <h1 id="name">{title}</h1>
+    {/* <p>Engineer <span aria-hidden="true">✦</span> Extrovert <span aria-hidden="true">✦</span> Enthusiast</p> */}
+  </div>
+  <a href="#about" class="scroll" aria-label="Scroll to introduction">
+    <svg width="22" height="38" viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+      <path d="M11 1v34M2 26l9 9 9-9"/>
+    </svg>
+  </a>
+</section>
+<style>
+  .hero {
+    position: relative; isolation: isolate;
+    min-height: clamp(550px, 86svh, 1100px);
+    display: grid; place-items: center;
+    color: #fff;
+    text-align: center;
+  }
+  .title { text-shadow: 0 2px 24px #00000077; }
+  h1 { font: 500 min(15.5vw, clamp(94px, 11vw, 204px))/.92 var(--display); letter-spacing: -.05em; }
+  p {
+    margin: clamp(24px, 2.2vw, 38px) 0 0;
+    display: flex; justify-content: center; align-items: center; gap: clamp(13px, 1.65vw, 30px);
+    font: 400 clamp(12px, .99vw, 17px)/1.4 'Poppins', sans-serif;
+    letter-spacing: .26em; text-transform: uppercase; text-shadow: 0 1px 5px #000000cc;
+  }
+  span { font: .92em/1 sans-serif; }
+  .scroll {
+    position: absolute; bottom: clamp(32px, 5svh, 70px);
+    display: grid; place-items: center; width: 52px; height: clamp(44px, 3.6vw, 62px);
+  }
+  @media (max-width: 680px) {
+    .hero { min-height: max(580px, 92svh); }
+    p { font-size: clamp(9px, 2.5vw, 12px); letter-spacing: .18em; gap: 3vw; margin-top: 21px; }
+    .scroll { bottom: 18px; }
+    .scroll svg { height: 28px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .title { animation: enter .65s ease-out both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(10px); } }
+    .scroll svg { transition: transform .18s ease; }
+    .scroll:hover svg { transform: translateY(5px); }
+  }
+</style>

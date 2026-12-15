@@ -44,8 +44,7 @@ Rewrite the About bio using the captured biographical material as a starting poi
 
 - Name link to Home — Zeb Mehring
 - Planned navigation — About · Achievement Library · Project Z · The Z List (Project Z is pending)
-- Photo section and gallery heading — Instagram
-- Gallery link — More photos
+- Photo section heading — Life lately.
 - Contact link — Message me on Instagram
 - Instagram destination — https://www.instagram.com/zebmehring/
 

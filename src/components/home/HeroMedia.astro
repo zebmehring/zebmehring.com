@@ -1,0 +1,42 @@
+---
+import london from '../../assets/home/london.webp';
+import newYork from '../../assets/home/new-york.webp';
+---
+<div class="hero-back" aria-hidden="true">
+  <div class="london">
+    <img src={london.src} width={london.width} height={london.height} alt="" fetchpriority="high" />
+  </div>
+  <div class="new-york">
+    <img src={newYork.src} width={newYork.width} height={newYork.height} alt="" fetchpriority="high" />
+  </div>
+</div>
+
+<style>
+  .hero-back, .london, .new-york, .hero-back::after { position: absolute; inset: 0; }
+  .hero-back { z-index: -1; background: linear-gradient(105deg, #292836, #404c70); --angle: 102deg; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Keep London on the right even while the other image loads. */
+  .london { mask-image: linear-gradient(var(--angle), transparent 35%, black 44%); }
+  .london img { object-position: 95% 50%; }
+  .new-york { mask-image: linear-gradient(var(--angle), black 44%, transparent 56%); }
+  .new-york img { width: 72%; object-position: 40% 50%; }
+  .hero-back::after {
+    content: '';
+    background: linear-gradient(180deg, #0d1013aa, #11101322 28%, #19141440 54%, #11121430 66%, #0c0e11b5),
+      radial-gradient(ellipse at center, #1917184a, transparent 70%);
+  }
+  @media (max-aspect-ratio: 11/10) {
+    .hero-back { --angle: 97deg; }
+    .new-york img { object-position: 32% 50%; }
+    img {
+      position: absolute;
+      bottom: 0;
+      height: 96%;
+      mask-image: linear-gradient(transparent, black 22%);
+    }
+  }
+  @media (max-aspect-ratio: 2/3) {
+    .london img { object-position: 91.5% 50%; }
+    .new-york img { object-position: 35% 50%; }
+  }
+</style>
