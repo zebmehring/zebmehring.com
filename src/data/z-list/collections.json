@@ -1,72 +1,84 @@
 [
   {
     "id": "world",
+    "sharedOutings": true,
     "title": "Mr. Worldwide",
     "category": "The World Is My Oyster",
     "cover": "N028"
   },
   {
     "id": "life",
+    "sharedOutings": true,
     "title": "No Place Like Home",
     "category": "The World Is My Oyster",
     "cover": "O006"
   },
   {
     "id": "ancient",
+    "sharedOutings": true,
     "title": "The Old World",
     "category": "The World Is My Oyster",
     "cover": "O049"
   },
   {
     "id": "nature",
+    "sharedOutings": true,
     "title": "Forces of Nature",
     "category": "Off the Beaten Path",
     "cover": "O005"
   },
   {
     "id": "journeys",
+    "sharedOutings": true,
     "title": "The Scenic Route",
     "category": "Off the Beaten Path",
     "cover": "N064"
   },
   {
     "id": "underwater",
+    "sharedOutings": true,
     "title": "Under the Sea",
     "category": "Off the Beaten Path",
     "cover": "N159"
   },
   {
     "id": "airborne",
+    "sharedOutings": true,
     "title": "Above the Clouds",
     "category": "Off the Beaten Path",
     "cover": "O061"
   },
   {
     "id": "balls",
+    "sharedOutings": true,
     "title": "Glass Slippers",
     "category": "You Had to Be There",
     "cover": "O094"
   },
   {
     "id": "festival",
+    "sharedOutings": true,
     "title": "Festival Passport",
     "category": "You Had to Be There",
     "cover": "O095"
   },
   {
     "id": "spectacle",
+    "sharedOutings": true,
     "title": "All Access",
     "category": "You Had to Be There",
     "cover": "O098"
   },
   {
     "id": "traditions",
+    "sharedOutings": true,
     "title": "When in Rome",
     "category": "The World Is My Oyster",
     "cover": "O040"
   },
   {
     "id": "fiction",
+    "sharedOutings": true,
     "title": "On Location",
     "category": "You Had to Be There",
     "cover": "O035"
@@ -163,6 +175,7 @@
   },
   {
     "id": "playful",
+    "sharedOutings": true,
     "title": "For the Plot",
     "category": "You Had to Be There",
     "cover": "O010"

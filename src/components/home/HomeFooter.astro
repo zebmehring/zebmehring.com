@@ -1,24 +1,8 @@
 ---
 import { publicLibrary } from '../../lib/z-list/library.mjs';
+import { footerInvitations } from '../../lib/z-list/invitations.mjs';
 
-const invitations: Record<string, string> = {
-  N074: 'Anyone for a waltz in Vienna?',
-  N036: 'Meet me in Venice? Bring a mask.',
-  O061: 'Fancy a balloon ride over Cappadocia?',
-  O051: 'Sunrise at Stonehenge? I’ll bring coffee.',
-  N076: 'Save me a dance in Bath, Mr Darcy?',
-  N124: 'Shall we spend a night on the Nile?',
-  N109: 'Grand Canyon, rim to rim. Who’s in?',
-  N021: 'Lanterns in Chiang Mai, anyone?',
-  N174: 'Fancy riding the Tube to the very last stop?',
-};
-const choices = publicLibrary().flatMap(c => c.goals)
-  .filter(goal => ['Open', 'In progress'].includes(goal.status))
-  .filter(goal => invitations[goal.id])
-  .map(goal => ({
-    text: invitations[goal.id],
-    href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/z-list/#${goal.id}`,
-  }));
+const choices = footerInvitations(publicLibrary(), import.meta.env.BASE_URL);
 const cities = [
   ['Maui', 'Pacific/Honolulu'],
   ['London', 'Europe/London'],
