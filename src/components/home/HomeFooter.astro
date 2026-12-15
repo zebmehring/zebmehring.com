@@ -1,0 +1,163 @@
+---
+import { publicLibrary } from '../../lib/z-list/library.mjs';
+
+const invitations: Record<string, string> = {
+  N074: 'Anyone for a waltz in Vienna?',
+  N036: 'Meet me in Venice? Bring a mask.',
+  O061: 'Fancy a balloon ride over Cappadocia?',
+  O051: 'Sunrise at Stonehenge? I’ll bring coffee.',
+  N076: 'Save me a dance in Bath, Mr Darcy?',
+  N124: 'Shall we spend a night on the Nile?',
+  N109: 'Grand Canyon, rim to rim. Who’s in?',
+  N021: 'Lanterns in Chiang Mai, anyone?',
+  N174: 'Fancy riding the Tube to the very last stop?',
+};
+const choices = publicLibrary().flatMap(c => c.goals)
+  .filter(goal => ['Open', 'In progress'].includes(goal.status))
+  .filter(goal => invitations[goal.id])
+  .map(goal => ({
+    text: invitations[goal.id],
+    href: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/z-list/#${goal.id}`,
+  }));
+const cities = [
+  ['Maui', 'Pacific/Honolulu'],
+  ['London', 'Europe/London'],
+  ['New York', 'America/New_York'],
+];
+const labels = ['World clocks', 'Still on the Z List', 'Oscar Wilde'];
+---
+<footer id="footer">
+  <home-carousel role="region" aria-label="Afterword" aria-roledescription="carousel" data-choices={JSON.stringify(choices)}>
+    <button class="prev" aria-label="Previous panel"></button>
+    <div class="panels" aria-live="polite">
+      <div class="panel clocks" aria-hidden="true">
+        {cities.map(([city, zone]) => (
+          <div><span class="label">{city}</span><time data-zone={zone}></time></div>
+        ))}
+      </div>
+      <div class="panel" aria-hidden="false">
+        <span class="label">Still on the Z List</span>
+        <p>{choices.length
+          ? <a href={choices[0].href}>{choices[0].text}</a>
+          : 'What should we try next?'}</p>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <blockquote>“I can resist everything except temptation.”</blockquote>
+        <small>Oscar Wilde · <cite>Lady Windermere’s Fan</cite></small>
+      </div>
+    </div>
+    <button class="next" aria-label="Next panel"></button>
+    <div class="dots">
+      {labels.map((label, i) => <button aria-label={label} aria-pressed={i === 1 ? 'true' : 'false'}></button>)}
+    </div>
+  </home-carousel>
+</footer>
+
+<script>
+  class HomeCarousel extends HTMLElement {
+    cleanup?: () => void;
+
+    connectedCallback() {
+      const choices: { text: string; href: string }[] = JSON.parse(this.dataset.choices!);
+      const link = this.querySelector('a');
+      if (link) {
+        const choice = choices[Math.floor(Math.random() * choices.length)];
+        link.textContent = choice.text;
+        link.href = choice.href;
+      }
+
+      const clocks = Array.from(this.querySelectorAll('time'), el => ({
+        el, format: new Intl.DateTimeFormat('en-GB', {
+          timeZone: el.dataset.zone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit'
+        })
+      }));
+      let timer: number;
+      function tick() {
+        const now = new Date();
+        for (const {el, format} of clocks) el.textContent = format.format(now);
+        timer = window.setTimeout(tick, 60000 - now.getTime() % 60000);
+      }
+      tick();
+
+      const panels = this.querySelectorAll<HTMLElement>('.panel');
+      const dots = this.querySelectorAll<HTMLButtonElement>('.dots button');
+      let current = 1;
+      const move = (step: number) => {
+        const next = (current + step + panels.length) % panels.length;
+        if (next === current) return;
+        const direction = next === (current + 1) % panels.length ? 1 : -1;
+        const outgoing = panels[current], incoming = panels[next];
+        panels.forEach(panel => panel.getAnimations().forEach(animation => animation.cancel()));
+        if (outgoing.contains(document.activeElement)) dots[next].focus({ preventScroll: true });
+        outgoing.inert = true;
+        incoming.inert = false;
+        outgoing.setAttribute('aria-hidden', 'true');
+        incoming.setAttribute('aria-hidden', 'false');
+        dots[current].setAttribute('aria-pressed', 'false');
+        dots[next].setAttribute('aria-pressed', 'true');
+        current = next;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const centre = { opacity: 1, transform: 'translateX(0)' };
+        const edge = (sign: number) => ({ opacity: 0, transform: 'translateX(' + sign * 28 + 'px)' });
+        outgoing.animate([centre, edge(-direction)], {duration: 140, easing: 'ease-in'});
+        incoming.animate([edge(direction), centre], {duration: 240, delay: 110, fill: 'backwards', easing: 'ease-out'});
+      };
+      const events = new AbortController();
+      const { signal } = events;
+      this.querySelector('.prev')!.addEventListener('click', () => move(-1), {signal});
+      this.querySelector('.next')!.addEventListener('click', () => move(1), {signal});
+      dots.forEach((dot, i) => dot.addEventListener('click', () => move(i - current), {signal}));
+      this.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        move(e.key === 'ArrowLeft' ? -1 : 1);
+      }, {signal});
+      let start: Touch | undefined;
+      this.addEventListener('touchstart', e => {
+        start = e.touches.length === 1 ? e.touches[0] : undefined;
+      }, {signal, passive: true});
+      this.addEventListener('touchend', e => {
+        if (!start) return;
+        const end = e.changedTouches[0];
+        const dx = end.clientX - start.clientX;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.5) move(dx < 0 ? 1 : -1);
+        start = undefined;
+      }, {signal});
+      this.cleanup = () => { events.abort(); clearTimeout(timer); };
+    }
+
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  customElements.define('home-carousel', HomeCarousel);
+</script>
+
+<style>
+  footer { margin-inline: var(--inset); border-top: 1px solid var(--rule); padding: clamp(24px,3vw,46px) 0 18px; }
+  home-carousel { touch-action: pan-y pinch-zoom; display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; max-width: 1050px; margin: auto; text-align: center; }
+  .panels { display: grid; overflow: hidden; min-height: 100px; }
+  .panel { grid-area: 1/1; display: grid; align-content: center; gap: 12px; }
+  .panel[aria-hidden="true"] { opacity: 0; pointer-events: none; user-select: none; }
+  .panel p, .panel blockquote, time { font: 500 clamp(25px,3.2vw,44px)/1.08 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+  .label { font: 400 11px/1.5 var(--label); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); }
+  small { font-size: 16px; color: var(--muted); line-height: 1.25; text-wrap: balance; }
+  .clocks { grid-template-columns: repeat(3,minmax(0,1fr)); width: min(100%,620px); margin: auto; gap: 0; }
+  .clocks .label { display: block; }
+  time { display: block; margin-top: 8px; font-variant-numeric: lining-nums tabular-nums; }
+  button { background: none; border: 0; color: var(--accent); display: grid; place-items: center; padding: 0; height: 44px; cursor: pointer; }
+  button:hover { color: white; }
+  button:focus-visible { outline-offset: -3px; }
+  button::before { content: ''; }
+  .prev::before, .next::before { width: 10px; height: 10px; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+  .prev::before { transform: rotate(-135deg); }
+  .dots { display: flex; justify-content: center; grid-column: 2; margin-top: 8px; }
+  .dots button { width: 26px; height: 32px; color: #777; }
+  .dots button::before { width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+  .dots button:is([aria-pressed="true"],:hover) { color: white; }
+  @media (max-width: 600px) {
+    home-carousel { margin-inline: -14px; }
+    .panels { min-height: 132px; }
+    .clocks .label { font-size: clamp(9px,2.4vw,11px); letter-spacing: .06em; }
+    time { font-size: clamp(21px,6.6vw,32px); }
+    small { font-size: 14px; }
+  }
+</style>
