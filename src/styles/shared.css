@@ -1,0 +1,44 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: block;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('@fontsource/poppins/files/poppins-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+}
+
+:root {
+  --header-padding: clamp(20px, 3.2vh, 46px);
+  --header-height: calc(44px + 2 * var(--header-padding));
+  scroll-padding-top: calc(var(--header-height) + 8px);
+  --accent: #aaa;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  font: 400 19px/1.6 'EB Garamond', Georgia, serif;
+  color-scheme: dark;
+}
+@media (max-height: 500px) {
+  :root { --header-padding: 8px; }
+}
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button { transition: color .16s, border-color .16s, background-color .16s; }
+  #main { animation: arrive .34s ease-out both; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(9px); } }
+}

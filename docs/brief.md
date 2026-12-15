@@ -37,11 +37,11 @@ Use Zeb’s approved Drive file `Resume (2023).pdf` as the initial Achievement L
 
 ## Instagram
 
-Use a public Photos gallery and a small Home selection with a direct profile link. Schedule a server-side refresh through an authorized Instagram integration, cache permitted media and regenerate static thumbnails and post links. Keep the last successful gallery on refresh failure. The profile link works independently. Account eligibility, authorization, permitted caching and credential renewal still need verification before automatic updates can go live. Keep credentials server-side.
+Use a small Life Lately selection on Home. Link the photos to their original posts and link directly to the Instagram profile for more photos. The selection is curated manually.
 
 ## Publication and migration
 
-Import Travel and Writing with their original slugs, chronology, text and associated media into private draft storage. Exclude those collections and their exclusive assets from deployment, public repository content, indexes, feeds, search, navigation and related-content links. Preserve draft-to-draft references privately. Check the generated output and request former URLs directly before launch. Use ordinary 404 responses for unpublished paths. Remove Contact and its entry points entirely. The planned public navigation is the name linking home, About, Achievement Library, Project Z and The Z List, with Photos and Instagram reachable from Home and the footer. The Project Z tab and its destination are planned additions.
+Import Travel and Writing with their original slugs, chronology, text and associated media into private draft storage. Exclude those collections and their exclusive assets from deployment, public repository content, indexes, feeds, search, navigation and related-content links. Preserve draft-to-draft references privately. Check the generated output and request former URLs directly before launch. Use ordinary 404 responses for unpublished paths. Remove Contact and its entry points entirely. The planned public navigation is the name linking home, About, Achievement Library, Project Z and The Z List, with Instagram reachable from Home and the sticky header. The Project Z tab and its destination are planned additions.
 
 ## Route decisions
 
@@ -86,7 +86,7 @@ Paths cover both apex and www. Use www as the canonical host for published pages
 | `/home` | Redirect permanently | `/` |
 | `/impossible-list` | Static redirect; preserve query strings and fragments | `/z-list/` |
 | `/z-list` | Canonical public Z List page | `/z-list/` |
-| `/photos` | Rewrite as Instagram gallery | `/photos` |
+| `/photos` | Remove the gallery page | Link directly to Instagram |
 | `/tour` | Retire alias, archive view or feed | `404` |
 | `/writing` | Migrate as private draft | `404` |
 | `/writing/overshadowed-pt-1` | Migrate as private draft | `404` |

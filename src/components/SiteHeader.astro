@@ -1,0 +1,150 @@
+---
+import HeaderMark from './HeaderMark.astro';
+import { frontmatter } from '../copy/home.md';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const destinations: { title: string; href: string }[] = frontmatter.destinations;
+---
+<header class="site-header" transition:persist="site-header" transition:animate="none">
+  <a class="monogram" href={isHome ? '#top' : '/'} target="_self" aria-label="Zeb Mehring home"><HeaderMark /></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters" aria-label="Menu"></button>
+  <nav aria-label="Primary" id="chapters">
+    {destinations.map(({ title, href }) => (
+      <a href={href} target="_self" aria-current={path === href ? 'page' : undefined}>{title}</a>
+    ))}
+  </nav>
+  <a class="social" href={frontmatter.instagram} target="_self" aria-label="Message me on Instagram">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5.6" />
+      <circle cx="12" cy="12" r="4.65" />
+      <circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none" />
+    </svg>
+  </a>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector('button')!;
+  function updateBackground() {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  updateBackground();
+  window.addEventListener('scroll', updateBackground, { passive: true });
+
+  // The header survives route changes. Keep its links in sync with the new page.
+  document.addEventListener('astro:after-swap', () => {
+    setOpen(false);
+    updateBackground();
+    const root = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+    const home = location.pathname === root;
+    header.querySelector('.monogram')!.setAttribute('href', home ? '#top' : root);
+    header.querySelectorAll('nav a').forEach(link => {
+      if (link.getAttribute('href') === location.pathname) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  });
+  function setOpen(open: boolean) {
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  header.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  for (const event of ['focusin', 'click']) {
+    document.addEventListener(event, e => {
+      if (!header.contains(e.target as Node)) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    /* A named view transition would isolate the blur from the page underneath. */
+    view-transition-name: none !important;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    --glass: rgb(0 0 0 / 90%);
+    font: 400 19px/1.6 'EB Garamond', Georgia, serif;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: var(--header-padding) clamp(24px, 4.7vw, 110px);
+    color: #fff;
+    text-shadow: 0 1px 12px #00000070;
+  }
+  /* A separate layer lets the dropdown blur the page behind it independently. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass);
+    backdrop-filter: var(--blur, none);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .site-header {
+      --glass: rgb(0 0 0 / 62%);
+      --blur: grayscale(1) blur(18px);
+    }
+  }
+  @media (scripting: enabled) {
+    .site-header:not(.scrolled)::before { opacity: 0; }
+  }
+  .monogram { justify-self: start; min-width: 44px; }
+  .site-header :is(a, button):hover { color: var(--accent); }
+  nav { display: flex; gap: clamp(22px, 3.2vw, 58px); }
+  nav a { color: inherit; font-size: clamp(17px, 1.37vw, 22px); }
+  nav a[aria-current="page"] { color: var(--accent); }
+  .social, button { display: grid; place-items: center; width: 44px; height: 44px; justify-self: end; }
+  .social { margin-right: -11px; }
+  button { display: none; background: none; border: 0; color: inherit; cursor: pointer; }
+  button::before, button::after {
+    content: '';
+    grid-area: 1 / 1;
+    width: 23px;
+    height: 1px;
+    background: currentColor;
+    transform: translateY(-3px);
+  }
+  button::after { transform: translateY(3px); }
+  button[aria-expanded="true"]::before { transform: rotate(45deg); }
+  button[aria-expanded="true"]::after { transform: rotate(-45deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::before { transition: opacity 180ms ease; }
+    button::before, button::after { transition: transform 160ms ease; }
+  }
+  @media (min-width: 801px) and (max-width: 980px) {
+    nav { justify-content: center; gap: 18px; }
+  }
+  @media (max-width: 800px) {
+    .site-header { grid-template-columns: 1fr auto auto; gap: 12px; }
+    @media (scripting: enabled) {
+      button { display: grid; grid-column: 3; grid-row: 1; margin-right: -8px; }
+      button + nav {
+        position: absolute;
+        top: 100%;
+        right: clamp(12px, 3vw, 24px);
+        max-height: calc(100svh - var(--header-height));
+        overflow-y: auto;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 22px;
+        background: var(--glass);
+        backdrop-filter: var(--blur, none);
+        border-radius: 8px;
+      }
+      button[aria-expanded="false"] + nav { display: none; }
+      nav a { font-size: 20px; line-height: 1.4; padding-block: 9px; }
+    }
+    .social { grid-column: 2; grid-row: 1; margin: 0; }
+    @media (scripting: none) {
+      nav { grid-column: 1/-1; justify-content: center; gap: 4px 14px; flex-wrap: wrap; }
+    }
+  }
+</style>

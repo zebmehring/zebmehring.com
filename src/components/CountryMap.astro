@@ -131,9 +131,11 @@ const places = items ?? [];
     });
     chart.hidden = false;
   }
-  for (const panel of document.querySelectorAll<HTMLDetailsElement>('.atlas')) {
-    panel.addEventListener('toggle', () => { if (panel.open) draw(panel); }, {once:true});
-  }
+  document.addEventListener('astro:page-load', () => {
+    for (const panel of document.querySelectorAll<HTMLDetailsElement>('.atlas')) {
+      panel.addEventListener('toggle', () => { if (panel.open) draw(panel); }, {once:true});
+    }
+  });
 </script>
 <style>
   .atlas { margin-top: .55rem; }
@@ -145,21 +147,21 @@ const places = items ?? [];
   }
   .atlas summary span::after { transform:rotate(90deg); }
   .atlas[open] summary span::after { display:none; }
-  .chart { margin: .55rem 0; background: #10191e; padding: .65rem; border-radius: .45rem; }
+  .chart { margin: .55rem 0; background: #111; padding: .65rem; border-radius: .45rem; }
   .toolbar { display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; }
   .toolbar small { flex:1; }
-  button { font:var(--label); color:white; background:#20323a; border:1px solid #536064; border-radius:.3rem; min-width:2rem; min-height:2rem; cursor:pointer; }
-  button:hover { background:#38515b; }
+  button { font:var(--label); color:white; background:#232323; border:1px solid #555; border-radius:.3rem; min-width:2rem; min-height:2rem; cursor:pointer; }
+  button:hover { background:#444; }
   svg { display: block; width:100%; max-height:32rem; cursor:grab; touch-action:none; }
   svg:active { cursor:grabbing; }
-  svg :global(path), svg :global(circle) { stroke:#10191e; stroke-width:.6px; vector-effect:non-scaling-stroke; }
-  svg :global(.visited), b { fill:#83e1c0; color:#83e1c0; font-weight:400; }
-  svg :global(.remaining), svg :global(.unvisited-territory), em { fill:#bd8961; color:#edbc91; font-style:normal; }
+  svg :global(path), svg :global(circle) { stroke:#111; stroke-width:.6px; vector-effect:non-scaling-stroke; }
+  svg :global(.visited), b { fill:#eee; color:#eee; font-weight:400; }
+  svg :global(.remaining), svg :global(.unvisited-territory), em { fill:#777; color:#bbb; font-style:normal; }
   svg :global(path) { fill-rule:evenodd; stroke-linejoin:round; }
-  svg :global(.context) { fill:#465259; }
-  svg :global(.context:hover) { fill:#637078; }
-  svg :global(.unrecorded) { fill:#778b99; }
+  svg :global(.context) { fill:#333; }
+  svg :global(.context:hover) { fill:#555; }
+  svg :global(.unrecorded) { fill:#999; }
   svg :global(path:not(.context):hover), svg :global(circle:hover) { fill:white; }
-  .place { text-align:center; font:var(--label); color:#c0cdd2; }
+  .place { text-align:center; font:var(--label); color:#ccc; }
   .country:not(:last-child)::after { content:' · '; color:var(--muted); }
 </style>

@@ -1,0 +1,138 @@
+html.homepage {
+  --inset: clamp(22px, 6.2vw, 98px);
+  --label: 'Poppins', sans-serif;
+  --rule: #444;
+  --muted: #bbb;
+  background: #000;
+  color: #fff;
+}
+
+/* The sticky header and hero share the top edge without shifting the skyline. */
+:where(.homepage) body { display: grid; grid-template-columns: minmax(0, 1fr); }
+:where(.homepage) :is(.site-header, main) { grid-area: 1 / 1; align-self: start; }
+
+:where(.homepage) * { box-sizing: border-box; }
+:where(.homepage) :is(body, h1, h2, figure, p, blockquote) { margin: 0; }
+:where(.homepage) a { color: inherit; text-decoration: none; }
+:where(.homepage) :is(h2,blockquote) {
+  font: 500 clamp(44px, 5vw, 74px)/1.07 var(--display);
+  letter-spacing: -.035em;
+}
+:where(.homepage) .shell {
+  max-width: 1500px;
+  margin-inline: auto;
+  padding-inline: var(--inset);
+}
+:where(.homepage) :is(.card-tag, .micro) {
+  font: 400 11px/1.6 var(--label);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+:where(.homepage) .introduction {
+  padding-block: clamp(64px, 7vw, 118px) clamp(70px, 8vw, 128px);
+  text-align: center;
+}
+:where(.homepage) .tagline {
+  margin: 0 auto 26px;
+  max-width: 28ch;
+  font-size: clamp(35px, 4.5vw, 68px);
+  text-wrap: balance;
+}
+:where(.homepage) .intro-copy {
+  max-width: 61ch;
+  margin-inline: auto;
+  color: #ccc;
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* The four destinations retain the cinematic layout and its breakpoints. */
+:where(.homepage) .destination-grid {
+  border-top: 1px solid var(--rule);
+}
+:where(.homepage) .entry {
+  display: grid;
+  grid-template-columns: minmax(76px,.35fr) minmax(0,1.1fr) minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(10px,2vw,32px);
+  padding: clamp(22px,4.2vw,55px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+:where(.homepage) .entry h2 { font-size: clamp(29px,4.5vw,59px); }
+:where(.homepage) .entry p {
+  max-width: 38ch;
+  font-size: clamp(18px,1.5vw,22px);
+  line-height: 1.45;
+  color: #ccc;
+}
+:where(.homepage) .card-tag { letter-spacing: .1em; }
+:where(.homepage) .entry .arrow { color: var(--muted); }
+:where(.homepage) .entry:hover .arrow { color: var(--accent); }
+
+:where(.homepage) .life { padding-block: clamp(64px,7vw,106px); }
+:where(.homepage) .life h2 { margin-bottom: 20px; }
+:where(.homepage) .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+}
+:where(.homepage) .photo {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+:where(.homepage) .photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+:where(.homepage) .photo-caption {
+  font: 400 12px/1.5 var(--label);
+  color: var(--muted);
+  margin-top: 8px;
+}
+:where(.homepage) .footer {
+  border-top: 1px solid var(--rule);
+  margin-inline: var(--inset);
+  padding-block: clamp(38px, 5vw, 80px) 38px;
+  text-align: center;
+}
+:where(.homepage) .footer blockquote { font-size: clamp(27px, 3.6vw, 48px); }
+:where(.homepage) .micro { margin-top: 12px; }
+@media (max-width: 820px) {
+  :where(.homepage) .entry {
+    grid-template-columns: minmax(58px,.35fr) minmax(0,1.25fr) minmax(0,1fr) auto;
+  }
+  :where(.homepage) .card-tag { font-size: 10px; }
+}
+@media (max-width: 620px) {
+  html.homepage { --inset: 22px; }
+  :where(.homepage) .entry {
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 6px 12px;
+    padding: 21px 0;
+  }
+  :where(.homepage) .card-tag { grid-column: 1/-1; }
+  :where(.homepage) .entry h2 { grid-column: 1; font-size: clamp(28px,8.5vw,38px); }
+  :where(.homepage) .entry p { grid-column: 1/-1; grid-row: 3; }
+  :where(.homepage) .entry .arrow { grid-column: 2; grid-row: 2; }
+  :where(.homepage) .photo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 4px; }
+  :where(.homepage) .photo-grid figure:first-child { grid-column: 1/-1; }
+  :where(.homepage) .photo-caption { font-size: 11px; }
+}
+@media (max-width: 340px) {
+  html.homepage { --inset: 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.homepage { scroll-behavior: smooth; }
+  :where(.homepage) a { transition: color .14s, border-color .14s; }
+  :where(.homepage) .arrow { transition: transform .16s ease; }
+  :where(.homepage) a:hover .arrow { transform: translate(2px, -2px); }
+  :where(.homepage) .photo img { transition: opacity .2s ease; }
+  :where(.homepage) .photo:hover img { opacity: .83; }
+  :where(.homepage) .reveal.ready {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .45s, transform .45s, color .16s, border-color .14s;
+  }
+  :where(.homepage) .reveal.ready:is(.visible,:focus-within) { opacity: 1; transform: none; }
+}
