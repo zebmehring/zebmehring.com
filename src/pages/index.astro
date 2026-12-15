@@ -1,5 +1,6 @@
 ---
 import SiteRuntime from '../components/SiteRuntime.astro';
+import HomeFooter from '../components/home/HomeFooter.astro';
 import Hero from '../components/home/Hero.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Arrow from '../components/home/Arrow.astro';
@@ -74,10 +75,7 @@ const canonical = new URL('/', Astro.site);
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <blockquote>“Valar Morghulis. Valar Dohaeris.”</blockquote>
-      <div class="micro">No One</div>
-    </footer>
+    <HomeFooter />
     <script>
       document.addEventListener('astro:page-load', () => {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;

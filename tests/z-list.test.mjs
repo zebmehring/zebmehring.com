@@ -145,7 +145,7 @@ test('confirmed milestones use the precision supplied, including the first Paris
   assert.equal(get(data,'N028').events[0].date, '2023-09');
   assert.equal(get(data,'N059').events[0].date, '2026-07-16');
   assert.deepEqual(['O080','N101','N102'].map(id => get(data,id).events[0].date), ['2026-09','2024-05','2024-04']);
-  assert.deepEqual(get(data,'N011').events.map(e => e.date), ['2016']);
+  assert.deepEqual(get(data,'N011').events.map(e => e.date), ['2016-07-14']);
   assert.equal(get(data,'N010').date, '2024-09-14');
   assert.equal(get(data,'N050').languages.Spanish, 'C1');
   assert.equal(get(data,'N050').recent, '2015');
@@ -185,7 +185,8 @@ test('reviewed milestones and titles use the updated rules', () => {
   assert.equal(get(data,'N037').meter.value,25);
   assert.equal(get(data,'N170').contribution,0.5);
   assert.deepEqual(get(data,'N041').events.map(e=>e.date), ['2020-04-17','2019-05-14','2018-07-16']);
-  assert.equal(get(data,'N229').date,'2023-08');
+  assert.equal(get(data,'N229').date,'2023-08-01');
+  assert.equal(get(data,'N160').date,'2019-12-26');
 });
 
 test('maps and meters share the same inventory, including the smallest countries', () => {
