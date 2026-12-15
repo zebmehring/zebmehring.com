@@ -27,3 +27,7 @@ The site uses a local archive. There is no live Instagram connection. Each image
 2. Add the image paths, alt text and Instagram post URLs to `src/data/instagram.json`.
 3. Choose three entries in the `gallery` array in `src/pages/index.astro` and update their captions and descriptive alt text. The gallery fits the whole image inside a 4:5 frame.
 4. Rebuild the site to include the changes.
+
+## Z List invitations
+
+The homepage builds its invitation pool from the public Z List. Set `sharedOutings` to true on collections suited to shared activities. Open and in-progress singular goals in those collections are eligible. The first sentence of the description supplies the invitation. Personal prompts and invitations over 78 characters are skipped. A visitor gets one random choice per homepage visit. Rebuild after editing the list.
