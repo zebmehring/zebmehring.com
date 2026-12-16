@@ -30,4 +30,4 @@ The site uses a local archive. There is no live Instagram connection. Each image
 
 ## Z List invitations
 
-The homepage builds its invitation pool from the public Z List. Set `sharedOutings` to true on collections suited to shared activities. Open and in-progress singular goals in those collections are eligible. The first sentence of the description supplies the invitation. Personal prompts and invitations over 78 characters are skipped. A visitor gets one random choice per homepage visit. Rebuild after editing the list.
+The homepage builds its invitation pool from the public Z List. Classify each new collection with an explicit `sharedOutings` boolean using the [Z List editing guide](z-list.md#homepage-invitations). Open and in-progress singular goals in those collections are eligible. The first sentence of the description supplies the invitation. Personal prompts and invitations over 78 characters are skipped. A visitor gets one random choice per homepage visit. Rebuild after editing the list.

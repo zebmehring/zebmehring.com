@@ -12,6 +12,23 @@ The editable data lives in `src/data/z-list/`. Astro builds the page at `/z-list
 - Put historical completion dates on the original object or milestone, and final completion on the goal. Dates are YYYY, YYYY-MM or YYYY-MM-DD. Omit unknown dates. Optional fields include story, series, photo and evidence.
 - An event uses the goal ID as its unique key. Set name, location, window and month (1–12 for the usual starting month or 0 for variable season). Only add next for a verified edition. Use editions for repeated attendances, including the first one. A celebration is counted once.
 
+## Homepage invitations
+
+Classify every collection when you create it or change its purpose. In `collections.json`, set the boolean `sharedOutings` on the collection itself. Its parent category does not determine eligibility.
+
+- Use `true` for experiences someone could join Zeb for, such as a festival, dance or hike.
+- Use `false` for individual achievements such as degrees, personal bests or professional milestones. For mixed collections, consider whether offering the singular goals as public invitations makes sense.
+
+Edit the canonical goal once. The build generates the homepage pool from the same public records as the Z List. Both main and side quests qualify if they are `singular`, are `Open` or `In progress`, and belong to a collection with `sharedOutings: true`. Write a short, verb-led first sentence that reads naturally as an invitation. The generator skips personal wording and invitations longer than 78 characters.
+
+After any change to a goal or collection, run the verification steps below and rebuild both pages together. Inspect the full pool with this command from the repository root. Loading the homepage shows only one random choice.
+
+```sh
+node --input-type=module -e "import { publicLibrary } from './src/lib/z-list/library.mjs'; import { footerInvitations } from './src/lib/z-list/invitations.mjs'; console.table(footerInvitations(publicLibrary()))"
+```
+
+Check new and reopened goals for inclusion when eligible. For edits and moves, verify the wording and eligibility in the destination collection. Check that completed, paused, unconfirmed, retired and removed goals are absent. Test that affected links open the correct goal by its stable ID. Include the rebuilt homepage in the next authorised deployment, even for a status-only change.
+
 ## Records and counting
 
 In `progress.json` key each record by goal ID. Put the unit, ordered steps, reached step count or independent checked values, and optional events with labels and dates here. Add new single-rep lifts with kg, bodyweight, approximate and date. Keep the approximate flag in the data. Display supplied measurements directly and count the thresholds they clear. Use current for a separate, explicitly supplied statement of present ability. The languages object maps each language to its achieved CEFR level. Keep each event unique. Derive counts from the inventory where available.
