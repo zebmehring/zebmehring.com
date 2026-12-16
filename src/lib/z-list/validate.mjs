@@ -19,6 +19,10 @@ export function validate({ goals, collections, progress, inventory }) {
   const all = [...keys, ...goals.flatMap(g => g.aliases?.map(a => a.id) ?? [])];
   unique(all, 'goal ID');
   unique(groups, 'collection ID');
+  for (const collection of collections) {
+    assert.equal(typeof collection.sharedOutings, 'boolean',
+      `Set sharedOutings to true or false for collection ${collection.id}`);
+  }
   unique(goals.filter(g => g.event).map(g => g.event.name.toLowerCase()), 'festival');
   unique(Object.values(inventory.regions).flat(), 'country');
   for (const k of ['christmasCities', 'continents', 'states', 'oceans']) {

@@ -319,6 +319,20 @@ test('lake interiors are water across the atlas and Michigan has two peninsulas'
   assert(contains(states.Michigan,-84.55,42.73)); // Lansing
 });
 
+test('new collections require an explicit sharedOutings decision', () => {
+  const data = fixture();
+  const collection = { id: 'new-outings', title: 'New outings' };
+  data.collections.push(collection);
+  for (const value of [undefined, 'false', null]) {
+    collection.sharedOutings = value;
+    assert.throws(() => validate(data), /sharedOutings.*new-outings/);
+  }
+  for (const value of [false, true]) {
+    collection.sharedOutings = value;
+    validate(data);
+  }
+});
+
 test('footer invitations follow live goal descriptions, eligibility and project paths', async () => {
   const { footerInvitations } = await import('../src/lib/z-list/invitations.mjs');
   const goal = { id: 'new', type: 'singular', status: 'Open', description: 'Have a picnic at St. James’s Park.' };
@@ -336,6 +350,10 @@ test('footer invitations follow live goal descriptions, eligibility and project 
   goal.type = 'counter';
   assert.deepEqual(choices(), []);
   goal.type = 'singular';
+  collections[0].goals = [];
+  assert.deepEqual(choices(), []);
+  collections[0].goals.push(goal);
+  assert.equal(choices().length, 1);
   collections[0].sharedOutings = false;
   assert.deepEqual(choices(), []);
 });

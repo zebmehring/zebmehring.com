@@ -85,90 +85,105 @@
   },
   {
     "id": "strength",
+    "sharedOutings": false,
     "title": "The Iron Triangle",
     "category": "Faster, Higher, Stronger",
     "cover": "O076"
   },
   {
     "id": "calisthenics",
+    "sharedOutings": false,
     "title": "Let’s Get Physical",
     "category": "Faster, Higher, Stronger",
     "cover": "O075"
   },
   {
     "id": "gymnastics",
+    "sharedOutings": false,
     "title": "Defying Gravity",
     "category": "Faster, Higher, Stronger",
     "cover": "O081"
   },
   {
     "id": "sport",
+    "sharedOutings": false,
     "title": "Game, Set, Match",
     "category": "Faster, Higher, Stronger",
     "cover": "O079"
   },
   {
     "id": "stage",
+    "sharedOutings": false,
     "title": "In the Limelight",
     "category": "Show and Tell",
     "cover": "N044"
   },
   {
     "id": "perform",
+    "sharedOutings": false,
     "title": "Party Tricks",
     "category": "Show and Tell",
     "cover": "O085"
   },
   {
     "id": "creative",
+    "sharedOutings": false,
     "title": "In Print and On Display",
     "category": "Show and Tell",
     "cover": "N047"
   },
   {
     "id": "practical",
+    "sharedOutings": false,
     "title": "Tools of the Trade",
     "category": "Show and Tell",
     "cover": "N083"
   },
   {
     "id": "academia",
+    "sharedOutings": false,
     "title": "By Degrees",
     "category": "Show and Tell",
     "cover": "O002"
   },
   {
     "id": "mastery",
+    "sharedOutings": false,
     "title": "Speaking in Tongues",
     "category": "Show and Tell",
     "cover": "N141"
   },
   {
     "id": "research",
+    "sharedOutings": false,
     "title": "The Day Job",
     "category": "Making My Mark",
     "cover": "O109"
   },
   {
     "id": "build",
+    "sharedOutings": false,
     "title": "Some Assembly Required",
     "category": "Making My Mark",
     "cover": "N070"
   },
   {
     "id": "business",
+    "sharedOutings": false,
     "title": "Open for Business",
     "category": "Making My Mark",
     "cover": "O115"
   },
   {
     "id": "projectz",
+    "sharedOutings": false,
     "title": "Project Z",
     "category": "Making My Mark",
     "cover": "N059"
   },
   {
     "id": "impact",
+    "sharedOutings": false,
     "title": "Pass It On",
     "category": "Making My Mark",
     "cover": "O111"
