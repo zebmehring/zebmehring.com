@@ -1,43 +1,150 @@
 ---
+import { Image } from 'astro:assets';
 import Site from '../layouts/Site.astro';
+import HomeFooter from '../components/home/HomeFooter.astro';
 import { frontmatter } from '../copy/about.md';
 import source from '../copy/about.md?raw';
 import { readMarkdown, renderFragment, splitSections } from '../lib/markdown-sections';
+import boat from '../assets/about/boat.webp';
+import friends from '../assets/about/friends.webp';
+import rome from '../assets/about/rome.webp';
+import '../styles/about.css';
 
 const document = readMarkdown(source);
-const { intro, sections } = splitSections(document, 2);
-const [opening, ...rest] = intro;
+const { sections: [page] } = splitSections(document.filter(token => token.type !== 'space'), 1);
+const { intro, sections } = splitSections(page.body, 2);
+const [backstory, company, interests, principles, closing] = sections;
+const { sections: essays } = splitSections(principles.body, 3);
+const emphasis = page.title.lastIndexOf(' ') + 1;
+const [lead, ...introduction] = intro;
+
+// The standalone italic paragraph in the backstory captions the school portrait.
+const caption = backstory.body.findIndex(token =>
+  token.type === 'paragraph' && token.tokens?.length === 1 && token.tokens[0].type === 'em'
+);
+if (caption < 0) throw new Error('Missing school portrait caption in about.md');
+
+const chapters = [
+  {
+    id: 'company', label: '02 / People', section: company, photo: friends,
+    alt: 'Zeb in a red jacket, novelty sunglasses and a party hat among friends',
+  },
+  {
+    id: 'interests', label: '03 / Pursuits', section: interests, photo: rome,
+    alt: 'Zeb sitting on a red scooter near the Colosseum in Rome',
+  },
+];
 ---
 <Site {...frontmatter}>
-  <article class="article about">
-    <h1>Hi, I’m Zeb Mehring.</h1>
-    <div class="prose about-intro">
-      <Fragment set:html={renderFragment([opening], document)} />
-      <figure class="school-photo">
-        <img src="/images/school-480.webp" alt="Zeb’s third-grade school portrait" width="480" height="480" />
-        <figcaption>Third grade</figcaption>
+  <article class="about-page">
+    <section class="about-opening" aria-labelledby="page-title">
+      <div class="opening-heading">
+        <div class="eyebrow">About</div>
+        <h1 id="page-title">{page.title.slice(0, emphasis)}<em>{page.title.slice(emphasis)}</em></h1>
+        <div class="lead" set:html={renderFragment([lead], document)} />
+      </div>
+      <figure class="opening-photo">
+        <Image src={boat} alt="Zeb aboard a boat with mountains and water behind him"
+          widths={[320, 400, 600, 800, boat.width]} sizes="(max-width: 680px) 88vw, min(34vw, 430px)"
+          priority quality={90} />
       </figure>
-      <Fragment set:html={renderFragment(rest, document)} />
-    </div>
+      <div class="body-copy opening-intro" set:html={renderFragment(introduction, document)} />
+    </section>
 
-    {sections.map(({ title, body }) => {
-      const { sections: notes } = splitSections(body, 3);
-      const id = title.toLowerCase();
-      return (
-        <section class="about-section" aria-labelledby={id}>
-          <h2 id={id} class="section-title">{title}</h2>
-          {notes.length ? (
-            <div class:list={['note-grid', { 'note-grid--principles': id === 'principles' }]}>
-              {notes.map(note => (
-                <details name={id} class="note">
-                  <summary>{note.title}</summary>
-                  <div class="prose" set:html={renderFragment(note.body, document)} />
-                </details>
-              ))}
-            </div>
-          ) : <div class="prose" set:html={renderFragment(body, document)} />}
-        </section>
-      );
-    })}
+    <section class="chapter" id="backstory" aria-labelledby="backstory-heading">
+      <div class="chapter-index">01 / The backstory</div>
+      <h2 id="backstory-heading">{backstory.title}</h2>
+      <div class="chapter-layout backstory-layout">
+        <div class="body-copy" set:html={renderFragment(backstory.body.slice(0, caption), document)} />
+        <figure class="school-aside">
+          <img src="/images/school-480.webp" alt="Zeb’s third-grade school portrait"
+            width="480" height="655" loading="lazy" decoding="async" />
+          <figcaption set:html={renderFragment([backstory.body[caption]], document)} />
+        </figure>
+        <div class="body-copy" set:html={renderFragment(backstory.body.slice(caption + 1), document)} />
+      </div>
+    </section>
+
+    {chapters.map(({ id, label, section, photo, alt }) => (
+      <section class="chapter" id={id} aria-labelledby={id + '-heading'}>
+        <div class="chapter-index">{label}</div>
+        <h2 id={id + '-heading'}>{section.title}</h2>
+        <div class="chapter-layout">
+          <figure class="chapter-photo">
+            <Image src={photo} alt={alt} widths={[200, 300, 450, 600, 900]}
+              sizes="(max-width: 680px) min(88vw, 400px), min(34vw, 430px)" loading="lazy" quality={90} />
+          </figure>
+          <div class="body-copy" set:html={renderFragment(section.body, document)} />
+        </div>
+      </section>
+    ))}
+
+    <section class="chapter text-chapter" id="principles" aria-labelledby="principles-heading">
+      <div class="chapter-index">04 / Philosophy</div>
+      <h2 id="principles-heading">{principles.title}</h2>
+      <div class="essay-list">
+        {essays.map(({ title, body }, index) => (
+          <details class="essay" id={'principle-' + (index + 1)}>
+            <summary>
+              <span class="essay-no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span class="essay-title">{title}</span>
+              <span class="essay-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="body-copy essay-content" set:html={renderFragment(body, document)} />
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="chapter text-chapter closing" id="unfinished" aria-labelledby="unfinished-heading">
+      <div class="chapter-index">05 / Unfinished business</div>
+      <h2 id="unfinished-heading">{closing.title}</h2>
+      <div class="body-copy" set:html={renderFragment(closing.body, document)} />
+    </section>
   </article>
+  <HomeFooter slot="footer" />
+
+  <script>
+    function setupAbout() {
+      const page = document.querySelector('.about-page');
+      if (!page || !('IntersectionObserver' in window)) return;
+
+      // Measure the middle of the visible reading area, not half of a chapter
+      // (some chapters are several screens tall on a phone).
+      const header = document.querySelector('.site-header');
+      const sections = page.querySelectorAll('.about-opening, .chapter:not(.text-chapter)');
+      let focus: IntersectionObserver;
+      function observeFocus() {
+        focus?.disconnect();
+        const midpoint = Math.floor((innerHeight + (header?.clientHeight ?? 0)) / 2);
+        focus = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            entry.target.classList.toggle('in-focus', entry.isIntersecting);
+          }
+        }, { rootMargin: `-${midpoint}px 0px -${innerHeight - midpoint - 1}px 0px` });
+        sections.forEach(section => focus.observe(section));
+      }
+      observeFocus();
+      window.addEventListener('resize', observeFocus);
+
+      // A mobile portrait may enter long after its chapter takes focus.
+      const arrivals = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('has-entered');
+          arrivals.unobserve(entry.target);
+        }
+      });
+      page.querySelectorAll('img, .chapter-index, h2, .essay').forEach(item => arrivals.observe(item));
+
+      document.addEventListener('astro:before-swap', () => {
+        window.removeEventListener('resize', observeFocus);
+        focus.disconnect();
+        arrivals.disconnect();
+      }, { once: true });
+    }
+
+    setupAbout();
+    document.addEventListener('astro:after-swap', setupAbout);
+  </script>
 </Site>

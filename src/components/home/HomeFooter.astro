@@ -116,7 +116,14 @@ const labels = ['World clocks', 'Still on the Z List', 'Oscar Wilde'];
 </script>
 
 <style>
-  footer { margin-inline: var(--inset); border-top: 1px solid var(--rule); padding: clamp(24px,3vw,46px) 0 18px; }
+  footer {
+    --label: 'Poppins', sans-serif;
+    --muted: #bbb;
+    margin-inline: clamp(22px, 6.2vw, 98px);
+    border-top: 1px solid #444;
+    padding: clamp(24px,3vw,46px) 0 18px;
+  }
+  .panel p, .panel blockquote { margin: 0; }
   home-carousel { touch-action: pan-y pinch-zoom; display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; max-width: 1050px; margin: auto; text-align: center; }
   .panels { display: grid; overflow: hidden; min-height: 100px; }
   .panel { grid-area: 1/1; display: grid; align-content: center; gap: 12px; }

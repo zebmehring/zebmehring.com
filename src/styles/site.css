@@ -88,7 +88,7 @@ figcaption { text-align: center; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.note summary::after, .achievement summary::after {
+.achievement summary::after {
   content: '';
   display: inline-block;
   box-sizing: border-box;
@@ -99,36 +99,16 @@ figcaption { text-align: center; }
   transform: rotate(45deg);
 }
 
-.about { max-width: 1120px; }
-.about h1 { font-size: clamp(52px, 7.5vw, 114px); }
-.about-intro { display: flow-root; margin-top: 1.35rem; }
-.school-photo { float: right; width: clamp(90px, 32%, 215px); margin: 0 0 .65rem 1.2rem; }
-.school-photo img { height: auto; }
-.about-section { margin-top: clamp(2.5rem, 6vw, 5rem); }
 .section-title { font-size: clamp(34px, 4.2vw, 54px); }
 
-.note-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  align-items: start;
-  gap: .65rem;
-  margin-top: 1rem;
-}
-.note-grid--principles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.note { border: 1px solid var(--rule); border-radius: .55rem; }
-.note[open] {
-  grid-column: 1 / -1;
-  inline-size: min(92%, 38rem);
-  border-color: #777;
-}
-.note summary, .achievement summary {
+.achievement summary {
   position: relative;
   list-style: none;
   cursor: pointer;
   padding: .7rem 2rem .7rem 1rem;
 }
-.note summary::-webkit-details-marker, .achievement summary::-webkit-details-marker { display: none; }
-.note summary::after, .achievement summary::after {
+.achievement summary::-webkit-details-marker { display: none; }
+.achievement summary::after {
   position: absolute;
   right: 1rem;
   top: 1.25rem;
@@ -137,9 +117,8 @@ figcaption { text-align: center; }
   color: var(--accent);
   transform: rotate(135deg);
 }
-.note[open] summary::after, .achievement[open] summary::after { transform: rotate(-45deg); }
-.note summary:hover, .achievement summary:hover { color: var(--accent); }
-.note .prose { padding: 0 1rem 1rem; font-size: 19px; }
+.achievement[open] summary::after { transform: rotate(-45deg); }
+.achievement summary:hover { color: var(--accent); }
 
 .section-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin-block: 1.5rem 2.4rem; }
 .section-filter button {
@@ -177,7 +156,5 @@ figcaption { text-align: center; }
 }
 
 @media (max-width: 700px) {
-  .note-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .note-grid--principles { grid-template-columns: 1fr; }
   .below figure { justify-self: center; }
 }
