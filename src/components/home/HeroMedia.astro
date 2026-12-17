@@ -1,42 +1,124 @@
----
-import london from '../../assets/home/london.webp';
-import newYork from '../../assets/home/new-york.webp';
----
 <div class="hero-back" aria-hidden="true">
-  <div class="london">
-    <img src={london.src} width={london.width} height={london.height} alt="" fetchpriority="high" />
-  </div>
-  <div class="new-york">
-    <img src={newYork.src} width={newYork.width} height={newYork.height} alt="" fetchpriority="high" />
-  </div>
+  <picture>
+    <source media="(max-aspect-ratio: 9/10)" srcset="/videos/hero-mobile-poster.webp" width="1080" height="1920" />
+    <img src="/videos/hero-desktop-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+  </picture>
+  <video muted loop playsinline preload="none" tabindex="-1"></video>
 </div>
+<button type="button" class="film-toggle" aria-label="Play background video" hidden>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path class="play" d="M4 2l9 6-9 6Z" />
+    <path class="pause" d="M4 2h2v12H4zm6 0h2v12h-2z" />
+  </svg>
+</button>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const video = document.querySelector<HTMLVideoElement>('.hero-back video');
+    const toggle = document.querySelector<HTMLButtonElement>('.film-toggle');
+    const source = document.querySelector<HTMLSourceElement>('.hero-back source');
+    if (!video || !toggle || !source || !video.canPlayType('video/mp4') || !('IntersectionObserver' in window)) return;
+
+    // Share the picture breakpoint. A source-free video avoids speculative downloads.
+    const portrait = matchMedia(source.media);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const controller = new AbortController();
+    const { signal } = controller;
+    let wanted = !reduce.matches;
+    let visible = false;
+    video.muted = true;
+    toggle.hidden = false;
+
+    const state = (playing: boolean) => {
+      toggle.classList.toggle('playing', playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    };
+    const sync = () => {
+      if (signal.aborted) return;
+      if (!wanted || !visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      const url = portrait.matches ? '/videos/hero-mobile.mp4' : '/videos/hero-desktop.mp4';
+      if (video.getAttribute('src') !== url) video.src = url;
+      // Initiate muted autoplay here so reduced motion needs no video request.
+      video.play().catch(error => {
+        if (error.name === 'AbortError' || signal.aborted) return;
+        wanted = false;
+        state(false);
+      });
+    };
+    const reset = () => {
+      video.classList.remove('ready');
+      video.removeAttribute('src');
+      video.load();
+      toggle.hidden = false;
+      state(false);
+      sync();
+    };
+    video.addEventListener('playing', () => {
+      video.classList.add('ready');
+      state(true);
+    }, { signal });
+    video.addEventListener('pause', () => state(false), { signal });
+    video.addEventListener('error', () => {
+      video.classList.remove('ready');
+      toggle.hidden = true;
+    }, { signal });
+    toggle.addEventListener('click', () => {
+      wanted = video.paused;
+      sync();
+    }, { signal });
+    portrait.addEventListener('change', reset, { signal });
+    reduce.addEventListener('change', () => {
+      wanted = !reduce.matches;
+      reset();
+    }, { signal });
+    document.addEventListener('visibilitychange', sync, { signal });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(video);
+    document.addEventListener('astro:before-swap', () => {
+      observer.disconnect();
+      controller.abort();
+      video.pause();
+    }, { once: true });
+  });
+</script>
 
 <style>
-  .hero-back, .london, .new-york, .hero-back::after { position: absolute; inset: 0; }
-  .hero-back { z-index: -1; background: linear-gradient(105deg, #292836, #404c70); --angle: 102deg; }
-  img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  /* Keep London on the right even while the other image loads. */
-  .london { mask-image: linear-gradient(var(--angle), transparent 35%, black 44%); }
-  .london img { object-position: 95% 50%; }
-  .new-york { mask-image: linear-gradient(var(--angle), black 44%, transparent 56%); }
-  .new-york img { width: 72%; object-position: 40% 50%; }
+  .hero-back, picture, video, .hero-back::after { position: absolute; inset: 0; }
+  .hero-back { z-index: -1; overflow: hidden; background: #101114; }
+  img, video {
+    display: block; width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 34%;
+  }
+  video:not(.ready) { opacity: 0; }
   .hero-back::after {
     content: '';
-    background: linear-gradient(180deg, #0d1013aa, #11101322 28%, #19141440 54%, #11121430 66%, #0c0e11b5),
-      radial-gradient(ellipse at center, #1917184a, transparent 70%);
+    background:
+      linear-gradient(180deg, #040608d9, #06090c22 20%, transparent 36% 58%, #02040699 92%, #000),
+      linear-gradient(54deg, #030509ed 3%, #03050980 23%, transparent 53%);
   }
-  @media (max-aspect-ratio: 11/10) {
-    .hero-back { --angle: 97deg; }
-    .new-york img { object-position: 32% 50%; }
-    img {
-      position: absolute;
-      bottom: 0;
-      height: 96%;
-      mask-image: linear-gradient(transparent, black 22%);
+  .film-toggle {
+    position: absolute; right: clamp(16px, 4vw, 88px); bottom: clamp(32px, 5svh, 70px);
+    display: grid; place-items: center; width: 44px; height: 44px;
+    background: none; border: 0; color: #fffd; padding: 0; cursor: pointer;
+  }
+  .film-toggle[hidden], .film-toggle.playing .play, .film-toggle:not(.playing) .pause { display: none; }
+  .film-toggle:hover { color: #fff; }
+  @media (max-aspect-ratio: 9/10) {
+    img, video { object-position: 50% 30%; }
+    .hero-back::after {
+      background: linear-gradient(180deg, #070a0dd9, #0a0c101a 23%, #0a0c1012 45%,
+        #080a0e99 75%, #06080ba3 92%, #000);
     }
   }
-  @media (max-aspect-ratio: 2/3) {
-    .london img { object-position: 91.5% 50%; }
-    .new-york img { object-position: 35% 50%; }
+  /* Give the crowd shots more space above the name on tablets. */
+  @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 9/10) {
+    img, video { object-position: 50% 26%; }
   }
+  @media (max-width: 680px) { .film-toggle { bottom: 18px; } }
 </style>
