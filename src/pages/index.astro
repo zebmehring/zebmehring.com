@@ -5,7 +5,7 @@ import Hero from '../components/home/Hero.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Arrow from '../components/home/Arrow.astro';
 import { frontmatter } from '../copy/home.md';
-import photos from '../data/instagram.json';
+import gallery from '../data/life-lately.json';
 import '../styles/home.css';
 
 interface Destination {
@@ -18,11 +18,6 @@ interface Destination {
 
 const { title, tagline, intro } = frontmatter;
 const destinations: Destination[] = frontmatter.destinations;
-const gallery = [
-  { photo: photos[0], caption: 'Travel & discoveries', alt: 'Zeb under the northern lights' },
-  { photo: photos[2], caption: 'People & occasions', alt: 'A strip of photo booth portraits with friends' },
-  { photo: photos[1], caption: 'A life beyond work', alt: 'Zeb playing an accordion outdoors' },
-];
 const canonical = new URL('/', Astro.site);
 ---
 <!doctype html>
@@ -66,10 +61,10 @@ const canonical = new URL('/', Astro.site);
       <section class="shell life" id="life-lately">
         <h2>Life <em>lately.</em></h2>
         <div class="photo-grid">
-          {gallery.map(({ photo, caption, alt }) => (
+          {gallery.map(photo => (
             <figure class="reveal">
-              <a class="photo" href={photo.href}><img src={photo.src} alt={alt} width="640" height="800" loading="lazy" /></a>
-              <figcaption class="photo-caption">{caption}</figcaption>
+              <a class="photo" href={photo.href}><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /></a>
+              <figcaption class="photo-caption">{photo.caption}</figcaption>
             </figure>
           ))}
         </div>

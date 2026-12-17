@@ -21,12 +21,9 @@ These locally hosted images are available under the [Pexels license](https://www
 
 ## Updating Life Lately
 
-The site uses a local archive. There is no live Instagram connection. Each image links to its original post.
+The three selected photographs live in `src/data/life-lately.json`. The site renders only this manifest and locally hosted WebP files; the historical `instagram.json` remains as an archive. There are no Instagram scripts or API calls in the browser.
 
-1. Save new images under `public/images/library/`. The current images are 640 × 800 portraits.
-2. Add the image paths, alt text and Instagram post URLs to `src/data/instagram.json`.
-3. Choose three entries in the `gallery` array in `src/pages/index.astro` and update their captions and descriptive alt text. The gallery fits the whole image inside a 4:5 frame.
-4. Rebuild the site to include the changes.
+See [Life Lately editorial workflow](life-lately.md) for private Instagram ingestion, visual review, selection, and tested publication.
 
 ## Z List invitations
 
