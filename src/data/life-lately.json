@@ -2,28 +2,31 @@
   {
     "slot": "travel",
     "caption": "Travel & discoveries",
-    "src": "/images/library/7c97d307c6dc32849840.webp",
-    "href": "https://www.instagram.com/p/DDDMUKStrTI/",
-    "alt": "Zeb standing with his arms outstretched beneath the northern lights",
-    "width": 640,
-    "height": 800
+    "src": "/images/life-lately/8f567d1438086ce003ad.webp",
+    "href": "https://www.instagram.com/p/DdwgQm9Di5f/",
+    "alt": "Looking up at blue sky through the circular opening in the Pantheon's coffered dome.",
+    "width": 960,
+    "height": 1280,
+    "publishedAt": "2026-09-26T16:50:34+00:00"
   },
   {
     "slot": "people",
     "caption": "People & occasions",
-    "src": "/images/library/7b844a8caa68ea7585a0.webp",
-    "href": "https://www.instagram.com/p/DCf1TiyNxCO/",
-    "alt": "A collage of Zeb and friends at an evening out",
-    "width": 640,
-    "height": 800
+    "src": "/images/life-lately/81edb7a6d82c1a5ace2b.webp",
+    "href": "https://www.instagram.com/p/DaxrLwVjekD/",
+    "alt": "A group of friends standing together in sunlight outside an ivy-covered house.",
+    "width": 960,
+    "height": 1280,
+    "publishedAt": "2026-07-14T14:11:04+00:00"
   },
   {
     "slot": "pursuits",
     "caption": "A life beyond work",
-    "src": "/images/library/0913983208a259f9ad82.webp",
-    "href": "https://www.instagram.com/p/DCo2DqbuYKb/",
-    "alt": "Zeb sitting outdoors in a black leather jacket with a New York tote bag",
-    "width": 640,
-    "height": 800
+    "src": "/images/life-lately/2bba9805c7b0435873e0.webp",
+    "href": "https://www.instagram.com/p/DaLKOp6DSE7/",
+    "alt": "A masked figure in ornate black-and-white period costume standing on stairs before a red-lit arch.",
+    "width": 960,
+    "height": 1280,
+    "publishedAt": "2026-06-29T15:11:58+00:00"
   }
 ]
