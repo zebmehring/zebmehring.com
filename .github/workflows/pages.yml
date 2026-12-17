@@ -26,6 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:z-list
+      - run: npm run test:life-lately
       - run: npm run build
       - name: Validate launch output
         run: |

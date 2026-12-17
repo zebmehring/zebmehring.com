@@ -1,0 +1,29 @@
+[
+  {
+    "slot": "travel",
+    "caption": "Travel & discoveries",
+    "src": "/images/library/7c97d307c6dc32849840.webp",
+    "href": "https://www.instagram.com/p/DDDMUKStrTI/",
+    "alt": "Zeb standing with his arms outstretched beneath the northern lights",
+    "width": 640,
+    "height": 800
+  },
+  {
+    "slot": "people",
+    "caption": "People & occasions",
+    "src": "/images/library/7b844a8caa68ea7585a0.webp",
+    "href": "https://www.instagram.com/p/DCf1TiyNxCO/",
+    "alt": "A collage of Zeb and friends at an evening out",
+    "width": 640,
+    "height": 800
+  },
+  {
+    "slot": "pursuits",
+    "caption": "A life beyond work",
+    "src": "/images/library/0913983208a259f9ad82.webp",
+    "href": "https://www.instagram.com/p/DCo2DqbuYKb/",
+    "alt": "Zeb sitting outdoors in a black leather jacket with a New York tote bag",
+    "width": 640,
+    "height": 800
+  }
+]

@@ -1,0 +1,33 @@
+# Template: copy into .github/workflows/instagram-sync.yml of the PRIVATE staging repository only.
+name: Sync Instagram staging
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 6 1 * *'
+permissions:
+  contents: write
+concurrency:
+  group: instagram-staging
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'zebmehring/instagram-staging' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=11.3,<13'
+      - name: Fetch and optimize private Instagram stills
+        run: python scripts/instagram-stage.py
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          STAGING_PRIVATE: ${{ github.event.repository.private }}
+      - name: Save complete private snapshot
+        run: |
+          git add -- data/instagram-media.json images
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='instagram-staging[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync private Instagram photo snapshot'
+          git push origin HEAD:main
