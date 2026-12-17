@@ -1,0 +1,68 @@
+name: Build and publish website
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:z-list
+      - run: npm run build
+      - name: Validate launch output
+        run: |
+          test -s dist/index.html
+          test -s dist/about/index.html
+          test -s dist/z-list/index.html
+          test -s dist/achievement-library/index.html
+          test -s dist/favicon.svg
+          test -s dist/videos/hero-desktop.mp4
+          test -s dist/videos/hero-mobile.mp4
+          for page in dist/index.html dist/about/index.html dist/z-list/index.html dist/achievement-library/index.html; do
+            grep -q 'favicon.svg' "$page"
+            grep -q 'home-carousel' "$page"
+          done
+          grep -q 'Coming <em' dist/achievement-library/index.html
+          ! grep -q 'class="list-credit"' dist/z-list/index.html
+          ! grep -q 'Valar Morghulis' dist/z-list/index.html
+          ! grep -q 'name="robots" content="noindex"' dist/index.html
+          ! grep -q 'class="achievement-section"' dist/achievement-library/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && vars.PUBLISH_PRODUCTION == 'true'))
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy production site
+        id: deployment
+        uses: actions/deploy-pages@v4
