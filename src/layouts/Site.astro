@@ -26,6 +26,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main"><slot /></main>
-    <Footer />
+    <slot name="footer"><Footer /></slot>
   </body>
 </html>
