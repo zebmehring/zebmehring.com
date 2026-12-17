@@ -38,8 +38,8 @@ const chapters = [
 <Site {...frontmatter}>
   <article class="about-page">
     <section class="about-opening" aria-labelledby="page-title">
+      <div class="eyebrow">About</div>
       <div class="opening-heading">
-        <div class="eyebrow">About</div>
         <h1 id="page-title">{page.title.slice(0, emphasis)}<em>{page.title.slice(emphasis)}</em></h1>
         <div class="lead" set:html={renderFragment([lead], document)} />
       </div>
