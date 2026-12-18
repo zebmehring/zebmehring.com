@@ -75,7 +75,7 @@ function fixture({ portrait = true, reduced = false, visible = true, blocked = f
 test('portrait hero requests muted inline playback on initialization without waiting for intersection', () => {
   const {video, toggle} = fixture();
   assert.equal(video.getAttribute('src'), '/videos/hero-mobile.mp4?v=2');
-  assert.equal(video.autoplay, true);
+  assert.notEqual(video.autoplay, true);
   assert.equal(video.defaultMuted, true);
   assert.equal(video.muted, true);
   assert.equal(video.playsInline, true);
@@ -105,6 +105,7 @@ test('autoplay rejection retains a usable manual control and retries on readines
   await Promise.resolve();
   assert.equal(toggle.hidden, false);
   assert.equal(video.classes.has('ready'), false);
+  assert.equal(video.dataset.playError, 'NotAllowedError');
   video.blocked = false;
   video.dispatchEvent(new Event('canplay'));
   assert.equal(video.paused, false);
@@ -113,7 +114,8 @@ test('autoplay rejection retains a usable manual control and retries on readines
 test('manual pause is respected on reentry; responsive source changes and navigation cleanup work', () => {
   const {video, toggle, doc, mq, intersect} = fixture();
   toggle.dispatchEvent(new Event('click'));
-  assert.equal(video.autoplay, false);
+  assert.equal(video.classes.has('ready'), false);
+  assert.notEqual(video.autoplay, true);
   intersect(false);
   intersect(true);
   assert.equal(video.paused, true);
@@ -124,7 +126,7 @@ test('manual pause is respected on reentry; responsive source changes and naviga
   assert.equal(video.paused, false);
   doc.dispatchEvent(new Event('astro:before-swap'));
   assert.equal(video.paused, true);
-  assert.equal(video.autoplay, false);
+  assert.notEqual(video.autoplay, true);
   const attempts = video.attempts;
   intersect(true);
   assert.equal(video.attempts, attempts);
@@ -185,9 +187,26 @@ test('hero-first intro releases on playback or a bounded timeout and skips reduc
 test('native video sources exist in the HTML before scripts; the fallback picture is behind the video', () => {
   const markup = readFileSync(new URL('../src/components/home/HeroMedia.astro', import.meta.url), 'utf8');
   const video = markup.match(/<video[\s\S]*?<\/video>/)[0];
-  for (const attr of ['autoplay','muted','loop','playsinline','preload="auto"']) assert(video.includes(attr));
+  for (const attr of ['muted','loop','playsinline','preload="auto"']) assert(video.includes(attr));
   assert.match(video, /<source src="\/videos\/hero-mobile.mp4\?v=2" media="\(max-aspect-ratio: 9\/10\) and \(prefers-reduced-motion: no-preference\)"/);
   assert.match(video, /<source src="\/videos\/hero-desktop.mp4" media="\(prefers-reduced-motion: no-preference\)"/);
   assert(markup.indexOf('</picture>') < markup.indexOf('<video'));
-  assert(!markup.includes('video.ready + picture'));
+  assert.doesNotMatch(video, /\b(?:autoplay|controls)(?:\s|=|>)/);
+  assert.match(markup, /video \{ opacity: 0; pointer-events: none;/);
+  assert.match(markup, /video\.ready \{ opacity: 1; \}/);
+});
+
+test('blocked parser-time playback keeps the poster visible; one explicit tap starts the film', async () => {
+  const {video, toggle} = fixture({bootstrap:true, blocked:true});
+  await Promise.resolve();
+  assert.equal(video.classes.has('ready'), false);
+  assert.equal(video.dataset.playError, 'NotAllowedError');
+  assert.equal(toggle.hidden, false);
+  video.blocked = false;
+  toggle.dispatchEvent(new Event('click'));
+  assert.equal(video.classes.has('ready'), true);
+  assert.equal(video.paused, false);
+  assert.equal(video.dataset.playError, undefined);
+  video.pause();
+  assert.equal(video.classes.has('ready'), false);
 });
