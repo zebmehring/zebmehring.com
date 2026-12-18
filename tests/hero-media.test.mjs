@@ -143,3 +143,34 @@ test('parser-time bootstrap skips reduced motion and offscreen heroes', () => {
     assert.equal(result.initialAttempts, 0);
   }
 });
+
+test('hero-first intro releases on playback or a bounded timeout and skips reduced motion / restored scroll', () => {
+  const markup = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+  const script = markup.match(/<script is:inline data-astro-rerun>([\s\S]*?)<\/script>/)[1];
+  function run({ reduced = false, scroll = 0 } = {}) {
+    const document = new EventTarget();
+    document.documentElement = { dataset: {}, classList: { contains: name => name === 'homepage' } };
+    let fire;
+    runInNewContext(script, {
+      document, matchMedia: () => ({ matches: reduced }), location: { hash: '' },
+      history: { state: { scrollY: scroll } }, scrollY: scroll, clearTimeout() {},
+      setTimeout(fn, delay) { assert.equal(delay, 1200); fire = fn; return 1; },
+    });
+    return { document, root: document.documentElement, expire: () => fire?.() };
+  }
+  const first = run();
+  assert.equal(first.root.dataset.heroIntro, 'waiting');
+  const playing = new Event('playing');
+  // The event target is a video in the browser; the captured listener identifies it.
+  Object.defineProperty(playing, 'target', { value: { matches: selector => selector === '.hero-back video' } });
+  first.document.dispatchEvent(playing);
+  assert.equal(first.root.dataset.heroIntro, 'ready');
+  const fallback = run();
+  fallback.expire();
+  assert.equal(fallback.root.dataset.heroIntro, 'ready');
+  const interactive = run();
+  interactive.document.dispatchEvent(new Event('pointerdown'));
+  assert.equal(interactive.root.dataset.heroIntro, 'ready');
+  assert.equal(run({reduced:true}).root.dataset.heroIntro, undefined);
+  assert.equal(run({scroll:500}).root.dataset.heroIntro, undefined);
+});

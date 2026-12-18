@@ -32,3 +32,5 @@ The homepage builds its invitation pool from the public Z List. Classify each ne
 External HTTP(S) links use `externalLinkAttrs(href)` from `src/lib/navigation.mjs` (including Markdown links) to open securely in a new tab. Internal routes, local assets and fragments retain same-tab navigation.
 
 The hero selects its MP4 during HTML parsing (rather than waiting for Astro page-load). The lifecycle controller adopts the existing request, pauses offscreen or in hidden tabs, and honors reduced motion. Mobile uses a silent 720×1280 fast-start H.264 encode, while desktop retains the original full-size encode. Keep the source version parameter in sync when replacing the mobile MP4.
+
+On a fresh top-of-homepage navigation, the hero poster appears first. The header, name and controls fade in on first video playback or after a 1.2-second maximum wait; user interaction also releases the reveal immediately. Reduced-motion preferences and restored scroll positions skip the staged intro. Below-fold reveal observers initialize as soon as the page module executes.
