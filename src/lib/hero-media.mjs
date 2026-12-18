@@ -31,13 +31,11 @@ export function initHeroMedia(doc, win) {
   const sync = () => {
     if (signal.aborted) return;
     if (!wanted || !visible || doc.hidden) {
-      video.autoplay = false;
       video.pause();
       return;
     }
     const url = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
     video.poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
-    video.autoplay = true;
     video.preload = 'auto';
     // Do not replace an in-flight native request with an identical scripted request.
     const native = !reduce.matches && !video.getAttribute('src') && video.querySelector?.('source') &&
@@ -45,17 +43,15 @@ export function initHeroMedia(doc, win) {
     if (!native && video.getAttribute('src') !== url) video.src = url;
     if (!video.paused) {
       // The inline bootstrap may already have started playback before this module loaded.
-      if (video.classList.contains('ready') || video.readyState >= 3) {
-        video.classList.add('ready');
-        state(true);
-      }
+      if (video.classList.contains('ready')) state(true);
       return;
     }
-    // Native autoplay plus an explicit attempt. A policy rejection is not a user pause:
+    // A policy rejection is not a user pause:
     // retry on readiness/visibility, and allow a direct tap in restrictive environments.
     video.play().catch(error => {
       if (error.name !== 'AbortError' && !signal.aborted && video.paused) {
         video.dataset.playError = error.name;
+        video.classList.remove('ready');
         state(false);
       }
     });
@@ -65,7 +61,6 @@ export function initHeroMedia(doc, win) {
     sync();
   };
   const reset = () => {
-    video.autoplay = false;
     video.pause();
     video.classList.remove('ready');
     video.removeAttribute('src');
@@ -76,15 +71,19 @@ export function initHeroMedia(doc, win) {
     refresh();
   };
   video.addEventListener('playing', () => {
-    if (!wanted || !visible || doc.hidden) {
+    if (!wanted || !visible || doc.hidden || video.paused) {
       video.pause();
+      video.classList.remove('ready');
       return;
     }
     video.classList.add('ready');
     delete video.dataset.playError;
     state(true);
   }, { signal });
-  video.addEventListener('pause', () => state(false), { signal });
+  video.addEventListener('pause', () => {
+    video.classList.remove('ready');
+    state(false);
+  }, { signal });
   video.addEventListener('canplay', sync, { signal });
   video.addEventListener('error', () => {
     video.classList.remove('ready');
@@ -118,7 +117,6 @@ export function initHeroMedia(doc, win) {
     observer?.disconnect();
     initialized.delete(video);
     controller.abort();
-    video.autoplay = false;
     video.pause();
   }, { once: true, signal });
   if (new URLSearchParams(win.location?.search ?? '').get('hero-debug') === '1') {
@@ -129,7 +127,7 @@ export function initHeroMedia(doc, win) {
       const rect = video.getBoundingClientRect();
       panel.textContent = JSON.stringify({ source: video.currentSrc?.split('/').pop() || '(none)', paused: video.paused,
         time: Number(video.currentTime.toFixed(2)), readyState: video.readyState, networkState: video.networkState,
-        muted: video.muted, autoplay: video.autoplay, visible, hidden: doc.hidden, reducedMotion: reduce.matches,
+        muted: video.muted, playingClass: video.classList.contains('ready'), visible, hidden: doc.hidden, reducedMotion: reduce.matches,
         size: [Math.round(rect.width), Math.round(rect.height)],
         playbackError: video.dataset.playError || video.error?.message || null }, null, 2);
     };

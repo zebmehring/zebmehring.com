@@ -3,15 +3,16 @@
     <source media="(max-aspect-ratio: 9/10)" srcset="/videos/hero-mobile-poster.webp" width="1080" height="1920" />
     <img src="/videos/hero-desktop-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" />
   </picture>
-  <video autoplay muted loop playsinline preload="auto" tabindex="-1"
+  <video muted loop playsinline webkit-playsinline preload="auto" tabindex="-1"
+    disablepictureinpicture disableremoteplayback
     data-mobile-src="/videos/hero-mobile.mp4?v=2" data-desktop-src="/videos/hero-desktop.mp4"
     data-mobile-poster="/videos/hero-mobile-poster.webp" data-desktop-poster="/videos/hero-desktop-poster.webp">
     <source src="/videos/hero-mobile.mp4?v=2" media="(max-aspect-ratio: 9/10) and (prefers-reduced-motion: no-preference)" type="video/mp4" />
     <source src="/videos/hero-desktop.mp4" media="(prefers-reduced-motion: no-preference)" type="video/mp4" />
   </video>
   <script is:inline data-astro-rerun>
-    // Let native source selection/autoplay start during parsing. Set a native
-    // responsive poster and give autoplay a second opportunity without restarting the source.
+    // Native sources preload during parsing. Request playback immediately without the
+    // autoplay attribute, which exposes forced player controls on iOS Low Power Mode.
     (() => {
       const hero = document.currentScript.parentElement;
       const video = hero.querySelector('video');
@@ -30,8 +31,12 @@
         delete video.dataset.playError;
       }, { once: true });
       video.preload = 'auto';
-      video.autoplay = true;
-      video.play().catch(error => { video.dataset.playError = error.name; });
+      video.play().catch(error => {
+        if (video.paused) {
+          video.classList.remove('ready');
+          video.dataset.playError = error.name;
+        }
+      });
     })();
   </script>
 </div>
@@ -56,9 +61,13 @@
     display: block; width: 100%; height: 100%;
     object-fit: cover; object-position: 50% 34%;
   }
-  /* The native video poster is part of the video itself; no opaque layer covers it. */
-  video { background: transparent; }
-  @media (prefers-reduced-motion: reduce) { video:not([src]) { visibility: hidden; } }
+  /* Keep the real picture visible until a playing event confirms motion. This also
+     hides any UA-forced player controls when playback is denied, stalled or paused.
+     Opacity preserves layout and explicit play() can run without visible pixels. */
+  video { opacity: 0; pointer-events: none; background: transparent; }
+  video.ready { opacity: 1; }
+  video::-webkit-media-controls { display: none !important; }
+  video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
   .hero-back::after {
     content: '';
     pointer-events: none;
