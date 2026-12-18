@@ -1,29 +1,37 @@
 <div class="hero-back" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="none" tabindex="-1"
-    data-mobile-src="/videos/hero-mobile.mp4?v=2" data-desktop-src="/videos/hero-desktop.mp4"></video>
   <picture>
     <source media="(max-aspect-ratio: 9/10)" srcset="/videos/hero-mobile-poster.webp" width="1080" height="1920" />
     <img src="/videos/hero-desktop-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" />
   </picture>
+  <video autoplay muted loop playsinline preload="auto" tabindex="-1"
+    data-mobile-src="/videos/hero-mobile.mp4?v=2" data-desktop-src="/videos/hero-desktop.mp4"
+    data-mobile-poster="/videos/hero-mobile-poster.webp" data-desktop-poster="/videos/hero-desktop-poster.webp">
+    <source src="/videos/hero-mobile.mp4?v=2" media="(max-aspect-ratio: 9/10) and (prefers-reduced-motion: no-preference)" type="video/mp4" />
+    <source src="/videos/hero-desktop.mp4" media="(prefers-reduced-motion: no-preference)" type="video/mp4" />
+  </video>
   <script is:inline data-astro-rerun>
-    // Start the selected video while HTML is still being parsed, before the
-    // Astro module, window load, fonts, and unrelated images have completed.
+    // Let native source selection/autoplay start during parsing. Set a native
+    // responsive poster and give autoplay a second opportunity without restarting the source.
     (() => {
       const hero = document.currentScript.parentElement;
       const video = hero.querySelector('video');
       const source = hero.querySelector('source');
-      if (!video || !source || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      if (!video || !source) return;
+      video.poster = matchMedia(source.media).matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
+      if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ||
           !video.canPlayType('video/mp4')) return;
       const rect = hero.getBoundingClientRect();
       if (rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth) return;
       video.defaultMuted = true;
       video.muted = true;
       video.playsInline = true;
-      video.addEventListener('playing', () => video.classList.add('ready'), { once: true });
+      video.addEventListener('playing', () => {
+        video.classList.add('ready');
+        delete video.dataset.playError;
+      }, { once: true });
       video.preload = 'auto';
       video.autoplay = true;
-      video.src = matchMedia(source.media).matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-      video.play().catch(() => {});
+      video.play().catch(error => { video.dataset.playError = error.name; });
     })();
   </script>
 </div>
@@ -43,20 +51,23 @@
 
 <style>
   .hero-back, picture, video, .hero-back::after { position: absolute; inset: 0; }
-  .hero-back { z-index: -1; overflow: hidden; background: #101114; }
+  .hero-back { z-index: 0; overflow: hidden; background: #101114; }
   img, video {
     display: block; width: 100%; height: 100%;
     object-fit: cover; object-position: 50% 34%;
   }
-  /* Keep the video rendered for mobile autoplay; the responsive poster covers it until playing. */
-  video.ready + picture { visibility: hidden; }
+  /* The native video poster is part of the video itself; no opaque layer covers it. */
+  video { background: transparent; }
+  @media (prefers-reduced-motion: reduce) { video:not([src]) { visibility: hidden; } }
   .hero-back::after {
     content: '';
+    pointer-events: none;
     background:
       linear-gradient(180deg, #040608d9, #06090c22 20%, transparent 36% 58%, #02040699 92%, #000),
       linear-gradient(54deg, #030509ed 3%, #03050980 23%, transparent 53%);
   }
   .film-toggle {
+    z-index: 1;
     position: absolute; right: clamp(16px, 4vw, 88px); bottom: clamp(32px, 5svh, 70px);
     display: grid; place-items: center; width: 44px; height: 44px;
     background: none; border: 0; color: #fffd; padding: 0; cursor: pointer;

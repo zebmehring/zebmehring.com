@@ -21,7 +21,8 @@ function fixture({ portrait = true, reduced = false, visible = true, blocked = f
   const video = new Element();
   Object.assign(video, {
     paused: true, attempts: 0, blocked, preload: 'none',
-    dataset: { mobileSrc: '/videos/hero-mobile.mp4?v=2', desktopSrc: '/videos/hero-desktop.mp4' },
+    dataset: { mobileSrc: '/videos/hero-mobile.mp4?v=2', desktopSrc: '/videos/hero-desktop.mp4',
+      mobilePoster: '/videos/hero-mobile-poster.webp', desktopPoster: '/videos/hero-desktop-poster.webp' },
     canPlayType: () => 'probably',
     play() {
       this.attempts++;
@@ -41,6 +42,7 @@ function fixture({ portrait = true, reduced = false, visible = true, blocked = f
   hero.querySelector = selector => selector === 'video' ? video : source;
   const doc = new EventTarget();
   doc.hidden = false;
+  doc.baseURI = 'https://www.zebmehring.com/';
   doc.querySelector = selector => selector === '.hero-back' ? hero : toggle;
   const win = new EventTarget();
   win.innerHeight = 800;
@@ -58,11 +60,14 @@ function fixture({ portrait = true, reduced = false, visible = true, blocked = f
     // Execute the actual parser-time script before initializing the bundled controller.
     const markup = readFileSync(new URL('../src/components/home/HeroMedia.astro', import.meta.url), 'utf8');
     const script = markup.match(/<script is:inline data-astro-rerun>([\s\S]*?)<\/script>/)[1];
+    // Simulate the browser's parser-selected native source, not a JS src attribute.
+    video.querySelector = selector => selector === 'source' ? {} : null;
+    if (!reduced && visible) video.currentSrc = new URL(portrait ? video.dataset.mobileSrc : video.dataset.desktopSrc, doc.baseURI).href;
     doc.currentScript = { parentElement: hero };
     runInNewContext(script, {document: doc, matchMedia: win.matchMedia, innerHeight: 800, innerWidth: 400});
   }
   const initialAttempts = video.attempts;
-  const initialSource = video.getAttribute('src');
+  const initialSource = video.currentSrc || video.getAttribute('src');
   initHeroMedia(doc, win);
   return {video, toggle, doc, win, mq, motion, initialAttempts, initialSource, intersect: value => { visible = value; observe?.(value); }};
 }
@@ -129,7 +134,9 @@ test('parser-time bootstrap starts mobile playback before the controller and is 
   const result = fixture({bootstrap:true});
   const {video, toggle, doc, win} = result;
   assert.equal(result.initialAttempts, 1);
-  assert.equal(result.initialSource, '/videos/hero-mobile.mp4?v=2');
+  assert.equal(result.initialSource, 'https://www.zebmehring.com/videos/hero-mobile.mp4?v=2');
+  assert.equal(video.getAttribute('src'), null, 'controller must not replace the native source');
+  assert.equal(video.poster, '/videos/hero-mobile-poster.webp');
   assert.equal(video.attempts, 1);
   assert.equal(video.classes.has('ready'), true);
   assert.equal(toggle.getAttribute('aria-label'), 'Pause background video');
@@ -173,4 +180,14 @@ test('hero-first intro releases on playback or a bounded timeout and skips reduc
   assert.equal(interactive.root.dataset.heroIntro, 'ready');
   assert.equal(run({reduced:true}).root.dataset.heroIntro, undefined);
   assert.equal(run({scroll:500}).root.dataset.heroIntro, undefined);
+});
+
+test('native video sources exist in the HTML before scripts; the fallback picture is behind the video', () => {
+  const markup = readFileSync(new URL('../src/components/home/HeroMedia.astro', import.meta.url), 'utf8');
+  const video = markup.match(/<video[\s\S]*?<\/video>/)[0];
+  for (const attr of ['autoplay','muted','loop','playsinline','preload="auto"']) assert(video.includes(attr));
+  assert.match(video, /<source src="\/videos\/hero-mobile.mp4\?v=2" media="\(max-aspect-ratio: 9\/10\) and \(prefers-reduced-motion: no-preference\)"/);
+  assert.match(video, /<source src="\/videos\/hero-desktop.mp4" media="\(prefers-reduced-motion: no-preference\)"/);
+  assert(markup.indexOf('</picture>') < markup.indexOf('<video'));
+  assert(!markup.includes('video.ready + picture'));
 });
