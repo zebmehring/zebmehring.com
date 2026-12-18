@@ -3,6 +3,7 @@ import { formatDate } from '../lib/z-list/library.mjs';
 import QuestPhoto from './QuestPhoto.astro';
 import GoalMotif from './GoalMotif.astro';
 import CountryMap from './CountryMap.astro';
+import { externalLinkAttrs } from '../lib/navigation.mjs';
 
 const { goal: g } = Astro.props;
 const completed = g.status === 'Completed';
@@ -43,7 +44,7 @@ const media = g.video ?? photo;
     </ul>}
     {g.region ? <CountryMap region={g.region} items={g.items}/> :
       g.items?.length > 0 && <p>{g.items.join(' · ')}</p>}
-    {g.evidence && !g.video && <a class="evidence" href={g.evidence}>{g.id === 'O109' ? 'Achievement Library' : 'See for yourself'}</a>}
+    {g.evidence && !g.video && <a class="evidence" href={g.evidence} {...externalLinkAttrs(g.evidence)}>{g.id === 'O109' ? 'Achievement Library' : 'See for yourself'}</a>}
   </div>
   <div class="state">{g.tier === 'side' && 'Side quest · '}{completed && '✓ '}{g.status}
     {dated.map(e => <time datetime={e.date}>{formatDate(e.date)}</time>)}
