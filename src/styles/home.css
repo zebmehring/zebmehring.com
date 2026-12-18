@@ -128,3 +128,27 @@ html.homepage {
   }
   :where(.homepage) .reveal.ready:is(.visible,:focus-within) { opacity: 1; transform: none; }
 }
+
+/* Prioritize the hero image/video, then introduce the site chrome and name.
+   The inline head script releases this state on playback, input, or a short timeout. */
+@media (prefers-reduced-motion: no-preference) {
+  .homepage[data-hero-intro="waiting"] :is(.site-header, .hero .title, .hero .scroll, .hero .film-toggle) {
+    opacity: 0;
+    animation: none;
+    pointer-events: none;
+  }
+  .homepage[data-hero-intro="ready"] .site-header {
+    animation: hero-chrome-in .45s ease-out both;
+  }
+  .homepage[data-hero-intro="ready"] .hero .title {
+    animation: hero-title-in .55s .08s ease-out both;
+  }
+  .homepage[data-hero-intro="ready"] .hero :is(.scroll, .film-toggle) {
+    animation: hero-chrome-in .45s .18s ease-out both;
+  }
+  @keyframes hero-chrome-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes hero-title-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}

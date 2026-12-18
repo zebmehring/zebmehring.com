@@ -34,6 +34,30 @@ const canonical = new URL('/', Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/images/zeb-1200.webp', Astro.site)} />
     <meta name="theme-color" content="#000" />
+    <script is:inline data-astro-rerun>
+      // Paint the hero first; never wait indefinitely for autoplay or media data.
+      (() => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            document.hidden || location.hash || (history.state?.scrollY ?? 0) > 8 || scrollY > 8) return;
+        const root = document.documentElement;
+        root.dataset.heroIntro = 'waiting';
+        let timer;
+        const finish = () => {
+          clearTimeout(timer);
+          document.removeEventListener('playing', onPlaying, true);
+          document.removeEventListener('pointerdown', finish, true);
+          document.removeEventListener('keydown', finish, true);
+          if (root.classList.contains('homepage')) root.dataset.heroIntro = 'ready';
+        };
+        const onPlaying = event => {
+          if (event.target?.matches?.('.hero-back video')) finish();
+        };
+        document.addEventListener('playing', onPlaying, true);
+        document.addEventListener('pointerdown', finish, true);
+        document.addEventListener('keydown', finish, true);
+        timer = setTimeout(finish, 1200);
+      })();
+    </script>
     <SiteRuntime />
   </head>
   <body id="top">
@@ -41,7 +65,7 @@ const canonical = new URL('/', Astro.site);
     <main>
       <Hero title={title} />
 
-      <section class="shell introduction" id="about" tabindex="-1" aria-labelledby="intro-title">
+      <section class="shell introduction reveal" id="about" tabindex="-1" aria-labelledby="intro-title">
         <h2 class="tagline" id="intro-title">{tagline}</h2>
         <p class="intro-copy">{intro}</p>
       </section>
@@ -60,7 +84,7 @@ const canonical = new URL('/', Astro.site);
       </section>
 
       <section class="shell life" id="life-lately">
-        <h2>Life <em>lately.</em></h2>
+        <h2 class="reveal">Life <em>lately.</em></h2>
         <div class="photo-grid">
           {gallery.map(photo => (
             <figure class="reveal">
@@ -73,9 +97,10 @@ const canonical = new URL('/', Astro.site);
     </main>
     <HomeFooter />
     <script>
-      document.addEventListener('astro:page-load', () => {
+      const initialized = new WeakSet<Element>();
+      function initReveals() {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-        const items = document.querySelectorAll('.reveal');
+        const items = Array.from(document.querySelectorAll('.reveal')).filter(el => !initialized.has(el));
         if (!items.length) return;
         const observer = new IntersectionObserver(entries => {
           for (const entry of entries) {
@@ -86,12 +111,15 @@ const canonical = new URL('/', Astro.site);
           }
         }, { threshold: 0.03 });
         items.forEach(element => {
+          initialized.add(element);
           if (element.getBoundingClientRect().top < innerHeight) return;
           element.classList.add('ready');
           observer.observe(element);
         });
         document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
-      });
+      }
+      initReveals();
+      document.addEventListener('astro:page-load', initReveals);
     </script>
   </body>
 </html>
