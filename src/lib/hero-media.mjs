@@ -1,10 +1,12 @@
-// Keep source selection lazy, but start immediately when the hero is already on screen.
+// The inline bootstrap starts media during parsing; the controller owns its lifecycle.
+const initialized = new WeakSet();
 export function initHeroMedia(doc, win) {
   const hero = doc.querySelector('.hero-back');
   const video = hero?.querySelector('video');
   const toggle = doc.querySelector('.film-toggle');
   const source = hero?.querySelector('source');
-  if (!video || !toggle || !source || !video.canPlayType('video/mp4')) return;
+  if (!video || !toggle || !source || !video.canPlayType('video/mp4') || initialized.has(video)) return;
+  initialized.add(video);
 
   const portrait = win.matchMedia(source.media);
   const reduce = win.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,11 +35,18 @@ export function initHeroMedia(doc, win) {
       video.pause();
       return;
     }
-    const url = portrait.matches ? '/videos/hero-mobile.mp4' : '/videos/hero-desktop.mp4';
+    const url = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
     video.autoplay = true;
     video.preload = 'auto';
     if (video.getAttribute('src') !== url) video.src = url;
-    if (!video.paused) return;
+    if (!video.paused) {
+      // The inline bootstrap may already have started playback before this module loaded.
+      if (video.classList.contains('ready') || video.readyState >= 3) {
+        video.classList.add('ready');
+        state(true);
+      }
+      return;
+    }
     // Native autoplay plus an explicit attempt. A policy rejection is not a user pause:
     // retry on readiness/visibility, and allow a direct tap in restrictive environments.
     video.play().catch(error => {
@@ -99,6 +108,7 @@ export function initHeroMedia(doc, win) {
   }
   doc.addEventListener('astro:before-swap', () => {
     observer?.disconnect();
+    initialized.delete(video);
     controller.abort();
     video.autoplay = false;
     video.pause();

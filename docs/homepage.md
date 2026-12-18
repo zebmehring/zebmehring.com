@@ -30,3 +30,5 @@ See [Life Lately editorial workflow](life-lately.md) for private Instagram inges
 The homepage builds its invitation pool from the public Z List. Classify each new collection with an explicit `sharedOutings` boolean using the [Z List editing guide](z-list.md#homepage-invitations). Open and in-progress singular goals in those collections are eligible. The first sentence of the description supplies the invitation. Personal prompts and invitations over 78 characters are skipped. A visitor gets one random choice per homepage visit. Rebuild after editing the list.
 
 External HTTP(S) links use `externalLinkAttrs(href)` from `src/lib/navigation.mjs` (including Markdown links) to open securely in a new tab. Internal routes, local assets and fragments retain same-tab navigation.
+
+The hero selects its MP4 during HTML parsing (rather than waiting for Astro page-load). The lifecycle controller adopts the existing request, pauses offscreen or in hidden tabs, and honors reduced motion. Mobile uses a silent 720×1280 fast-start H.264 encode, while desktop retains the original full-size encode. Keep the source version parameter in sync when replacing the mobile MP4.
