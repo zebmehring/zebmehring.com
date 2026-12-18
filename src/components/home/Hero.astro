@@ -8,12 +8,26 @@ const { title } = Astro.props;
     <h1 id="name">{title}</h1>
     {/* <p>Engineer <span aria-hidden="true">✦</span> Extrovert <span aria-hidden="true">✦</span> Enthusiast</p> */}
   </div>
-  <a href="#about" class="scroll" aria-label="Scroll to introduction">
+  <a href="#about" data-scroll-intro class="scroll" aria-label="Scroll to introduction">
     <svg width="22" height="38" viewBox="0 0 22 38" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
       <path d="M11 1v34M2 26l9 9 9-9"/>
     </svg>
   </a>
 </section>
+<script>
+  import { scrollToIntro, saveHomeScroll } from '../../lib/navigation.mjs';
+
+  // Use capture so Astro's delegated fragment navigation never sees this activation.
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[data-scroll-intro]')) {
+      scrollToIntro(event, document, window);
+    }
+  }, true);
+  window.addEventListener('pagehide', () => saveHomeScroll(document, window));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) saveHomeScroll(document, window);
+  });
+</script>
 <style>
   .hero {
     position: relative; isolation: isolate;

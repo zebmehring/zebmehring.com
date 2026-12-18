@@ -1,6 +1,7 @@
 ---
 import HeaderMark from './HeaderMark.astro';
 import { frontmatter } from '../copy/home.md';
+import { externalLinkAttrs } from '../lib/navigation.mjs';
 
 const path = '/' + Astro.url.pathname.slice(import.meta.env.BASE_URL.length).replace(/^\//, '');
 const isHome = path === '/';
@@ -11,10 +12,10 @@ const destinations: { title: string; href: string }[] = frontmatter.destinations
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="chapters" aria-label="Menu"></button>
   <nav aria-label="Primary" id="chapters">
     {destinations.map(({ title, href }) => (
-      <a href={href} target="_self" aria-current={path === href ? 'page' : undefined}>{title}</a>
+      <a href={href} {...externalLinkAttrs(href)} aria-current={path === href ? 'page' : undefined}>{title}</a>
     ))}
   </nav>
-  <a class="social" href={frontmatter.instagram} target="_self" aria-label="Message me on Instagram">
+  <a class="social" href={frontmatter.instagram} {...externalLinkAttrs(frontmatter.instagram)} aria-label="Message me on Instagram">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
       <rect x="2" y="2" width="20" height="20" rx="5.6" />
       <circle cx="12" cy="12" r="4.65" />

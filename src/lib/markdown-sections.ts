@@ -1,6 +1,17 @@
-import { Marked, type Token, type Tokens } from 'marked';
+import { Marked, Renderer, type Token, type Tokens } from 'marked';
+import { externalLinkAttrs } from './navigation.mjs';
 
-const markdown = new Marked();
+const markdown = new Marked({
+  renderer: {
+    link(token) {
+      const html = Renderer.prototype.link.call(this, token);
+      // Keep Marked's URL/text escaping and only decorate its generated anchor.
+      return externalLinkAttrs(token.href).target
+        ? html.replace(/^<a /, '<a target="_blank" rel="noopener noreferrer" ')
+        : html;
+    },
+  },
+});
 
 interface Section {
   title: string;

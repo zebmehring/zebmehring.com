@@ -7,6 +7,7 @@ import Arrow from '../components/home/Arrow.astro';
 import { frontmatter } from '../copy/home.md';
 import gallery from '../data/life-lately.json';
 import '../styles/home.css';
+import { externalLinkAttrs } from '../lib/navigation.mjs';
 
 interface Destination {
   tag: string;
@@ -40,7 +41,7 @@ const canonical = new URL('/', Astro.site);
     <main>
       <Hero title={title} />
 
-      <section class="shell introduction" id="about" aria-labelledby="intro-title">
+      <section class="shell introduction" id="about" tabindex="-1" aria-labelledby="intro-title">
         <h2 class="tagline" id="intro-title">{tagline}</h2>
         <p class="intro-copy">{intro}</p>
       </section>
@@ -48,7 +49,7 @@ const canonical = new URL('/', Astro.site);
       <section class="shell destinations" aria-label="Destinations">
         <div class="destination-grid">
           {destinations.map(({ tag, title, description, href, label }) => (
-            <a class="entry reveal" href={href} title={label}>
+            <a class="entry reveal" href={href} title={label} {...externalLinkAttrs(href)}>
               <div class="card-tag">{tag}</div>
               <h2>{title}</h2>
               <p>{description}</p>
@@ -63,7 +64,7 @@ const canonical = new URL('/', Astro.site);
         <div class="photo-grid">
           {gallery.map(photo => (
             <figure class="reveal">
-              <a class="photo" href={photo.href}><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /></a>
+              <a class="photo" href={photo.href} {...externalLinkAttrs(photo.href)}><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" /></a>
               <figcaption class="photo-caption">{photo.caption}</figcaption>
             </figure>
           ))}
