@@ -3,7 +3,7 @@ name: z-list
 description: Add, edit, complete or archive The Z List (formerly Impossible List) goals, update records and milestones, maintain collections and festivals, and attach approved public evidence.
 ---
 
-Read docs/z-list.md, the latest src/data/z-list files and the current Git diff first.
+Read docs/z-list.md, docs/z-list-workflow.md, the latest src/data/z-list files and the current Git diff first. For proactive reviews, follow the evidence, opportunity, deduplication and approval rules in docs/z-list-workflow.md.
 
 1. Match the request to a stable ID, including original titles, aliases and related milestones. Propose a new entry only for a genuinely distinct ambition. Use a playful title and a concise verb-led criterion. Keep the aspiration timeless and leave current access advice to trip planning. “More of this” describes taste.
 2. Choose one collection and tier. Keep practical qualifications in Tools of the Trade. Give each language its own CEFR progression in Speaking in Tongues. Split unrelated skills into separate goals. Keep shared milestones within one goal. Preserve old fragment URLs as aliases. Count distinct festival names, cities and theatre titles once.
