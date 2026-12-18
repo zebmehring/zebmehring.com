@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { initHeroMedia } from '../src/lib/hero-media.mjs';
+
+function fixture({ portrait = true, reduced = false, visible = true, blocked = false, observer = true } = {}) {
+  class Element extends EventTarget {
+    attrs = new Map();
+    classes = new Set();
+    classList = {
+      add: key => this.classes.add(key),
+      remove: key => this.classes.delete(key),
+      toggle: (key, on) => on ? this.classes.add(key) : this.classes.delete(key),
+    };
+    setAttribute(key, value) { this.attrs.set(key, value); }
+    getAttribute(key) { return this.attrs.get(key) ?? null; }
+    removeAttribute(key) { this.attrs.delete(key); }
+  }
+  const video = new Element();
+  Object.assign(video, {
+    paused: true, attempts: 0, blocked, preload: 'none',
+    canPlayType: () => 'probably',
+    play() {
+      this.attempts++;
+      if (this.blocked) return Promise.reject(new DOMException('Autoplay blocked', 'NotAllowedError'));
+      this.paused = false;
+      this.dispatchEvent(new Event('playing'));
+      return Promise.resolve();
+    },
+    pause() { this.paused = true; this.dispatchEvent(new Event('pause')); },
+    load() { this.paused = true; },
+  });
+  Object.defineProperty(video, 'src', { set(url) { this.setAttribute('src', url); } });
+  const toggle = new Element();
+  const hero = new Element();
+  hero.getBoundingClientRect = () => ({ top: visible ? 0 : 900, bottom: visible ? 750 : 1650, left: 0, right: 400 });
+  const source = { media: '(max-aspect-ratio: 9/10)' };
+  hero.querySelector = selector => selector === 'video' ? video : source;
+  const doc = new EventTarget();
+  doc.hidden = false;
+  doc.querySelector = selector => selector === '.hero-back' ? hero : toggle;
+  const win = new EventTarget();
+  win.innerHeight = 800;
+  win.innerWidth = 400;
+  const mq = Object.assign(new EventTarget(), { matches: portrait });
+  const motion = Object.assign(new EventTarget(), { matches: reduced });
+  win.matchMedia = query => query === source.media ? mq : motion;
+  let observe;
+  if (observer) win.IntersectionObserver = class {
+    constructor(cb) { observe = value => cb([{isIntersecting: value}]); }
+    observe() {}
+    disconnect() {}
+  };
+  initHeroMedia(doc, win);
+  return {video, toggle, doc, mq, motion, intersect: value => { visible = value; observe?.(value); }};
+}
+
+test('portrait hero requests muted inline playback on initialization without waiting for intersection', () => {
+  const {video, toggle} = fixture();
+  assert.equal(video.getAttribute('src'), '/videos/hero-mobile.mp4');
+  assert.equal(video.autoplay, true);
+  assert.equal(video.defaultMuted, true);
+  assert.equal(video.muted, true);
+  assert.equal(video.playsInline, true);
+  assert.equal(video.attempts, 1);
+  assert.equal(video.paused, false);
+  assert.equal(video.classes.has('ready'), true);
+  assert.equal(toggle.getAttribute('aria-label'), 'Pause background video');
+});
+test('landscape and browsers without IntersectionObserver play on load too', () => {
+  const { video } = fixture({portrait:false, observer:false});
+  assert.equal(video.getAttribute('src'), '/videos/hero-desktop.mp4');
+  assert.equal(video.paused, false);
+});
+test('reduced motion and offscreen hero do not fetch a video until requested or visible', () => {
+  const reduced = fixture({reduced:true});
+  assert.equal(reduced.video.getAttribute('src'), null);
+  assert.equal(reduced.video.attempts, 0);
+  reduced.toggle.dispatchEvent(new Event('click'));
+  assert.equal(reduced.video.paused, false);
+  const offscreen = fixture({visible:false});
+  assert.equal(offscreen.video.getAttribute('src'), null);
+  offscreen.intersect(true);
+  assert.equal(offscreen.video.paused, false);
+});
+test('autoplay rejection retains a usable manual control and retries on readiness', async () => {
+  const {video, toggle} = fixture({blocked:true});
+  await Promise.resolve();
+  assert.equal(toggle.hidden, false);
+  assert.equal(video.classes.has('ready'), false);
+  video.blocked = false;
+  video.dispatchEvent(new Event('canplay'));
+  assert.equal(video.paused, false);
+  assert.equal(video.classes.has('ready'), true);
+});
+test('manual pause is respected on reentry; responsive source changes and navigation cleanup work', () => {
+  const {video, toggle, doc, mq, intersect} = fixture();
+  toggle.dispatchEvent(new Event('click'));
+  assert.equal(video.autoplay, false);
+  intersect(false);
+  intersect(true);
+  assert.equal(video.paused, true);
+  toggle.dispatchEvent(new Event('click'));
+  mq.matches = false;
+  mq.dispatchEvent(new Event('change'));
+  assert.equal(video.getAttribute('src'), '/videos/hero-desktop.mp4');
+  assert.equal(video.paused, false);
+  doc.dispatchEvent(new Event('astro:before-swap'));
+  assert.equal(video.paused, true);
+  assert.equal(video.autoplay, false);
+  const attempts = video.attempts;
+  intersect(true);
+  assert.equal(video.attempts, attempts);
+});
