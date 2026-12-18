@@ -37,7 +37,7 @@ const { title } = Astro.props;
     text-align: center;
   }
   .title {
-    position: absolute; top: 69%; left: clamp(24px, 4.7vw, 110px);
+    position: absolute; z-index: 1; top: 69%; left: clamp(24px, 4.7vw, 110px);
     translate: 0 -50%; text-align: left; text-shadow: 0 2px 24px #00000077;
   }
   h1 { font: 500 min(10vw, 204px)/.92 var(--display); letter-spacing: -.05em; max-width: 3.5em; }
@@ -53,7 +53,7 @@ const { title } = Astro.props;
   }
   span { font: .92em/1 sans-serif; }
   .scroll {
-    position: absolute; bottom: clamp(32px, 5svh, 70px);
+    position: absolute; z-index: 1; bottom: clamp(32px, 5svh, 70px);
     display: grid; place-items: center; width: 52px; height: clamp(44px, 3.6vw, 62px);
   }
   @media (max-width: 680px) {

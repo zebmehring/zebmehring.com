@@ -1,4 +1,4 @@
-// The inline bootstrap starts media during parsing; the controller owns its lifecycle.
+// Native sources start during parsing; this controller owns playback lifecycle.
 const initialized = new WeakSet();
 export function initHeroMedia(doc, win) {
   const hero = doc.querySelector('.hero-back');
@@ -36,9 +36,13 @@ export function initHeroMedia(doc, win) {
       return;
     }
     const url = portrait.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+    video.poster = portrait.matches ? video.dataset.mobilePoster : video.dataset.desktopPoster;
     video.autoplay = true;
     video.preload = 'auto';
-    if (video.getAttribute('src') !== url) video.src = url;
+    // Do not replace an in-flight native request with an identical scripted request.
+    const native = !reduce.matches && !video.getAttribute('src') && video.querySelector?.('source') &&
+      (!video.currentSrc || video.currentSrc === new URL(url, doc.baseURI).href);
+    if (!native && video.getAttribute('src') !== url) video.src = url;
     if (!video.paused) {
       // The inline bootstrap may already have started playback before this module loaded.
       if (video.classList.contains('ready') || video.readyState >= 3) {
@@ -50,7 +54,10 @@ export function initHeroMedia(doc, win) {
     // Native autoplay plus an explicit attempt. A policy rejection is not a user pause:
     // retry on readiness/visibility, and allow a direct tap in restrictive environments.
     video.play().catch(error => {
-      if (error.name !== 'AbortError' && !signal.aborted && video.paused) state(false);
+      if (error.name !== 'AbortError' && !signal.aborted && video.paused) {
+        video.dataset.playError = error.name;
+        state(false);
+      }
     });
   };
   const refresh = () => {
@@ -74,6 +81,7 @@ export function initHeroMedia(doc, win) {
       return;
     }
     video.classList.add('ready');
+    delete video.dataset.playError;
     state(true);
   }, { signal });
   video.addEventListener('pause', () => state(false), { signal });
@@ -113,6 +121,22 @@ export function initHeroMedia(doc, win) {
     video.autoplay = false;
     video.pause();
   }, { once: true, signal });
+  if (new URLSearchParams(win.location?.search ?? '').get('hero-debug') === '1') {
+    const panel = doc.createElement('pre');
+    panel.style.cssText = 'position:fixed;z-index:100;left:8px;right:8px;bottom:8px;max-width:580px;padding:12px;background:#111e;color:white;font:12px/1.4 monospace;white-space:pre-wrap;pointer-events:none';
+    doc.body.append(panel);
+    const report = () => {
+      const rect = video.getBoundingClientRect();
+      panel.textContent = JSON.stringify({ source: video.currentSrc?.split('/').pop() || '(none)', paused: video.paused,
+        time: Number(video.currentTime.toFixed(2)), readyState: video.readyState, networkState: video.networkState,
+        muted: video.muted, autoplay: video.autoplay, visible, hidden: doc.hidden, reducedMotion: reduce.matches,
+        size: [Math.round(rect.width), Math.round(rect.height)],
+        playbackError: video.dataset.playError || video.error?.message || null }, null, 2);
+    };
+    report();
+    const timer = win.setInterval(report, 500);
+    signal.addEventListener('abort', () => { win.clearInterval(timer); panel.remove(); }, {once:true});
+  }
   // No need to wait for the observer or a user gesture to start an above-the-fold video.
   refresh();
 }
