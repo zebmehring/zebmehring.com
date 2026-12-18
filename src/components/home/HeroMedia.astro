@@ -1,9 +1,31 @@
 <div class="hero-back" aria-hidden="true">
-  <video autoplay muted loop playsinline preload="none" tabindex="-1"></video>
+  <video autoplay muted loop playsinline preload="none" tabindex="-1"
+    data-mobile-src="/videos/hero-mobile.mp4?v=2" data-desktop-src="/videos/hero-desktop.mp4"></video>
   <picture>
     <source media="(max-aspect-ratio: 9/10)" srcset="/videos/hero-mobile-poster.webp" width="1080" height="1920" />
     <img src="/videos/hero-desktop-poster.webp" alt="" width="1920" height="1080" fetchpriority="high" />
   </picture>
+  <script is:inline data-astro-rerun>
+    // Start the selected video while HTML is still being parsed, before the
+    // Astro module, window load, fonts, and unrelated images have completed.
+    (() => {
+      const hero = document.currentScript.parentElement;
+      const video = hero.querySelector('video');
+      const source = hero.querySelector('source');
+      if (!video || !source || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          !video.canPlayType('video/mp4')) return;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth) return;
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.addEventListener('playing', () => video.classList.add('ready'), { once: true });
+      video.preload = 'auto';
+      video.autoplay = true;
+      video.src = matchMedia(source.media).matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+      video.play().catch(() => {});
+    })();
+  </script>
 </div>
 <button type="button" class="film-toggle" aria-label="Play background video" hidden>
   <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -15,6 +37,7 @@
 <script>
   import { initHeroMedia } from '../../lib/hero-media.mjs';
 
+  initHeroMedia(document, window);
   document.addEventListener('astro:page-load', () => initHeroMedia(document, window));
 </script>
 

@@ -1,13 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { initHeroMedia } from '../src/lib/hero-media.mjs';
 
-function fixture({ portrait = true, reduced = false, visible = true, blocked = false, observer = true } = {}) {
+function fixture({ portrait = true, reduced = false, visible = true, blocked = false, observer = true, bootstrap = false } = {}) {
   class Element extends EventTarget {
     attrs = new Map();
     classes = new Set();
     classList = {
       add: key => this.classes.add(key),
+      contains: key => this.classes.has(key),
       remove: key => this.classes.delete(key),
       toggle: (key, on) => on ? this.classes.add(key) : this.classes.delete(key),
     };
@@ -18,6 +21,7 @@ function fixture({ portrait = true, reduced = false, visible = true, blocked = f
   const video = new Element();
   Object.assign(video, {
     paused: true, attempts: 0, blocked, preload: 'none',
+    dataset: { mobileSrc: '/videos/hero-mobile.mp4?v=2', desktopSrc: '/videos/hero-desktop.mp4' },
     canPlayType: () => 'probably',
     play() {
       this.attempts++;
@@ -50,13 +54,22 @@ function fixture({ portrait = true, reduced = false, visible = true, blocked = f
     observe() {}
     disconnect() {}
   };
+  if (bootstrap) {
+    // Execute the actual parser-time script before initializing the bundled controller.
+    const markup = readFileSync(new URL('../src/components/home/HeroMedia.astro', import.meta.url), 'utf8');
+    const script = markup.match(/<script is:inline data-astro-rerun>([\s\S]*?)<\/script>/)[1];
+    doc.currentScript = { parentElement: hero };
+    runInNewContext(script, {document: doc, matchMedia: win.matchMedia, innerHeight: 800, innerWidth: 400});
+  }
+  const initialAttempts = video.attempts;
+  const initialSource = video.getAttribute('src');
   initHeroMedia(doc, win);
-  return {video, toggle, doc, mq, motion, intersect: value => { visible = value; observe?.(value); }};
+  return {video, toggle, doc, win, mq, motion, initialAttempts, initialSource, intersect: value => { visible = value; observe?.(value); }};
 }
 
 test('portrait hero requests muted inline playback on initialization without waiting for intersection', () => {
   const {video, toggle} = fixture();
-  assert.equal(video.getAttribute('src'), '/videos/hero-mobile.mp4');
+  assert.equal(video.getAttribute('src'), '/videos/hero-mobile.mp4?v=2');
   assert.equal(video.autoplay, true);
   assert.equal(video.defaultMuted, true);
   assert.equal(video.muted, true);
@@ -110,4 +123,23 @@ test('manual pause is respected on reentry; responsive source changes and naviga
   const attempts = video.attempts;
   intersect(true);
   assert.equal(video.attempts, attempts);
+});
+
+test('parser-time bootstrap starts mobile playback before the controller and is adopted without restarting', () => {
+  const result = fixture({bootstrap:true});
+  const {video, toggle, doc, win} = result;
+  assert.equal(result.initialAttempts, 1);
+  assert.equal(result.initialSource, '/videos/hero-mobile.mp4?v=2');
+  assert.equal(video.attempts, 1);
+  assert.equal(video.classes.has('ready'), true);
+  assert.equal(toggle.getAttribute('aria-label'), 'Pause background video');
+  initHeroMedia(doc, win);
+  assert.equal(video.attempts, 1);
+});
+test('parser-time bootstrap skips reduced motion and offscreen heroes', () => {
+  for (const opts of [{reduced:true}, {visible:false}]) {
+    const result = fixture({bootstrap:true, ...opts});
+    assert.equal(result.initialSource, null);
+    assert.equal(result.initialAttempts, 0);
+  }
 });
