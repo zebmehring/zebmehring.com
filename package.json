@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "test:z-list": "node --test tests/z-list.test.mjs",
     "postbuild": "node scripts/z-list-assets.mjs",
-    "test:life-lately": "node --test tests/life-lately.test.mjs"
+    "test:life-lately": "node --test tests/life-lately.test.mjs tests/hero-media.test.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
