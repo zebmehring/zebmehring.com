@@ -13,6 +13,14 @@ Read docs/z-list.md, docs/z-list-workflow.md, the latest src/data/z-list files a
 6. After adding, moving, editing, completing, reopening or retiring goals, rebuild the homepage with the Z List. Verify affected IDs in the generated invitation pool and test their links. Completed and removed goals must disappear. Never maintain a separate list of invitations.
 7. Check references, data, milestone consistency and media. Run npm run test:z-list and npm run build. Check the URL, filters, keyboard controls, mobile layout and motion preferences for affected views. Inspect the diff and generated files for privacy. Report changes, uncertainties, validation and branch or PR state. Obtain authorization before publishing, merging or deploying.
 
+## Festival date rollover
+
+On each Z List maintenance run, including proactive reviews, check festivals with dates that change by year, including festivals with completed goals. Use the festival's local calendar date. Keep the current edition through the last scheduled day, using the latest `end` or `start` in `event.dates`.
+
+Once the edition has passed, verify the next edition's dates with the organizer or an authoritative calendar and replace the expired `event.dates` with the verified ranges. Record separate ranges for separate weekends and cite the source in the PR. If the next dates are unconfirmed, remove the expired `event.dates` so the usual window displays, and recheck during later maintenance runs. Festival scheduling updates apply only to `event.dates` and preserve completion and attendance history.
+
+For Midsommar (O099), once 26 June 2027 has passed in Sweden, replace the 2027 range with the verified 2028 dates.
+
 Example requests
 
 - “Mark the Camino complete in June 2030, using this photo.”
