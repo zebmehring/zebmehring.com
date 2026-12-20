@@ -5,6 +5,7 @@ import ProgressRing from '../components/ProgressRing.astro';
 import Quest from '../components/Quest.astro';
 import QuestPhoto from '../components/QuestPhoto.astro';
 import { publicLibrary, formatDate } from '../lib/z-list/library.mjs';
+import { festivalCalendar } from '../lib/z-list/calendar.mjs';
 import '../styles/z-list.css';
 
 const collections = publicLibrary();
@@ -16,7 +17,7 @@ const timeline = goals.flatMap(g => g.completions.map(e => ({
 })))
   .sort(compareEvents);
 const years = [...new Set(timeline.map(e => e.date?.slice(0,4) || 'unknown'))];
-const festivals = goals.filter(g => g.event).sort((a,b) => byTitle(a.event.name, b.event.name));
+const festivals = festivalCalendar(goals);
 const months = ['Variable season', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const views = [
   ['grid','Collections','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
@@ -100,14 +101,14 @@ const views = [
       </section>)}
     </section>
     <section id="calendar" class="log" hidden>
-      <h2>Festival calendar<ProgressRing goals={festivals}/></h2>
-      {[1,2,3,4,5,6,7,8,9,10,11,12,0].map(m => <section class="period">
-        <h3>{months[m]}</h3>
-        <div>{festivals.filter(g => g.event.month === m).map(g =>
+      <h2>Festival calendar<ProgressRing goals={festivals.map(({ goal }) => goal)}/></h2>
+      {[...Map.groupBy(festivals, festival => festival.month)].map(([month, entries]) => <section class="period">
+        <h3>{months[month]}</h3>
+        <div>{entries.map(({ goal: g, dateLabel }) =>
           <a data-id={g.id} href={'#'+g.id} data-status={g.status}>
             <div class="backdrop"><QuestPhoto goal={g} cover /></div>
-            <span>{g.event.window}</span><strong>{g.event.name}<small>{g.event.location}</small></strong>
-            <span>{g.status === 'Completed' && '✓ '}{g.status}{g.event.next && <small>Next · {formatDate(g.event.next)}</small>}</span>
+            <span>{dateLabel}</span><strong>{g.event.name}<small>{g.event.location}</small></strong>
+            <span>{g.status === 'Completed' && '✓ '}{g.status}</span>
           </a>)}</div>
       </section>)}
     </section>

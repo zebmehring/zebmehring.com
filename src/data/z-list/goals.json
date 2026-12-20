@@ -532,8 +532,9 @@
     "event": {
       "name": "Stonehenge Summer Solstice",
       "location": "Stonehenge, UK",
-      "window": "June solstice",
-      "month": 6
+      "window": "20–21 June (usual dates)",
+      "month": 6,
+      "day": 20
     },
     "type": "singular"
   },
@@ -597,8 +598,14 @@
     "event": {
       "name": "Rio Carnival",
       "location": "Rio de Janeiro, Brazil",
-      "window": "February–March, movable",
-      "month": 2
+      "window": "Usually February or March",
+      "month": 2,
+      "dates": [
+        {
+          "start": "2027-02-05",
+          "end": "2027-02-13"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -631,8 +638,13 @@
     "event": {
       "name": "Mardi Gras",
       "location": "New Orleans, USA",
-      "window": "February–March, movable",
-      "month": 2
+      "window": "Shrove Tuesday in February or March",
+      "month": 2,
+      "dates": [
+        {
+          "start": "2027-02-09"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1175,8 +1187,13 @@
     "event": {
       "name": "La Tomatina",
       "location": "Buñol, Spain",
-      "window": "Late August",
-      "month": 8
+      "window": "Last Wednesday in August",
+      "month": 8,
+      "dates": [
+        {
+          "start": "2027-08-25"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1198,8 +1215,9 @@
     "event": {
       "name": "São João",
       "location": "Porto, Portugal",
-      "window": "June 23–24",
-      "month": 6
+      "window": "23–24 June",
+      "month": 6,
+      "day": 23
     },
     "type": "singular"
   },
@@ -1221,8 +1239,14 @@
     "event": {
       "name": "Oktoberfest",
       "location": "Munich, Germany",
-      "window": "September–October",
-      "month": 9
+      "window": "Mid-September to early October",
+      "month": 9,
+      "dates": [
+        {
+          "start": "2027-09-18",
+          "end": "2027-10-03"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1248,8 +1272,14 @@
     "event": {
       "name": "Edinburgh Festival Fringe",
       "location": "Edinburgh, Scotland, UK",
-      "window": "August",
-      "month": 8
+      "window": "Usually in August",
+      "month": 8,
+      "dates": [
+        {
+          "start": "2027-08-06",
+          "end": "2027-08-30"
+        }
+      ]
     }
   },
   {
@@ -1270,8 +1300,14 @@
     "event": {
       "name": "Midsommar",
       "location": "Sweden",
-      "window": "Late June, variable",
-      "month": 6
+      "window": "Friday and Saturday between 19 and 26 June",
+      "month": 6,
+      "dates": [
+        {
+          "start": "2027-06-25",
+          "end": "2027-06-26"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1293,8 +1329,9 @@
     "event": {
       "name": "Syttende Mai",
       "location": "Norway",
-      "window": "May 17",
-      "month": 5
+      "window": "17 May",
+      "month": 5,
+      "day": 17
     },
     "type": "singular"
   },
@@ -1409,7 +1446,12 @@
       "name": "Macy’s Thanksgiving Day Parade",
       "location": "New York City, USA",
       "window": "Fourth Thursday in November",
-      "month": 11
+      "month": 11,
+      "dates": [
+        {
+          "start": "2027-11-25"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1483,8 +1525,14 @@
     "event": {
       "name": "King’s Day",
       "location": "Amsterdam, Netherlands",
-      "window": "April 27, Sunday exception",
-      "month": 4
+      "window": "27 April (26 April if the 27th is a Sunday)",
+      "month": 4,
+      "day": 27,
+      "dates": [
+        {
+          "start": "2027-04-27"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1498,8 +1546,8 @@
     "event": {
       "name": "Vardavar",
       "location": "Yerevan, Armenia",
-      "window": "98 days after Easter, variable",
-      "month": 0
+      "window": "Usually July (14 weeks after Easter)",
+      "month": 7
     },
     "type": "singular"
   },
@@ -1513,8 +1561,9 @@
     "event": {
       "name": "Krampusnacht",
       "location": "Vienna, Austria",
-      "window": "December 5 (local event dates vary)",
-      "month": 12
+      "window": "5 December (local event dates vary)",
+      "month": 12,
+      "day": 5
     },
     "type": "singular"
   },
@@ -1528,8 +1577,14 @@
     "event": {
       "name": "Burning Man",
       "location": "Black Rock Desert, Nevada, USA",
-      "window": "Late August–early September",
-      "month": 8
+      "window": "Late August to early September",
+      "month": 8,
+      "dates": [
+        {
+          "start": "2027-08-29",
+          "end": "2027-09-06"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1543,8 +1598,9 @@
     "event": {
       "name": "Día de los Muertos",
       "location": "Mexico City, Mexico",
-      "window": "November 1–2",
-      "month": 11
+      "window": "1–2 November",
+      "month": 11,
+      "day": 1
     },
     "type": "singular"
   },
@@ -1558,8 +1614,9 @@
     "event": {
       "name": "Las Fallas",
       "location": "Valencia, Spain",
-      "window": "March 15–19",
-      "month": 3
+      "window": "15–19 March",
+      "month": 3,
+      "day": 15
     },
     "type": "singular"
   },
@@ -1573,8 +1630,14 @@
     "event": {
       "name": "Karneval",
       "location": "Cologne, Germany",
-      "window": "February–March, movable",
-      "month": 2
+      "window": "Usually February or March",
+      "month": 2,
+      "dates": [
+        {
+          "start": "2027-02-04",
+          "end": "2027-02-10"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1588,8 +1651,9 @@
     "event": {
       "name": "Fête de la Musique",
       "location": "France",
-      "window": "June 21",
-      "month": 6
+      "window": "21 June",
+      "month": 6,
+      "day": 21
     },
     "type": "singular"
   },
@@ -1603,8 +1667,14 @@
     "event": {
       "name": "Calgary Stampede",
       "location": "Calgary, Canada",
-      "window": "July, edition-specific dates",
-      "month": 7
+      "window": "Usually in July",
+      "month": 7,
+      "dates": [
+        {
+          "start": "2027-07-09",
+          "end": "2027-07-18"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1619,8 +1689,14 @@
     "event": {
       "name": "Šaltibarščiai Festival",
       "location": "Vilnius, Lithuania",
-      "window": "Late May/June, variable",
-      "month": 5
+      "window": "Late May or early June",
+      "month": 5,
+      "dates": [
+        {
+          "start": "2027-05-28",
+          "end": "2027-05-30"
+        }
+      ]
     },
     "type": "singular",
     "photo": "/images/library/ffec6daf30f7873a8e83.webp"
@@ -1636,8 +1712,9 @@
     "event": {
       "name": "Fête nationale (14 juillet)",
       "location": "Paris, France",
-      "window": "July 14",
-      "month": 7
+      "window": "14 July",
+      "month": 7,
+      "day": 14
     },
     "type": "singular",
     "cardPhoto": "/images/library/00ae04ca2ef2005dcc60.webp",
@@ -1653,8 +1730,13 @@
     "event": {
       "name": "Holi",
       "location": "India",
-      "window": "February–March",
-      "month": 2
+      "window": "Usually February or March",
+      "month": 2,
+      "dates": [
+        {
+          "start": "2027-03-22"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1668,8 +1750,14 @@
     "event": {
       "name": "Venice Carnival",
       "location": "Venice, Italy",
-      "window": "February–March",
-      "month": 2
+      "window": "Usually January or February",
+      "month": 1,
+      "dates": [
+        {
+          "start": "2027-01-23",
+          "end": "2027-02-09"
+        }
+      ]
     },
     "related": [
       "N074"
@@ -1686,7 +1774,7 @@
     "event": {
       "name": "Yi Peng",
       "location": "Chiang Mai, Thailand",
-      "window": "November, variable",
+      "window": "Usually in November",
       "month": 11
     },
     "type": "singular"
@@ -1918,8 +2006,18 @@
     "event": {
       "name": "Tomorrowland",
       "location": "Boom, Belgium",
-      "window": "July",
-      "month": 7
+      "window": "Usually two weekends in July",
+      "month": 7,
+      "dates": [
+        {
+          "start": "2027-07-16",
+          "end": "2027-07-18"
+        },
+        {
+          "start": "2027-07-23",
+          "end": "2027-07-25"
+        }
+      ]
     },
     "type": "singular"
   },
@@ -1933,7 +2031,7 @@
     "event": {
       "name": "Vienna ball season",
       "location": "Vienna, Austria",
-      "window": "Winter, typically January–February",
+      "window": "January–February (dates vary by ball)",
       "month": 1
     },
     "related": [
@@ -1951,8 +2049,9 @@
     "event": {
       "name": "Lewes Bonfire Night",
       "location": "Lewes, England, UK",
-      "window": "November 5",
-      "month": 11
+      "window": "5 November",
+      "month": 11,
+      "day": 5
     },
     "type": "singular",
     "date": "2025-11-05",
@@ -1968,7 +2067,7 @@
     "event": {
       "name": "Jane Austen Festival Regency Ball",
       "location": "Bath, England, UK",
-      "window": "September, seasonal balls also occur",
+      "window": "September (ball dates vary)",
       "month": 9
     },
     "type": "singular"
@@ -1983,8 +2082,9 @@
     "event": {
       "name": "Batalla del Vino",
       "location": "Haro, Spain",
-      "window": "June 29",
-      "month": 6
+      "window": "29 June",
+      "month": 6,
+      "day": 29
     },
     "type": "singular"
   },
@@ -1998,7 +2098,7 @@
     "event": {
       "name": "Cooper’s Hill Cheese-Rolling",
       "location": "Gloucestershire, England, UK",
-      "window": "Late May",
+      "window": "Late May (spring bank holiday)",
       "month": 5
     },
     "type": "singular"
@@ -2013,7 +2113,7 @@
     "event": {
       "name": "Concurs de Castells",
       "location": "Tarragona, Spain",
-      "window": "October, biennial",
+      "window": "Early October in even-numbered years",
       "month": 10
     },
     "type": "singular"
@@ -2028,8 +2128,8 @@
     "event": {
       "name": "Boryeong Mud Festival",
       "location": "Boryeong, South Korea",
-      "window": "Summer, edition-specific",
-      "month": 0
+      "window": "Late July to early August",
+      "month": 7
     },
     "type": "singular"
   },
@@ -2285,8 +2385,14 @@
     "event": {
       "name": "Glastonbury Festival",
       "location": "Pilton, England, UK",
-      "window": "June",
-      "month": 6
+      "window": "Usually in late June",
+      "month": 6,
+      "dates": [
+        {
+          "start": "2027-06-23",
+          "end": "2027-06-27"
+        }
+      ]
     }
   },
   {
@@ -2300,8 +2406,18 @@
     "event": {
       "name": "Coachella",
       "location": "Indio, California, US",
-      "window": "April",
-      "month": 4
+      "window": "Usually two weekends in April",
+      "month": 4,
+      "dates": [
+        {
+          "start": "2027-04-09",
+          "end": "2027-04-11"
+        },
+        {
+          "start": "2027-04-16",
+          "end": "2027-04-18"
+        }
+      ]
     }
   },
   {
@@ -2315,8 +2431,14 @@
     "event": {
       "name": "Roskilde Festival",
       "location": "Roskilde, Denmark",
-      "window": "June–July",
-      "month": 6
+      "window": "Late June to early July",
+      "month": 6,
+      "dates": [
+        {
+          "start": "2027-06-26",
+          "end": "2027-07-03"
+        }
+      ]
     }
   },
   {

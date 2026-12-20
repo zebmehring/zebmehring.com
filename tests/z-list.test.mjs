@@ -3,12 +3,35 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { library, publicLibrary, describe } from '../src/lib/z-list/library.mjs';
 import { compareEntries, compareEvents, groupOrder } from '../src/lib/z-list/order.mjs';
+import { festivalCalendar } from '../src/lib/z-list/calendar.mjs';
 import { validate } from '../src/lib/z-list/validate.mjs';
 import credits from '../src/data/z-list/credits.json' with { type: 'json' };
 
 const fixture = () => structuredClone(library);
 const get = (data, id) => data.goals.find(g => g.id === id);
 const publicGoals = data => publicLibrary(data).flatMap(c => c.goals);
+
+test('the festival calendar sorts recurring and verified dates by month and day', () => {
+  const festivals = [
+    { event: { name: 'Variable', month: 0, window: 'Variable season' } },
+    { event: { name: 'Undated', month: 6, window: 'Usually in June' } },
+    { event: { name: 'Anniversary', month: 6, day: 21, window: '21 June' } },
+    { event: { name: 'Festival', month: 5, window: 'Usually in May', dates: [
+      { start: '2027-06-25', end: '2027-06-27' },
+      { start: '2027-06-11', end: '2027-06-13' },
+    ] } },
+    { event: { name: 'New Year', month: 1, day: 1, window: '1 January' } },
+    {},
+  ];
+  const calendar = today => festivalCalendar(festivals, today);
+  const rows = calendar('2027-06-13');
+  assert.deepEqual(rows.map(({ goal, month }) => [goal.event.name, month]), [
+    ['New Year', 1], ['Festival', 6], ['Anniversary', 6], ['Undated', 6], ['Variable', 0],
+  ]);
+  assert.match(rows[1].dateLabel, /11.*13 June 2027 · 25.*27 June 2027/);
+  assert.match(calendar('2027-06-14')[2].dateLabel, /^25.*27 June 2027$/);
+  assert.equal(calendar('2027-06-28')[1].dateLabel, 'Usually in May');
+});
 
 test('the public library has one home per canonical goal and one entry per celebration', () => {
   validate(library);
