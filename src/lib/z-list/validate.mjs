@@ -45,9 +45,24 @@ export function validate({ goals, collections, progress, inventory }) {
     for (const a of g.aliases ?? []) assert(groups.includes(a.collection) && a.title && a.description);
     for (const id of g.related ?? []) assert(keys.includes(id) && id !== g.id);
     if (g.event) {
-      const { name, location, window, month, next } = g.event;
+      const { name, location, window, month, day, next, dates } = g.event;
       assert(name && location && window && Number.isInteger(month) && month >= 0 && month <= 12, g.id);
+      if (day !== undefined) {
+        assert(month > 0 && Number.isInteger(day) && day >= 1 && day <= 31, g.id);
+        date(`2000-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`);
+      }
       date(next);
+      if (dates !== undefined) {
+        assert(Array.isArray(dates) && dates.length, g.id);
+        unique(dates.map(({ start }) => start), g.id + ' festival date');
+        for (const { start, end = start } of dates) {
+          assert.match(start, /^\d{4}-\d{2}-\d{2}$/);
+          assert.match(end, /^\d{4}-\d{2}-\d{2}$/);
+          date(start);
+          date(end);
+          assert(end >= start, g.id);
+        }
+      }
       unique(g.editions ?? [], 'edition');
       g.editions?.forEach(date);
     }
